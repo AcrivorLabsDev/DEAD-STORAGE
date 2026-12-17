@@ -48,3 +48,7 @@ func _on_reload_pressed() -> void:
 
 func _on_collisions_toggled(enabled: bool) -> void:
 	get_tree().debug_collisions_hint = enabled
+
+
+func _on_psx_test_pressed() -> void:
+	get_tree().change_scene_to_file("res://src/debug/psx_test.tscn")

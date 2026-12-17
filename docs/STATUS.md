@@ -4,17 +4,21 @@ Where the build stands right now. Codex rewrites this file at the end of every t
 section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Codex never changes the "Notes from the human" section.
 
-Last updated December 16, 2026 (local)
+Last updated December 17, 2026 (local)
 
 ## Now
-- Spec: M00, Project setup and foundation, demo v0.1 (merged)
-- Branch: `main`
-- State: the title and F1 debug overlay are in the foundation build.
-- Godot 4.8 Linux checks passed with 11 unit tests. Invalid data and a failing test both returned
-  nonzero. Windows and Linux demo and release resource packs were smoke-tested.
+- Spec: M00b, Our own PSX shaders, demo v0.1 (merged).
+- Branch: `main`.
+- State: playtest approved. F1 on the title opens the PSX Test with a brighter flashlight
+  and zero affine warp by default.
+- Godot 4.8 Linux checks passed with 19 unit tests. The editor and game flashlight captures
+  are under `docs/screens/` with the `m00b-flashlight` prefix.
+- The 1280 × 800 test held 60 FPS after warm-up on a GTX 1660 Ti. Standard materials used
+  16 visible draw calls and PSX materials used 17.
 
 ## Next
-- Demo v0.1 track: M00b (PS1 shaders), then M01. No M00 work is deferred to v0.2.
+- Demo v0.1 track: M01 (menus and settings), including the PS1 intensity Accessibility slider.
+- M00 and M00b have no deferred v0.2 work.
 - Milestone 1: door peek and auction (screenshots, store page).
 - Milestone 2: demo build runs through Steam (M14 a).
 - Milestone 3: everything in v0.1 and text freeze.
@@ -25,6 +29,7 @@ Last updated December 16, 2026 (local)
 | Spec | Parts done | Tag | Notes |
 |---|---|---|---|
 | M00 | All v0.1 scope | `m00-done` | Project boot, data and RNG, developer controls, checks and export presets |
+| M00b | All v0.1 scope | `m00b-done` | PSX shaders, readable rule tags, and a playable rendering test |
 
 ## Stand-ins and placeholders in the game
 - Model: `PLACEHOLDER_TitleBackdrop` (primitive in `src/main.tscn`).
@@ -33,16 +38,16 @@ Last updated December 16, 2026 (local)
 - Debug shortcuts standing in for later specs: none.
 
 ## Known issues
-- PowerShell checker and native export executables are unverified on this Linux machine. The Godot
-  export templates are absent.
-- Godot AI's editor-only preview did not show the composed title or debug layout. Both were
-  checked in the running game at 985 × 616, with the default 640 × 360 world viewport.
-- The bridge's editor test tool did not discover the custom M00 suites. `tools/check.sh` runs them
-  through the project's GDScript test runner.
+- Godot 4.8 Forward+ vertex lighting receives shadows from the first directional light. The test
+  lamp uses one directional shadow source. The spotlight supplies flashlight illumination.
+- Godot AI's editor test command cannot load the custom suites. The project's check script runs them.
+- Windows, Steam Deck and native desktop export executables are still unverified.
 
 ## Differences from the specs
-- No scope changes. GUT has no published Godot 4.8 compatibility entry, so M00 uses its GDScript
-  runner.
+- Affine warp defaults to zero for demo v0.1. The debug slider still controls it during a test.
+- The test lamp has a directional shadow source in addition to its omni light for Godot 4.8
+  Forward+ vertex lighting. The test scene uses one shadow map.
+- GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.

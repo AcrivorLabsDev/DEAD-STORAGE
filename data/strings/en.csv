@@ -9,3 +9,22 @@ DEBUG_RELOAD,Reload Data
 DEBUG_COLLISIONS,Show Collision Shapes
 DEBUG_RELOADED,Data reloaded
 DEBUG_RELOAD_FAILED,Reload failed. See Output.
+DEBUG_PSX_OPEN,Open PSX Test
+DEBUG_PSX_TITLE,PSX Test
+DEBUG_PSX_INTENSITY,PS1 effects intensity
+DEBUG_PSX_SNAP_STRENGTH,Vertex snap
+DEBUG_PSX_AFFINE_STRENGTH,Affine warp
+DEBUG_PSX_DITHER_STRENGTH,Dither
+DEBUG_PSX_COLOR_STRENGTH,15-bit colour
+DEBUG_PSX_FOG_STRENGTH,Fog strength
+DEBUG_PSX_FOG_START,Fog start (m)
+DEBUG_PSX_FOG_END,Fog end (m)
+DEBUG_PSX_SNAP_WIDTH,Snap grid
+DEBUG_PSX_FOG_COLOR,Fog colour
+DEBUG_PSX_STANDARD,Standard materials
+DEBUG_PSX_BACK,Return to title
+DEBUG_PSX_CONTROLS,"F1 walk or adjust · F flashlight
+WASD move · Mouse look · Tab rule tag
+1 / 2 / 3 set intensity to 0 / 50 / 100"
+DEBUG_PSX_TAG_LINE_1,Keep me in
+DEBUG_PSX_TAG_LINE_2,the dark.

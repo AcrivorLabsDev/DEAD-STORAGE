@@ -28,6 +28,7 @@ SceneRouter="*res://src/autoload/scene_router.gd"
 Rng="*res://src/autoload/rng.gd"
 Debug="*res://src/autoload/debug.gd"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+PsxLook="*res://src/render/psx_look.gd"
 
 [display]
 
@@ -700,3 +701,42 @@ joypads/ignore_joypad_on_unfocused_application=true
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
 environment/defaults/default_clear_color=Color(0.025, 0.023, 0.022, 1)
+
+[shader_globals]
+
+psx_snap_strength={
+"type": "float",
+"value": 0.0
+}
+psx_affine_strength={
+"type": "float",
+"value": 0.0
+}
+psx_dither_strength={
+"type": "float",
+"value": 0.0
+}
+psx_color_strength={
+"type": "float",
+"value": 0.0
+}
+psx_fog_strength={
+"type": "float",
+"value": 0.0
+}
+psx_fog_color={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 1)
+}
+psx_fog_start={
+"type": "float",
+"value": 0.0
+}
+psx_fog_end={
+"type": "float",
+"value": 1.0
+}
+psx_snap_resolution={
+"type": "vec2",
+"value": Vector2(640, 360)
+}
