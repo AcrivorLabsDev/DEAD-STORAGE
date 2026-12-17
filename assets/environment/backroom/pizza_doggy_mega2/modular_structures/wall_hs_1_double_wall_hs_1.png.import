@@ -1,0 +1,47 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://how6mclqrpui"
+path.s3tc="res://.godot/imported/wall_hs_1_double_wall_hs_1.png-126728061f5adc8d35c2c53dc48db3ce.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "47167462e152ed7b887e2fd21bd4b242"
+}
+
+[deps]
+
+source_file="res://assets/environment/backroom/pizza_doggy_mega2/modular_structures/wall_hs_1_double_wall_hs_1.png"
+dest_files=["res://.godot/imported/wall_hs_1_double_wall_hs_1.png-126728061f5adc8d35c2c53dc48db3ce.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/high_quality_mode=0
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0
