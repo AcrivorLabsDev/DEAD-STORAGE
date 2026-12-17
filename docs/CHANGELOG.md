@@ -11,3 +11,12 @@
 - Added a GDScript unit runner, Linux and Windows check scripts, and demo and release export presets
   for both platforms.
 - Removed the screenshot exclusion-list workflow from the project instructions and prompt template.
+
+## December 17, 2026 — M00b Our own PSX shaders, demo v0.1
+
+- Added clip-space vertex snap, affine UVs, vertex lighting and distance fog, and a 15-bit Bayer
+  colour pass for the low-resolution world viewport.
+- Added cached material overrides for imported surfaces and a separate draw order for readable paper.
+- Added validated look defaults and a PSX test room with live tuning, render counters and a
+  standard-material comparison. The F1 debug menu on the title opens the test.
+- Added tests for intensity mapping, material variants, shared resources, and restored overrides.

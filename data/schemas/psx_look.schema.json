@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": [
+    "snap_strength",
+    "affine_strength",
+    "dither_strength",
+    "color_strength",
+    "fog_strength",
+    "fog_color",
+    "fog_start",
+    "fog_range"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "snap_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+    "affine_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+    "dither_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+    "color_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+    "fog_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+    "fog_color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "fog_start": { "type": "number", "minimum": 0 },
+    "fog_range": { "type": "number", "minimum": 0.01 }
+  }
+}

@@ -4,17 +4,20 @@ Where the build stands right now. Codex rewrites this file at the end of every t
 section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Codex never changes the "Notes from the human" section.
 
-Last updated December 16, 2026 (local)
+Last updated December 17, 2026 (local)
 
 ## Now
-- Spec: M00, Project setup and foundation, demo v0.1 (merged)
-- Branch: `main`
-- State: the title and F1 debug overlay are in the foundation build.
-- Godot 4.8 Linux checks passed with 11 unit tests. Invalid data and a failing test both returned
-  nonzero. Windows and Linux demo and release resource packs were smoke-tested.
+- Spec: M00b, Our own PSX shaders, demo v0.1.
+- Branch: `m00b-psx-shaders`.
+- State: waiting for your merge after playtest. F1 on the title opens the PSX test shortcut.
+- Godot 4.8 Linux checks passed with 19 unit tests. Captured 0%, 50% and 100% at 1280 × 800
+  and the rule tag at 1920 × 1080. Captures are local under `docs/screens/`.
+- The 1280 × 800 test held 60 FPS after warm-up on a GTX 1660 Ti. Standard materials used
+  16 visible draw calls and PSX materials used 17.
 
 ## Next
-- Demo v0.1 track: M00b (PS1 shaders), then M01. No M00 work is deferred to v0.2.
+- Demo v0.1 track: M01 (menus and settings) after M00b merges. M01 adds the Accessibility slider.
+- M00 and M00b have no deferred v0.2 work.
 - Milestone 1: door peek and auction (screenshots, store page).
 - Milestone 2: demo build runs through Steam (M14 a).
 - Milestone 3: everything in v0.1 and text freeze.
@@ -33,18 +36,19 @@ Last updated December 16, 2026 (local)
 - Debug shortcuts standing in for later specs: none.
 
 ## Known issues
-- PowerShell checker and native export executables are unverified on this Linux machine. The Godot
-  export templates are absent.
-- Godot AI's editor-only preview did not show the composed title or debug layout. Both were
-  checked in the running game at 985 × 616, with the default 640 × 360 world viewport.
-- The bridge's editor test tool did not discover the custom M00 suites. `tools/check.sh` runs them
-  through the project's GDScript test runner.
+- Godot 4.8 Forward+ vertex lighting receives shadows from the first directional light. The test
+  lamp uses one directional shadow source. The spotlight supplies flashlight illumination.
+- Godot AI's editor test command cannot load the custom suites. The project's check script runs them.
+- Windows, Steam Deck and native desktop export executables are still unverified.
 
 ## Differences from the specs
-- No scope changes. GUT has no published Godot 4.8 compatibility entry, so M00 uses its GDScript
-  runner.
+- The test lamp has a directional shadow source in addition to its omni light for Godot 4.8
+  Forward+ vertex lighting. The test scene uses one shadow map.
+- GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
+- Walk the PSX test at 100% for five minutes. Record motion comfort, reference fit and preferred
+  defaults in `docs/playtest/m00b.md`, then reply with fixes or merge.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.
