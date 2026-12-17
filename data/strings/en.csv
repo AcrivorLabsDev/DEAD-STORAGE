@@ -28,3 +28,155 @@ WASD move · Mouse look · Tab rule tag
 1 / 2 / 3 set intensity to 0 / 50 / 100"
 DEBUG_PSX_TAG_LINE_1,Keep me in
 DEBUG_PSX_TAG_LINE_2,the dark.
+UI_CONTINUE,Continue
+UI_NEW_RUN,New Run
+UI_DAILY_RUN,Daily Run
+UI_LEDGER,Ledger
+UI_COLLECTION,Collection
+UI_SETTINGS,Settings
+UI_CREDITS,Credits
+UI_QUIT,Quit
+UI_NO_SAVED_RUN,No saved run. Demo v0.1 is played in one sitting.
+UI_RUN_UNAVAILABLE,The first auction is not available in this build.
+UI_DAILY_UNAVAILABLE,Daily Run is unavailable in this demo.
+UI_LEDGER_UNAVAILABLE,The Ledger is unavailable in this demo.
+UI_COLLECTION_UNAVAILABLE,The Collection is unavailable in this demo.
+UI_OPTIONAL_SEED,Seed code (optional)
+UI_RANDOM_SEED,Leave blank for a random seed
+UI_START_RUN,Start Run
+UI_PAUSED,Paused
+UI_RESUME,Resume
+UI_CONTROLS,Controls
+UI_SEED,Seed
+UI_RETURN_TITLE,Return to Main Menu
+UI_QUIT_DESKTOP,Quit to Desktop
+UI_SEED_CODE,Seed · %s
+UI_SEED_COPIED,Copied · %s
+UI_COPY_SEED,Copy seed to clipboard
+UI_LOST_PROGRESS,Progress since the start of this phase will be lost
+UI_CONFIRM_QUIT,Quit DEAD STORAGE?
+UI_CONFIRM,Confirm
+UI_BACK,Back
+UI_CANCEL,Cancel
+UI_KEEP,Keep settings
+UI_AUDIO,Audio
+UI_VIDEO,Video
+UI_ACCESSIBILITY,Accessibility
+UI_GAMEPLAY,Gameplay
+UI_ON,On
+UI_OFF,Off
+UI_NATIVE,Native
+UI_UNLIMITED,Unlimited
+UI_FPS_VALUE,%d FPS
+UI_RESET_TAB,Reset tab to defaults
+UI_BRIGHTNESS_INSTRUCTION,Adjust until the left symbol is barely visible.
+UI_KEEP_DISPLAY,Keep these settings? (%d s)
+UI_ACTION,Action
+UI_KEYBOARD_MOUSE,Keyboard / mouse
+UI_CONTROLLER,Controller
+UI_MOUSE_BUTTON,Mouse %d
+UI_UNBOUND,Unbound
+UI_BINDING_CONFLICT,This input is assigned to %s. Swap bindings?
+UI_PRESS_CONTROLLER,Press a controller button or move a stick.
+UI_PRESS_KEYBOARD,Press a key or mouse button.
+UI_SWAP,Swap
+UI_LICENSES,Third-party licenses
+SETTING_MASTER,Master Volume
+SETTING_MUSIC,Music Volume
+SETTING_SFX,SFX Volume
+SETTING_AMBIENCE,Ambience Volume
+SETTING_VOICE,Voice Volume
+SETTING_UI,UI Volume
+SETTING_MOUSE_SENSITIVITY,Mouse sensitivity
+SETTING_CONTROLLER_SENSITIVITY,Controller look sensitivity
+SETTING_INVERT_MOUSE,Invert mouse Y
+SETTING_INVERT_CONTROLLER,Invert controller Y
+SETTING_SPRINT_MODE,Sprint
+SETTING_CROUCH_MODE,Crouch
+SETTING_CONFIRM_DESTRUCTIVE,Hold to confirm destructive actions
+SETTING_WINDOW_MODE,Window mode
+SETTING_RESOLUTION,Window resolution
+SETTING_VSYNC,VSync
+SETTING_FPS_LIMIT,FPS cap
+SETTING_INTERNAL_RESOLUTION,Internal resolution
+SETTING_BRIGHTNESS,Brightness
+SETTING_FOV,Field of view
+SETTING_HEAD_BOB,Head bob
+SETTING_CAMERA_SHAKE,Camera shake
+SETTING_SUBTITLES,Subtitles
+SETTING_SUBTITLE_SIZE,Subtitle size
+SETTING_SUBTITLE_OPACITY,Subtitle background opacity
+SETTING_PSX_INTENSITY,PS1 effects intensity
+SETTING_REDUCE_FLASHING,Reduce flashing lights
+SETTING_HIGH_CONTRAST_PROMPTS,High-contrast prompts
+SETTING_INTERACTION_MODE,Interact
+SETTING_HINTS,Show hints
+SETTING_HUD_LAYOUT,HUD layout
+SETTING_STREAMER_MODE,Streamer Mode
+SETTING_PAUSE_ON_FOCUS_LOSS,Pause when window loses focus
+ACTION_MOVE_FORWARD,Move forward
+ACTION_MOVE_BACK,Move back
+ACTION_MOVE_LEFT,Move left
+ACTION_MOVE_RIGHT,Move right
+ACTION_LOOK_UP,Look up
+ACTION_LOOK_DOWN,Look down
+ACTION_LOOK_LEFT,Look left
+ACTION_LOOK_RIGHT,Look right
+ACTION_SPRINT,Sprint
+ACTION_CROUCH,Crouch
+ACTION_INTERACT,Interact
+ACTION_FLASHLIGHT,Flashlight
+ACTION_USE_TOOL,Use tool
+ACTION_SECONDARY,Secondary action
+ACTION_DROP,Drop
+ACTION_CLIPBOARD,Lot sheet / Clipboard
+ACTION_BID,Bid
+ACTION_PASS_UNIT,Pass unit
+ACTION_TOOL_1,Tool 1
+ACTION_TOOL_2,Tool 2
+ACTION_TOOL_3,Tool 3
+ACTION_TOOL_4,Tool 4
+ACTION_TOOL_NEXT,Next tool
+ACTION_TOOL_PREV,Previous tool
+ACTION_PAUSE,Pause
+OPTION_HOLD,Hold
+OPTION_TOGGLE,Toggle
+OPTION_FULLSCREEN,Fullscreen
+OPTION_BORDERLESS,Borderless
+OPTION_WINDOWED,Windowed
+OPTION_SMALL,Small
+OPTION_MEDIUM,Medium
+OPTION_LARGE,Large
+OPTION_PRESS,Press
+OPTION_COMPACT,Compact
+OPTION_CLASSIC,Classic
+JOY_A,A
+JOY_B,B
+JOY_X,X
+JOY_Y,Y
+JOY_SELECT,Select
+JOY_GUIDE,Guide
+JOY_START,Start
+JOY_L3,L3
+JOY_R3,R3
+JOY_LB,LB
+JOY_RB,RB
+JOY_DPAD_UP,D-pad up
+JOY_DPAD_DOWN,D-pad down
+JOY_DPAD_LEFT,D-pad left
+JOY_DPAD_RIGHT,D-pad right
+JOY_LS_LEFT,Left stick ←
+JOY_LS_RIGHT,Left stick →
+JOY_LS_UP,Left stick ↑
+JOY_LS_DOWN,Left stick ↓
+JOY_RS_LEFT,Right stick ←
+JOY_RS_RIGHT,Right stick →
+JOY_RS_UP,Right stick ↑
+JOY_RS_DOWN,Right stick ↓
+JOY_LT,LT
+JOY_RT,RT
+JOY_BUTTON,Button %d
+JOY_AXIS,Axis %d %s
+UI_ON_SCREEN_KEYBOARD,On-screen keyboard
+UI_ERASE,Erase
+UI_DONE,Done

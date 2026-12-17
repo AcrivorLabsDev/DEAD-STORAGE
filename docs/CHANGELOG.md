@@ -35,3 +35,13 @@
 
 - Merged the approved PSX shaders and test room into main, including the brighter test flashlight
   and zero affine warp by default. Milestone tag `m00b-done`.
+
+## December 17, 2026 — M01 Main menu, pause menu and settings, demo v0.1
+
+- Added a controller-ready title, seed entry, pause menu, controls reference, credits and licence
+  viewer. New Run enters PSX Test in developer builds until Dusk exists.
+- Added all five live settings tabs, tab resets, a brightness calibration, and a timed resolution
+  and window-mode confirmation.
+- Added keyboard/mouse and controller rebinding with conflict swaps, versioned settings, and
+  backup of corrupt files. Added tests for the settings file, volume curve and bindings.
+- Added title ambience and menu click sounds from the existing audio library.

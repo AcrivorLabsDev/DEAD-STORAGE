@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 	)
 	_frames.text = tr("DEBUG_FPS") % Engine.get_frames_per_second()
 	_draw_calls.text = tr("DEBUG_DRAWS") % draws
-	var seed_label: String = RunState.seed_code if not RunState.seed_code.is_empty() else tr("DEBUG_NO_SEED")
+	var seed_label: String = RunState.seed_code if not RunState.seed_code.is_empty() and not bool(Settings.preference("gameplay", "streamer_mode")) else tr("DEBUG_NO_SEED")
 	_seed.text = tr("DEBUG_SEED") % seed_label
 
 
@@ -51,4 +51,4 @@ func _on_collisions_toggled(enabled: bool) -> void:
 
 
 func _on_psx_test_pressed() -> void:
-	get_tree().change_scene_to_file("res://src/debug/psx_test.tscn")
+	SceneRouter.open_test_room()

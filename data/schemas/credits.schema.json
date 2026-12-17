@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": [
+    "paragraphs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "paragraphs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
