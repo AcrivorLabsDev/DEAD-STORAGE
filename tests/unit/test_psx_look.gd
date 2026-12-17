@@ -19,8 +19,10 @@ func test_intensity_is_clamped_and_replaces_debug_overrides() -> void:
 	PsxLook.intensity = -1
 	assert_eq(PsxLook.intensity, 0)
 	assert_almost_eq(PsxLook.get_strength(&"snap_strength"), 0.0)
+	PsxLook.set_strength(&"affine_strength", 0.75)
 	PsxLook.intensity = 101
 	assert_eq(PsxLook.intensity, 100)
+	assert_almost_eq(PsxLook.get_strength(&"affine_strength"), 0.0)
 	PsxLook.intensity = original
 
 

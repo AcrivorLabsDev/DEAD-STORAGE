@@ -20,3 +20,8 @@
 - Added validated look defaults and a PSX test room with live tuning, render counters and a
   standard-material comparison. The F1 debug menu on the title opens the test.
 - Added tests for intensity mapping, material variants, shared resources, and restored overrides.
+
+## December 17, 2026 — M00b playtest fix
+
+- Set the demo's default affine warp strength to zero after the first playtest. The developer slider
+  still supports live comparisons, and changing PS1 intensity restores the demo's zero setting.
