@@ -7,9 +7,9 @@ Codex never changes the "Notes from the human" section.
 Last updated December 16, 2026 (local)
 
 ## Now
-- Spec: M00, Project setup and foundation, demo v0.1 (complete scope)
-- Branch: `m00-project-setup`
-- State: title and F1 debug overlay are ready for playtest. Waiting for your merge after playtest.
+- Spec: M00, Project setup and foundation, demo v0.1 (merged)
+- Branch: `main`
+- State: the title and F1 debug overlay are in the foundation build.
 - Godot 4.8 Linux checks passed with 11 unit tests. Invalid data and a failing test both returned
   nonzero. Windows and Linux demo and release resource packs were smoke-tested.
 
@@ -24,7 +24,7 @@ Last updated December 16, 2026 (local)
 
 | Spec | Parts done | Tag | Notes |
 |---|---|---|---|
-| M00 | All v0.1 scope | Pending merge | Project boot, data and RNG, developer controls, checks and export presets |
+| M00 | All v0.1 scope | `m00-done` | Project boot, data and RNG, developer controls, checks and export presets |
 
 ## Stand-ins and placeholders in the game
 - Model: `PLACEHOLDER_TitleBackdrop` (primitive in `src/main.tscn`).
@@ -45,7 +45,6 @@ Last updated December 16, 2026 (local)
   runner.
 
 ## Waiting on the human
-- M00 title and F1 playtest, then merge or fixes.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.

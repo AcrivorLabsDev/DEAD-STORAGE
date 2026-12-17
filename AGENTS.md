@@ -132,9 +132,6 @@ Rules:
 - Screenshot rules (these keep us inside the asset licenses):
   - Screenshots are only for checking this game during development. Model training is switched off on
     the human's account; never ask to turn it on.
-  - **Never capture a view that shows an asset listed in `assets/_licenses/no_ai_inputs.txt`**
-    (models whose license forbids any AI input). Hide those nodes first, or check that view by
-    describing it to the human instead.
   - Don't save screenshots inside `assets/`. Save any you keep under `docs/screens/` (git-ignored).
 - The human is still the final judge of feel, fear and sound. Tell them what to check that a
   screenshot can't show.

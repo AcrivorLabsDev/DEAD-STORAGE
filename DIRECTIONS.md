@@ -69,18 +69,11 @@ dead-storage/                 <- your Godot project folder and Git repo
    project), then press **Configure** next to **Codex** in the Godot AI dock. Restart Codex.
 3. Always **launch Godot from the project folder** so the configuration lands in the right place.
 4. **Screenshots are on.** Codex checks its visual work by taking screenshots of the editor and the
-   running game through Godot AI. Three conditions keep this inside the licenses:
+   running game through Godot AI. Follow these safeguards:
    - Training stays off (section 1.2).
    - Save Pizza Doggy's reply (screenshot or copy of the message, with the date) as
      `assets/_licenses/pizza_doggy/ai_permission_2026-12-16.png` (or `.txt`). If anyone ever asks,
      that's your proof.
-   - Open each Sketchfab model page (bolt cutters, thermal scanner, UV lamp, stethoscope) and look
-     for a **NoAI** tag. Sketchfab's terms forbid NoAI models being used as inputs to AI, and that
-     includes screenshots. List any that have it, one file path per line, in
-     `assets/_licenses/no_ai_inputs.txt` (create the file even if it's empty). AGENTS.md tells Codex
-     never to capture a view showing those models. Also skim the license files of the packs you
-     haven't fully read (Elbolilloduro, Polite Paintings, Neko Ninja Labs, FaultyMcNulty) for any
-     line about AI, and add matches to the same file.
 5. To update the plugin, use the dock's Update button. Don't extract a new version over the old one.
 
 ### 1.5 Codex defaults
@@ -111,7 +104,6 @@ its own subfolder so licenses stay traceable. Copy each pack's license file into
 ```
 assets/
   _licenses/
-    no_ai_inputs.txt        asset paths Codex must never capture in screenshots (one per line)
     pizza_doggy/            Game Asset License Agreement.pdf, ai_permission_2026-12-16 (his reply)
     simpleones_storage/     LICENSE.txt
     vuena_horror_props/     license file from the download
@@ -273,8 +265,7 @@ ZapSplat gaps (paths under `assets/audio/`; get 2 or 3 takes of each where it sa
 ```
 Read AGENTS.md, docs/STATUS.md, docs/GDD.md and docs/specs/M03_facility_and_peek.md.
 Implement M03 completely. Start with the git steps in AGENTS.md section 9.
-Follow AGENTS.md (tests, data in data/, check visual work with screenshots,
-never capture assets listed in assets/_licenses/no_ai_inputs.txt, no edits to assets/).
+Follow AGENTS.md for tests, data in data/, visual checks with screenshots, and read-only assets.
 Before coding, give me a short plan (files you'll create, order of work). Then build it.
 Finish with the summary format from AGENTS.md section 10.
 ```

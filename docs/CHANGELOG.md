@@ -10,3 +10,4 @@
   random streams and shareable seed codes.
 - Added a GDScript unit runner, Linux and Windows check scripts, and demo and release export presets
   for both platforms.
+- Removed the screenshot exclusion-list workflow from the project instructions and prompt template.
