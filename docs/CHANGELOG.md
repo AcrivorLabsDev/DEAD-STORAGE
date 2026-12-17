@@ -30,3 +30,8 @@
 
 - Brightened the shader test room's flashlight and reduced its distance falloff so mid-room props
   are easier to see while the corners outside the beam stay dark.
+
+## December 17, 2026 — M00b merged for demo v0.1
+
+- Merged the approved PSX shaders and test room into main, including the brighter test flashlight
+  and zero affine warp by default. Milestone tag `m00b-done`.
