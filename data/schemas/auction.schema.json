@@ -1,0 +1,103 @@
+{
+  "type": "object",
+  "required": [
+    "opening_bid",
+    "bid_increments",
+    "countdown_seconds",
+    "peek_seconds",
+    "units_per_day"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "opening_bid": {
+      "type": "object",
+      "required": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "small": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "large": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "bid_increments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "minimum_bid",
+          "amount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "minimum_bid": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "countdown_seconds": {
+      "type": "object",
+      "required": [
+        "going_once",
+        "going_twice",
+        "sold"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "going_once": {
+          "type": "number",
+          "minimum": 0
+        },
+        "going_twice": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sold": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "peek_seconds": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "units_per_day": {
+      "type": "object",
+      "required": [
+        "monday_to_thursday",
+        "friday"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "monday_to_thursday": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "friday": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

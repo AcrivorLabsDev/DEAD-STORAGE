@@ -1,0 +1,50 @@
+extends PanelContainer
+## Displays live render counters and development controls while open.
+
+var world_viewport: SubViewport
+var _sample_in: float = 0.0
+
+@onready var _frames: Label = %Frames
+@onready var _draw_calls: Label = %DrawCalls
+@onready var _seed: Label = %Seed
+@onready var _collisions: CheckButton = %Collisions
+@onready var _status: Label = %Status
+
+
+func _ready() -> void:
+	hide()
+	set_process(false)
+
+
+func _input(event: InputEvent) -> void:
+	if not event.is_action_pressed(&"debug_menu"):
+		return
+	get_viewport().set_input_as_handled()
+	visible = not visible
+	set_process(visible)
+	if visible:
+		_collisions.set_pressed_no_signal(get_tree().debug_collisions_hint)
+		_sample_in = 0.0
+
+
+func _process(delta: float) -> void:
+	_sample_in -= delta
+	if _sample_in > 0.0:
+		return
+	_sample_in = 0.25
+	var draws: int = world_viewport.get_render_info(
+		Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME
+	)
+	_frames.text = tr("DEBUG_FPS") % Engine.get_frames_per_second()
+	_draw_calls.text = tr("DEBUG_DRAWS") % draws
+	var seed_label: String = RunState.seed_code if not RunState.seed_code.is_empty() else tr("DEBUG_NO_SEED")
+	_seed.text = tr("DEBUG_SEED") % seed_label
+
+
+func _on_reload_pressed() -> void:
+	_status.text = tr("DEBUG_RELOADED") if Data.reload() else tr("DEBUG_RELOAD_FAILED")
+	_status.show()
+
+
+func _on_collisions_toggled(enabled: bool) -> void:
+	get_tree().debug_collisions_hint = enabled

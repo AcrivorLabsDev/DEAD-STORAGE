@@ -1,0 +1,61 @@
+{
+  "starting_cash": 400,
+  "weekly_rent": [
+    350,
+    700,
+    1200,
+    1800
+  ],
+  "endless_rent_multiplier": 1.35,
+  "loot_average": {
+    "small": 300,
+    "medium": 425,
+    "large": 750
+  },
+  "loot_typical_range": {
+    "small": [
+      60,
+      700
+    ],
+    "medium": [
+      120,
+      900
+    ],
+    "large": [
+      300,
+      1350
+    ]
+  },
+  "average_item_value": 60,
+  "cursed_valuation_fraction": 0.5,
+  "collector_clean_night_bonus": 0.25,
+  "collector_max_multiplier": 2.0,
+  "collector_soured_multiplier": 0.5,
+  "wide_beam_cone_multiplier": 1.4,
+  "shop_prices": {
+    "thermal_scanner": 250,
+    "uv_lamp": 350,
+    "battery_lantern": 200,
+    "wide_beam_flashlight": 150,
+    "salt": 40,
+    "candle": 20,
+    "drop_cloth": 10
+  },
+  "week_one_simulation": {
+    "runs": 2000,
+    "clean_bid_fraction": 0.8,
+    "rent_pass_rate_minimum": 0.95,
+    "low_cash_threshold": 25,
+    "low_cash_rate_limit": 0.02
+  },
+  "finale_target": {
+    "kept_items_per_week": [
+      1,
+      2
+    ],
+    "success_rate": [
+      0.4,
+      0.6
+    ]
+  }
+}

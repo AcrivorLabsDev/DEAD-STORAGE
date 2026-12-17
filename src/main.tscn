@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cas2cs7ywt338"]
+
+[ext_resource type="Script" path="res://src/main.gd" id="1_gh0ne"]
+[ext_resource type="FontFile" uid="uid://b38r3qmrarain" path="res://assets/fonts/special_elite/SpecialElite-Regular.ttf" id="2_5q4o7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3cfgd"]
+albedo_color = Color(0.27450982, 0.27058825, 0.2627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fyndt"]
+size = Vector3(7.5, 3.05, 1.6)
+
+[node name="Main" type="Node" unique_id=521940798]
+script = ExtResource("1_gh0ne")
+
+[node name="GameViewport" type="SubViewportContainer" parent="." unique_id=1659405042]
+unique_name_in_owner = true
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+focus_mode = 0
+stretch = true
+
+[node name="WorldViewport" type="SubViewport" parent="GameViewport" unique_id=1620517832]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+audio_listener_enable_3d = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="TitleWorld" type="Node3D" parent="GameViewport/WorldViewport" unique_id=1372862872]
+
+[node name="TitleCamera" type="Camera3D" parent="GameViewport/WorldViewport/TitleWorld" unique_id=354311590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+current = true
+fov = 51.0
+
+[node name="PLACEHOLDER_TitleBackdrop" type="MeshInstance3D" parent="GameViewport/WorldViewport/TitleWorld" unique_id=2109977828]
+transform = Transform3D(0.92226774, -0.20639321, -0.32683957, 0.14645933, 0.9690615, -0.19866933, 0.35773164, 0.1353576, 0.92396235, 0.9, -0.68, -1.1)
+material_override = SubResource("StandardMaterial3D_3cfgd")
+mesh = SubResource("BoxMesh_fyndt")
+
+[node name="TitleLight" type="DirectionalLight3D" parent="GameViewport/WorldViewport/TitleWorld" unique_id=1948380630]
+transform = Transform3D(0.70710677, 0.35355338, -0.6123724, 0, 0.8660254, 0.5, 0.70710677, -0.35355338, 0.6123724, 0, 0, 0)
+light_energy = 0.44
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1964740862]
+unique_name_in_owner = true
+
+[node name="TitleOverlay" type="CenterContainer" parent="UILayer" unique_id=1947021941]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="UILayer/TitleOverlay" unique_id=1219083608]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8745098, 0.80784315, 1)
+theme_override_fonts/font = ExtResource("2_5q4o7")
+theme_override_font_sizes/font_size = 64
+text = "TITLE_NAME"

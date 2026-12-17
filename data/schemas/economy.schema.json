@@ -1,0 +1,235 @@
+{
+  "type": "object",
+  "required": [
+    "starting_cash",
+    "weekly_rent",
+    "endless_rent_multiplier",
+    "loot_average",
+    "loot_typical_range",
+    "average_item_value",
+    "cursed_valuation_fraction",
+    "collector_clean_night_bonus",
+    "collector_max_multiplier",
+    "collector_soured_multiplier",
+    "wide_beam_cone_multiplier",
+    "shop_prices",
+    "week_one_simulation",
+    "finale_target"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "starting_cash": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "weekly_rent": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "maxItems": 4
+    },
+    "endless_rent_multiplier": {
+      "type": "number",
+      "minimum": 1
+    },
+    "loot_average": {
+      "type": "object",
+      "required": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "small": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "large": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "loot_typical_range": {
+      "type": "object",
+      "required": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "small": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxItems": 2
+        },
+        "medium": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxItems": 2
+        },
+        "large": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxItems": 2
+        }
+      }
+    },
+    "average_item_value": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cursed_valuation_fraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "collector_clean_night_bonus": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "collector_max_multiplier": {
+      "type": "number",
+      "minimum": 1
+    },
+    "collector_soured_multiplier": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "wide_beam_cone_multiplier": {
+      "type": "number",
+      "minimum": 1
+    },
+    "shop_prices": {
+      "type": "object",
+      "required": [
+        "thermal_scanner",
+        "uv_lamp",
+        "battery_lantern",
+        "wide_beam_flashlight",
+        "salt",
+        "candle",
+        "drop_cloth"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "thermal_scanner": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uv_lamp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "battery_lantern": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wide_beam_flashlight": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "salt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "drop_cloth": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "week_one_simulation": {
+      "type": "object",
+      "required": [
+        "runs",
+        "clean_bid_fraction",
+        "rent_pass_rate_minimum",
+        "low_cash_threshold",
+        "low_cash_rate_limit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clean_bid_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rent_pass_rate_minimum": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "low_cash_threshold": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low_cash_rate_limit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "finale_target": {
+      "type": "object",
+      "required": [
+        "kept_items_per_week",
+        "success_rate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kept_items_per_week": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxItems": 2
+        },
+        "success_rate": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "maxItems": 2
+        }
+      }
+    }
+  }
+}

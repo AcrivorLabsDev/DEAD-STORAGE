@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": [
+    "seconds_per_hour",
+    "start_hour",
+    "end_hour"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "seconds_per_hour": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "start_hour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23
+    },
+    "end_hour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23
+    }
+  }
+}
