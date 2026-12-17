@@ -1,0 +1,11 @@
+keys,en
+TITLE_NAME,DEAD STORAGE
+DEBUG_TITLE,Debug
+DEBUG_FPS,FPS · %d
+DEBUG_DRAWS,Draw calls · %d
+DEBUG_SEED,Seed · %s
+DEBUG_NO_SEED,None
+DEBUG_RELOAD,Reload Data
+DEBUG_COLLISIONS,Show Collision Shapes
+DEBUG_RELOADED,Data reloaded
+DEBUG_RELOAD_FAILED,Reload failed. See Output.

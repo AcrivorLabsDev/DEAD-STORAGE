@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": [
+    "words"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]+$"
+      }
+    }
+  }
+}

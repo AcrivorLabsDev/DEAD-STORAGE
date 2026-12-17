@@ -1,0 +1,31 @@
+{
+  "opening_bid": {
+    "small": 25,
+    "medium": 50,
+    "large": 100
+  },
+  "bid_increments": [
+    {
+      "minimum_bid": 0,
+      "amount": 10
+    },
+    {
+      "minimum_bid": 200,
+      "amount": 25
+    },
+    {
+      "minimum_bid": 500,
+      "amount": 50
+    }
+  ],
+  "countdown_seconds": {
+    "going_once": 3.0,
+    "going_twice": 5.5,
+    "sold": 8.0
+  },
+  "peek_seconds": 15,
+  "units_per_day": {
+    "monday_to_thursday": 3,
+    "friday": 2
+  }
+}
