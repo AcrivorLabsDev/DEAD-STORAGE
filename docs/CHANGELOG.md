@@ -25,3 +25,8 @@
 
 - Set the demo's default affine warp strength to zero after the first playtest. The developer slider
   still supports live comparisons, and changing PS1 intensity restores the demo's zero setting.
+
+## December 17, 2026 — M00b flashlight playtest fix
+
+- Brightened the shader test room's flashlight and reduced its distance falloff so mid-room props
+  are easier to see while the corners outside the beam stay dark.

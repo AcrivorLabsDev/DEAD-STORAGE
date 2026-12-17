@@ -9,10 +9,10 @@ Last updated December 17, 2026 (local)
 ## Now
 - Spec: M00b, Our own PSX shaders, demo v0.1.
 - Branch: `m00b-psx-shaders`.
-- State: waiting for your retest and merge. The demo preset now uses zero affine warp
-  after the first playtest. F1 on the title opens the PSX test shortcut.
-- Godot 4.8 Linux checks passed with 19 unit tests. Retest captures at 0%, 50% and 100%
-  are under `docs/screens/` with the `m00b-affine-off` prefix.
+- State: waiting for your flashlight retest and merge. The test beam is brighter and
+  fades more slowly with distance. The demo preset uses zero affine warp.
+- Godot 4.8 Linux checks passed with 19 unit tests. The editor and game flashlight captures
+  are under `docs/screens/` with the `m00b-flashlight` prefix.
 - The 1280 × 800 test held 60 FPS after warm-up on a GTX 1660 Ti. Standard materials used
   16 visible draw calls and PSX materials used 17.
 
@@ -49,8 +49,8 @@ Last updated December 17, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- Retest at 100% with affine warp at its new default of zero. Repeat the mouse turns
-  while looking at the walls and floor, then reply with fixes or merge.
+- At 100% intensity, sweep the flashlight across the props and corners and press F
+  to compare the beam on and off. Then reply with fixes or merge.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.
