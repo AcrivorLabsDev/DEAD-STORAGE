@@ -77,8 +77,8 @@ UI_CONTROLLER,Controller
 UI_MOUSE_BUTTON,Mouse %d
 UI_UNBOUND,Unbound
 UI_BINDING_CONFLICT,This input is assigned to %s. Swap bindings?
-UI_PRESS_CONTROLLER,Press a controller button or move a stick.
-UI_PRESS_KEYBOARD,Press a key or mouse button.
+UI_PRESS_CONTROLLER,"Press a controller button or move a stick. Hold B to bind it."
+UI_PRESS_KEYBOARD,"Press a key or mouse button. Hold Esc to bind it."
 UI_SWAP,Swap
 UI_LICENSES,Third-party licenses
 SETTING_MASTER,Master Volume

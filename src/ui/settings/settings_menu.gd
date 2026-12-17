@@ -3,6 +3,7 @@ extends MenuScreen
 
 const CALIBRATION: Shader = preload("res://src/ui/settings/calibration.gdshader")
 const DISPLAY_TIMEOUT: int = 10
+const BIND_BACK_HOLD_MSEC: int = 550
 
 var _section: String = "audio"
 var _scroll: ScrollContainer
@@ -16,6 +17,7 @@ var _capture_overlay: ColorRect
 var _capture_timer: Timer
 var _capture_action: String
 var _capture_slot: int
+var _capture_back_pressed_at: int = -1
 var _capture_button: Button
 var _capture_cancel: Button
 var _display_dialog: ConfirmationDialog
@@ -259,6 +261,7 @@ func _start_capture(action: String, slot: int, button: Button) -> void:
 	_capture_action = action
 	_capture_slot = slot
 	_capture_button = button
+	_capture_back_pressed_at = -1
 	_capture_overlay = ColorRect.new()
 	_capture_overlay.color = Color(0.03, 0.027, 0.025, 0.98)
 	_capture_overlay.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -291,7 +294,16 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed(&"ui_cancel"):
 			_finish_capture()
 		return
-	if not event is InputEventJoypadMotion and (not event.is_pressed() or event.is_echo()):
+	if event.is_action(&"ui_cancel"):
+		if event.is_echo():
+			return
+		if event.is_pressed():
+			_capture_back_pressed_at = Time.get_ticks_msec()
+			return
+		if _capture_back_pressed_at < 0 or Time.get_ticks_msec() - _capture_back_pressed_at < BIND_BACK_HOLD_MSEC:
+			_finish_capture()
+			return
+	elif not event is InputEventJoypadMotion and (not event.is_pressed() or event.is_echo()):
 		return
 	var binding: String = ControlBindings.encode(event)
 	if binding.is_empty():
