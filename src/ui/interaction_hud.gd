@@ -15,6 +15,7 @@ var _carrying: bool
 var _line: HBoxContainer
 var _drop_line: HBoxContainer
 var _progress: ProgressBar
+var _stethoscope: Label
 
 
 func _ready() -> void:
@@ -37,6 +38,19 @@ func _ready() -> void:
 	_progress.size_flags_horizontal = SIZE_SHRINK_CENTER
 	rows.add_child(_progress)
 	_drop_line = _add_prompt(rows)
+	_stethoscope = Label.new()
+	_stethoscope.text = tr("HUD_STETHOSCOPE_EQUIPPED")
+	_stethoscope.mouse_filter = MOUSE_FILTER_IGNORE
+	_stethoscope.add_theme_font_override(&"font", FONT)
+	_stethoscope.add_theme_font_size_override(&"font_size", 20)
+	_stethoscope.add_theme_color_override(&"font_outline_color", Color("#151212"))
+	_stethoscope.add_theme_constant_override(&"outline_size", 4)
+	_stethoscope.hide()
+	add_child(_stethoscope)
+	_stethoscope.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT)
+	_stethoscope.offset_left = 30.0
+	_stethoscope.offset_top = -67.0
+	_stethoscope.offset_bottom = -37.0
 	Settings.bindings_changed.connect(_refresh)
 	Settings.changed.connect(_settings_changed)
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
@@ -82,6 +96,10 @@ func set_hold_progress(fraction: float) -> void:
 func set_carrying(item: Carryable) -> void:
 	_carrying = item != null
 	_refresh()
+
+
+func set_equipped_tool(tool: StringName) -> void:
+	_stethoscope.visible = tool == &"stethoscope"
 
 
 func _set_device(device: int) -> void:

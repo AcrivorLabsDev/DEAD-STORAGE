@@ -91,3 +91,10 @@
 - Hid the free arm for equipped tools and restored both arms for box carrying.
 - Fitted the stethoscope stem inside the curled fingers and posed the scanner upright in
   the right hand. Verified the scanner grip returns after dropping a box.
+
+## December 17, 2026 — M02 scanner fingers and stethoscope selection
+
+- Fitted the four fingers around the outside of the thermal scanner handle and added
+  regression coverage for the finger pose, thumb, and return to flashlight.
+- Hid the stethoscope and arms in the walking view and added a lower-left equipped label.
+  The stethoscope model remains available for the future workbench scan view.

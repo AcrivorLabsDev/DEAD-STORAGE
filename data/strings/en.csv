@@ -186,6 +186,7 @@ HUD_PICK_UP_LIGHT,Pick up light box
 HUD_PICK_UP_HEAVY,Pick up heavy box
 HUD_PLACE,Place box
 HUD_DROP,Drop box
+HUD_STETHOSCOPE_EQUIPPED,Stethoscope equipped
 HUD_LIGHT_SWITCH,Toggle light
 HUD_HOLD_PROMPT,Hold · %s
 HUD_MOUSE_BUTTON,Mouse %d

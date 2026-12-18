@@ -262,3 +262,54 @@ func test_tool_grips_hide_the_free_arm_and_box_carry_restores_it() -> void:
 	player._release_carry()
 	assert_true(skeleton.get_bone_pose_position(left_shoulder).y < -2.0)
 	world.free()
+
+
+func test_stethoscope_has_equipped_feedback_through_carry_and_tool_switches() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var world: Node3D = Node3D.new()
+	tree.root.add_child(world)
+	var player: StoragePlayer = PLAYER.instantiate() as StoragePlayer
+	world.add_child(player)
+	var hud: InteractionHud = InteractionHud.new()
+	world.add_child(hud)
+	player.equipped_tool_changed.connect(hud.set_equipped_tool)
+
+	player._select_tool(1)
+	assert_true(hud._stethoscope.visible)
+	var arms_viewport: SubViewport = player.get_node("%FirstPersonArms").get_node("%ArmsViewport") as SubViewport
+	assert_eq(arms_viewport.render_target_update_mode, SubViewport.UPDATE_DISABLED)
+	var box: Carryable = _add_box(world, Vector3(0, 1, -1))
+	assert_true(player.take(box))
+	assert_false(hud._stethoscope.visible)
+	player._release_carry()
+	assert_true(hud._stethoscope.visible)
+	player._select_tool(3)
+	assert_false(hud._stethoscope.visible)
+	world.free()
+
+
+func test_scanner_fingers_wrap_over_the_handle_without_reposing_the_thumb() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var player: StoragePlayer = PLAYER.instantiate() as StoragePlayer
+	tree.root.add_child(player)
+	var arms: FirstPersonArms = player.get_node("%FirstPersonArms") as FirstPersonArms
+	var skeleton: Skeleton3D = arms._skeleton
+	var ring_tip: int = skeleton.find_bone("f_ring.03.R")
+	var flashlight_ring_tip: Quaternion = skeleton.get_bone_pose_rotation(ring_tip)
+	var thumb: Array[Quaternion] = []
+	var thumb_bones: Array[StringName] = [&"thumb.01.R", &"thumb.02.R", &"thumb.03.R"]
+	for joint: StringName in thumb_bones:
+		thumb.append(skeleton.get_bone_pose_rotation(skeleton.find_bone(joint)))
+
+	player._select_tool(2)
+	for index: int in thumb_bones.size():
+		assert_true(thumb[index].is_equal_approx(skeleton.get_bone_pose_rotation(skeleton.find_bone(thumb_bones[index]))))
+	var grip: Transform3D = Transform3D(Basis.from_euler(FirstPersonArms.TOOL_ROTATIONS[2] * (PI / 180.0)), FirstPersonArms.TOOL_GRIPS[2])
+	var scanner: Transform3D = skeleton.get_bone_global_pose(skeleton.find_bone("hand.R")) * grip
+	for finger: StringName in [&"f_index.03.R", &"f_middle.03.R", &"f_ring.03.R", &"f_pinky.03.R"]:
+		var joint: Vector3 = skeleton.get_bone_global_pose(skeleton.find_bone(finger)).origin
+		assert_true((scanner.affine_inverse() * joint).z < -0.01)
+
+	player._select_tool(0)
+	assert_true(flashlight_ring_tip.is_equal_approx(skeleton.get_bone_pose_rotation(ring_tip)))
+	player.free()

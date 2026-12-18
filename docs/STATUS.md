@@ -15,11 +15,12 @@ Last updated December 17, 2026 (local)
 - The carry view keeps the shoulders out of frame. Wider boxes with shipping labels are heavy,
   and pickup prompts identify both weights. F1 displays live collision outlines alongside the
   existing teleport, spawn, subtitle and camera-shake shortcuts.
-- Equipped tools use one arm. The stethoscope stem passes between the fingers, and the scanner
-  sits upright in the curled hand. Picking up a box restores both arms. The empty slot hides both.
-- Godot 4.8 Linux checks pass with 39 tests. Native wheel input cycled all slots in both
-  directions, and box pickup and drop switched cleanly between one- and two-handed poses.
-  The 1280 × 800 follow-up captures use the `m02-single-hand-` prefix under `docs/screens/`.
+- The scanner is upright and the four fingers wrap over its handle. The flashlight and scanner
+  show one arm, box carrying shows both, and the stethoscope uses a small equipped label
+  while its prop and arms are stowed in Player Test.
+- Godot 4.8 Linux checks pass with 41 tests. Native wheel input cycled all slots in both
+  directions and box pickup and drop restored the appropriate poses. The 1280 × 800 follow-up
+  captures use the `m02-equipped-` prefix under `docs/screens/`.
 
 ## Next
 - M03 a and b (storage facility and peek). M02 is fully in v0.1. Continue unlocks with run saving
@@ -59,8 +60,8 @@ Last updated December 17, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- Retest the one-handed tool grips and the transition into and out of box carrying.
-  Merge is on hold until you ask.
+- Retest the scanner grip and the stethoscope status label in Player Test. Merge is on hold
+  until you ask.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.

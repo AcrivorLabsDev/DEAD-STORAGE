@@ -22,6 +22,7 @@ func _ready() -> void:
 	_player.interactor.prompt_changed.connect(_hud.set_prompt)
 	_player.interactor.hold_progressed.connect(_hud.set_hold_progress)
 	_player.carrying_changed.connect(_hud.set_carrying)
+	_player.equipped_tool_changed.connect(_hud.set_equipped_tool)
 	_switch.interacted.connect(_toggle_light)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 

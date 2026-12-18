@@ -3,6 +3,7 @@ extends CharacterBody3D
 ## Drives first-person movement, view, flashlight and single-object carrying.
 
 signal carrying_changed(item: Carryable)
+signal equipped_tool_changed(tool: StringName)
 
 const TOOL_IDS: Array[StringName] = [&"flashlight", &"stethoscope", &"thermal_scanner", &"uv_lamp"]
 const TOOL_ACTIONS: Array[StringName] = [&"tool_1", &"tool_2", &"tool_3", &"tool_4"]
@@ -320,8 +321,12 @@ func _toggle_flashlight() -> bool:
 
 
 func _update_equipment() -> void:
-	_view_model.set_pose(_tool_slot, carried)
+	var tool: StringName = TOOL_IDS[_tool_slot]
+	if carried != null or (_tool_slot != 0 and tool not in RunState.owned_tools):
+		tool = &""
+	_view_model.set_pose(_tool_slot, tool, carried)
 	_update_flashlight()
+	equipped_tool_changed.emit(tool)
 
 
 func _update_flashlight() -> void:
