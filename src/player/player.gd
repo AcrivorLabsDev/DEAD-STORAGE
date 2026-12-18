@@ -45,8 +45,6 @@ var _shake_strength: float
 var _turn_sway: Vector2
 var _tool_slot: int = 0
 var _flashlight_on: bool
-var _forced_flashlight: bool
-var _tool_before_force: int
 var _carry_query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 var _stand_query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 var _world_mask: int
@@ -318,27 +316,18 @@ func _update_footsteps(delta: float) -> void:
 	Audio.play_one_shot(SURFACE_SOUNDS.get(surface, SURFACE_SOUNDS[&"concrete"]))
 
 
-func force_flashlight(enabled: bool) -> void:
-	if enabled == _forced_flashlight:
-		return
-	_forced_flashlight = enabled
-	if enabled:
-		_tool_before_force = _tool_slot
-		_tool_slot = 0
-	else:
-		_tool_slot = _tool_before_force
-	_update_equipment()
+func equip_lit_flashlight() -> void:
+	_flashlight_on = true
+	_select_tool(0)
 
 
 func _select_tool(slot: int) -> void:
-	if _forced_flashlight:
-		return
 	_tool_slot = slot
 	_update_equipment()
 
 
 func _toggle_flashlight() -> bool:
-	if _forced_flashlight or carried != null or _tool_slot != 0:
+	if carried != null or _tool_slot != 0:
 		return false
 	_flashlight_on = not _flashlight_on
 	_update_flashlight()
@@ -355,7 +344,7 @@ func _update_equipment() -> void:
 
 
 func _update_flashlight() -> void:
-	_lamp.visible = _forced_flashlight or (_flashlight_on and _tool_slot == 0 and carried == null)
+	_lamp.visible = _flashlight_on and _tool_slot == 0 and carried == null
 
 
 func _cancel_input() -> void:

@@ -27,7 +27,7 @@ func test_lot_sprints_during_the_normal_approach_and_displays_the_equipped_steth
 	Settings.set_preference("controls", "sprint_mode", previous_mode)
 
 
-func test_full_dressing_keeps_the_middle_clear_and_has_no_collision_shapes() -> void:
+func test_full_dressing_has_hitboxes_and_keeps_the_middle_clear() -> void:
 	var bay_scene: PackedScene = load("res://src/world/gravel_hill/gravel_hill_bay.tscn") as PackedScene
 	var bay: GravelHillBay = bay_scene.instantiate() as GravelHillBay
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
@@ -43,11 +43,19 @@ func test_full_dressing_keeps_the_middle_clear_and_has_no_collision_shapes() -> 
 	var dressing: UnitDressing = UnitDressing.new()
 	bay.interior.add_child(dressing)
 	dressing.populate(unit, bay.interior, RunRandom.stream("GRAVEL-7Q4M", 1, 1, "walkway"))
-	assert_true(dressing.find_children("*", "CollisionShape3D", true, false).is_empty())
-	assert_true(dressing.find_children("*", "CollisionPolygon3D", true, false).is_empty())
 	for prop: Node in dressing.get_children():
+		var hitbox: StaticBody3D = prop.get_node("Hitbox") as StaticBody3D
+		assert_eq(hitbox.get_child_count(), 1)
 		var bounds: AABB = UnitDressing._bounds(prop as Node3D, Transform3D.IDENTITY)
 		assert_true(bounds.end.x <= 1.0 or bounds.position.x >= 2.0 or bounds.end.z < -1.8)
+	await tree.physics_frame
+	await tree.physics_frame
+	var physics: PhysicsDirectSpaceState3D = bay.get_world_3d().direct_space_state
+	for x: float in [0.5, 2.5]:
+		var hit: Dictionary = _ray(physics, Vector3(x, 0.12, -0.58), Vector3(x, 0.12, -1.2))
+		var collider: Node = hit.get("collider") as Node
+		assert_true(collider != null and dressing.is_ancestor_of(collider))
+	assert_true(_ray(physics, Vector3(1.5, 0.12, -0.2), Vector3(1.5, 0.12, -1.8)).is_empty())
 	bay.free()
 
 
@@ -88,6 +96,8 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	await tree.create_timer(0.1).timeout
 	assert_true(preview._clock.is_stopped())
 	assert_almost_eq(bay._curtain.scale.y, 1.0)
+	player._select_tool(1)
+	assert_false(player._lamp.visible)
 	var approach: Transform3D = bay.threshold.global_transform
 	approach.origin.z += 2.65
 	player.teleport_to(approach)
@@ -96,6 +106,10 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	Input.action_release(&"move_forward")
 	await tree.create_timer(0.25).timeout
 	var before_roll: Vector2 = Vector2(player.global_position.x, player.global_position.z)
+	assert_eq(player._tool_slot, 0)
+	assert_true(player._lamp.visible)
+	# The initial equip should happen once, even if the player toggles during opening.
+	assert_true(player._toggle_flashlight())
 	await preview._door.opened
 	await tree.physics_frame
 	await tree.physics_frame
@@ -110,7 +124,16 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	Input.action_release(&"move_forward")
 	assert_true(bay.to_local(player.global_position).z >= 0.46)
 	assert_true(preview._clock.time_left > 14.0 and preview._clock.time_left <= 15.0)
+	assert_false(player._lamp.visible)
+	assert_true(player._toggle_flashlight())
 	assert_true(player._lamp.visible)
+	player._select_tool(1)
+	assert_false(player._lamp.visible)
+	player._select_tool(0)
+	assert_true(player._lamp.visible)
+	assert_true(player._toggle_flashlight())
+	assert_false(player._lamp.visible)
+	player._select_tool(1)
 
 	Input.action_press(&"move_back")
 	await tree.create_timer(0.45).timeout
@@ -124,6 +147,8 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	var before: float = preview._clock.time_left
 	preview._input(key)
 	assert_true(preview._lot_sheet.visible)
+	var paper: AudioStreamPlayer = Audio.get_child(-1) as AudioStreamPlayer
+	assert_eq(paper.stream.resource_path, "res://assets/audio/ui/paper_02.wav")
 	await tree.create_timer(0.25).timeout
 	assert_true(preview._clock.time_left < before)
 	preview._input(key)
@@ -132,7 +157,8 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	await preview.peek_finished
 	assert_true(preview._clock.is_stopped())
 	assert_false(preview._timer_label.visible)
-	assert_false(player._forced_flashlight)
+	assert_false(player._lamp.visible)
+	assert_eq(player._tool_slot, 1)
 	assert_almost_eq(bay._curtain.scale.y, 0.025)
 	Input.action_press(&"move_forward")
 	await tree.create_timer(0.85).timeout

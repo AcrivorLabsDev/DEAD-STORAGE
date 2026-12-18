@@ -12,10 +12,10 @@ Last updated December 18, 2026 (local)
   Shift sprint works in the normal lot flow.
 - Six bays support seeded dressing. Three are scheduled per day and two on Friday. The
   auctioneer cuts the mounted lock, the latch rises with the door in 1.8 s, and the auctioneer
-  turns back toward the player. The 15 s flashlight peek starts at the threshold and ends with
-  the door open and the bay walkable. Tab opens the lot sheet while the clock runs. Step out of
-  the bay to use F1 → Next unit. Contents sit along the sides and back with prop collision
-  disabled and a clear center aisle.
+  turns back toward the player. The door trigger equips and lights the flashlight once.
+  Tool switches and flashlight toggling stay available during the 15 s peek and after it ends.
+  Tab opens the lot sheet with `paper_02.wav`. Step out of the bay to use F1 → Next unit.
+  Storage items and furniture have fitted hitboxes along the sides and back, with a clear aisle.
 - F1 has regeneration, force cursed, archetype cycling, appraisal, skip peek, and two lot
   viewpoints for free-roam. F9 hides the presentation overlays. F10 saves a dated 1920 × 1080
   nearest-neighbour PNG under `user://screenshots/`.
@@ -59,6 +59,7 @@ Last updated December 18, 2026 (local)
   still need playtesting.
 
 ## Differences from the specs
+- The flashlight equips and switches on when the cut starts. The player can change tools or toggle it during the peek.
 - F9 exposes the night-clock pause state for the future Night phase. M03 has no Night scene or
   night clock to exercise it.
 - New Run still requires a developer build while the auction flow ends at the peek.
@@ -74,7 +75,7 @@ Last updated December 18, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- Retest Shift sprint, the clear aisle after the countdown, and the new opening cue.
+- Retest flashlight and tool switching during the peek, the prop hitboxes after it, and the paper cue.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.

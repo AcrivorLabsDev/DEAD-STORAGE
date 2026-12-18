@@ -16,6 +16,7 @@ func populate(unit: UnitData, anchors: Node3D, rng: RandomNumberGenerator) -> vo
 		var size: int = clampi(box.normal_item_ids.size() + int(box.cursed_item_id != &"") - 1, 0, 2)
 		var prop: Node3D = _place_model(table["boxes"][BOX_SIZES[size]], _anchor(anchors, "Box%d" % (index + 1)), BOX_WIDTHS[size])
 		prop.rotation.y = rng.randf_range(-0.24, 0.24)
+		_add_hitbox(prop)
 		box_props.append(prop)
 
 	var show_ids: Array[StringName] = choose_show_items(unit, rng, int(table["max_show_items"]))
@@ -31,8 +32,10 @@ func populate(unit: UnitData, anchors: Node3D, rng: RandomNumberGenerator) -> vo
 			extent = 0.33
 		var show_item: Node3D = _place_model(normal_items[show_ids[index]]["asset_path"], anchor_position, extent, false)
 		show_item.rotation.y = rng.randf_range(-0.45, 0.45)
+		_add_hitbox(show_item)
 
-	_place_model(table["furniture"][unit.archetype], _anchor(anchors, "Furniture"), 1.25, false)
+	var furniture: Node3D = _place_model(table["furniture"][unit.archetype], _anchor(anchors, "Furniture"), 1.25, false)
+	_add_hitbox(furniture)
 	for id: StringName in unit.signs:
 		match id:
 			&"scratches":
@@ -81,7 +84,7 @@ func _anchor(anchors: Node3D, id: String) -> Vector3:
 func _place_model(path: String, anchor_position: Vector3, extent: float, upscale: bool = true) -> Node3D:
 	var prop: Node3D = Node3D.new()
 	var model: Node3D = (load(path) as PackedScene).instantiate() as Node3D
-	# Some kit imports include collision shapes. The bay scene owns all peek physics.
+	# Normalize imported collision so each solid prop uses one fitted box.
 	for shape: Node in model.find_children("*", "CollisionShape3D", true, false):
 		shape.free()
 	for polygon: Node in model.find_children("*", "CollisionPolygon3D", true, false):
@@ -96,6 +99,19 @@ func _place_model(path: String, anchor_position: Vector3, extent: float, upscale
 	add_child(prop)
 	prop.position = anchor_position
 	return prop
+
+
+func _add_hitbox(prop: Node3D) -> void:
+	var bounds: AABB = _bounds(prop, prop.transform.affine_inverse())
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = bounds.size.max(Vector3.ONE * 0.01)
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	shape.shape = box
+	shape.position = bounds.get_center()
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = "Hitbox"
+	body.add_child(shape)
+	prop.add_child(body)
 
 
 static func _bounds(node: Node3D, parent_transform: Transform3D) -> AABB:

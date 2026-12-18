@@ -157,3 +157,10 @@
 - Restored sprint in Gravel Hill's normal flow. Moved storage dressing to the sides and back
   and removed imported prop collision shapes. The bay walls and peek barrier still work.
 - Verified the new local opener and both remaining local paper variants in the editor.
+
+## December 18, 2026 — M03 prop hitboxes and peek controls
+
+- Added fitted hitboxes to boxes, display items, and furniture along the bay perimeter.
+- Equipped the lit flashlight once on approach. The player can toggle the beam and switch tools
+  throughout the peek, and their selection carries through the countdown.
+- Pinned the lot-sheet cue to `paper_02.wav`.

@@ -94,7 +94,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"clipboard", false, true) and not _debug_open and not Debug.clean_view and not units.is_empty():
 		_lot_sheet.visible = not _lot_sheet.visible
 		if _lot_sheet.visible:
-			Audio.play_one_shot(&"ui/paper")
+			Audio.play_one_shot(&"ui/paper", 2)
 		get_viewport().set_input_as_handled()
 
 
@@ -115,6 +115,7 @@ func _physics_process(_delta: float) -> void:
 			_start_peek()
 	elif bay.in_approach_zone(_player.global_position, float(timing["approach_depth"])):
 		_awaiting_approach = false
+		_player.equip_lit_flashlight()
 		_door.begin(timing)
 
 
@@ -152,7 +153,6 @@ func _on_door_opened() -> void:
 
 func _start_peek() -> void:
 	_build_strip(auction_bays[_index])
-	_player.force_flashlight(true)
 	_clock.start(float(_timing["peek_seconds"]))
 	_update_timer()
 	_timer_label.show()
@@ -161,7 +161,6 @@ func _start_peek() -> void:
 func _finish_peek() -> void:
 	_clock.stop()
 	_timer_label.hide()
-	_player.force_flashlight(false)
 	_release_strip()
 	auction_bays[_index].set_entry_open(true)
 	_finished = true
@@ -201,7 +200,6 @@ func _strip_wall(center: Vector3, extent: Vector3) -> void:
 func _clear_peek() -> void:
 	_clock.stop()
 	_timer_label.hide()
-	_player.force_flashlight(false)
 	_awaiting_approach = false
 	_door_open = false
 	_door.cancel()
