@@ -168,3 +168,8 @@
 ## December 18, 2026 — M03 merged
 
 - Merged the approved Gravel Hill door peek, lot sheet, screenshot tools, and playtest fixes.
+
+## December 18, 2026 — M03 playtest audio follow-up
+
+- Recorded the human's final audio edits for M03. Added the dedicated roll-up opening WAV and
+  removed the long newspaper variant. The lot sheet still uses the short page turn.
