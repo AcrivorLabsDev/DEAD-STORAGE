@@ -13,6 +13,7 @@ Last updated December 18, 2026 (local)
 - The HUD shows the current price, high bidder, next bid, your cash and the auctioneer's call.
   Rival bids raise a paddle and show a bark subtitle. The door closes with a tagged lock.
   The next lot is walkable, with a fade for distances over 15 m. The final sale fades to Evening.
+- Playtest copy is in for all fifteen rival barks, six tenant names and the lot-sheet note.
 - F1 has set cash, rival valuations, force rival win and skip to sold, alongside M03's lot
   controls. F9 hides overlays and F10 captures a 1920 × 1080 frame.
 - Godot 4.8 Linux checks passed with 75 tests, including a three-lot run into Evening.
@@ -43,8 +44,7 @@ Last updated December 18, 2026 (local)
 - Models: `PLACEHOLDER_TitleBackdrop`, `PLACEHOLDER_ChildDrawing`, and Hollis's
   `PLACEHOLDER_Cooler`.
 - The Evening stub shows units won and cash. Delivery and the playable room arrive in M05.
-- Fifteen rival bark placeholders and the lot-sheet tenant and flavour placeholders need text.
-  The auctioneer's chant and the rival barks use subtitles.
+- The auctioneer's chant and the rival barks use subtitles.
 - Ten cursed-item stub entries carry asset references, prices and active tags until M07.
 - Door cues use the supplied opening and closing recordings capped to the 1.8 s movement.
   The lot sheet uses `paper_02.wav`. Wood footsteps use the existing wood creak.
@@ -77,7 +77,7 @@ Last updated December 18, 2026 (local)
 - Capsule art and the game icon (`assets/branding/`) for Milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.
 - Pizza Doggy's answer on Content ID, before any music ships.
-- All `[[WRITE]]` text for v0.1 by Milestone 3.
+- Final v0.1 text review by Milestone 3.
 
 ## Notes from the human
 - (Write anything Codex should know here. Codex reads this section and never edits it.)

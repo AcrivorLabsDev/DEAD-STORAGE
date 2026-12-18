@@ -188,3 +188,7 @@
 - Staged the auctioneer and three rivals, reused the Quaternius idle on the Mixamo rigs,
   and added paddle gestures, tells, chant subtitles and placeholder barks.
 - Added F1 cash, appraisal and settlement controls and a three-lot regression test.
+
+## December 18, 2026 — M04 playtest copy
+
+- Wrote four bid lines and a win line per rival, six tenant names and the lot-sheet note.
