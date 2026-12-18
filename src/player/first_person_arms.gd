@@ -4,19 +4,22 @@ extends CanvasLayer
 
 const TOOL_MODELS: Array[PackedScene] = [
 	preload("res://assets/props/tools/flashlight.glb"),
-	preload("res://assets/props/tools/stethoscope.glb"),
-	preload("res://assets/props/tools/thermal_scanner.glb"),
+	preload("res://src/player/stethoscope_model.tscn"),
+	preload("res://src/player/thermal_scanner_model.tscn"),
 	preload("res://assets/props/tools/uv_flashlight.glb"),
 ]
-const TOOL_SCALES: Array[float] = [0.85, 0.027, 0.52, 1.15]
+const TOOL_SCALES: Array[float] = [0.85, 1.0, 1.0, 1.15]
 const TOOL_ROTATIONS: Array[Vector3] = [
-	Vector3(29.542, 87.767, -3.082), Vector3(0, 0, -10), Vector3(0, 180, 0), Vector3.ZERO,
+	Vector3(29.542, 87.767, -3.082), Vector3(85.335, 64.367, -30.361),
+	Vector3(-73.466, 131.385, 132.049), Vector3.ZERO,
+]
+const TOOL_GRIPS: Array[Vector3] = [
+	Vector3(-0.008, 0.074, -0.040), Vector3(-0.0195, 0.0949, 0.0122),
+	Vector3(0.0074, 0.0816, 0.0219), Vector3(0.015, 0.065, 0.015),
 ]
 
 # Fit the handle in the guard pose's curled fingers with the lens facing forward.
 const FLASHLIGHT_WRIST: Quaternion = Quaternion(0.148194, -0.303662, 0.035891, 0.9405)
-const FLASHLIGHT_GRIP: Vector3 = Vector3(-0.008, 0.074, -0.040)
-const TOOL_GRIP: Vector3 = Vector3(0.015, 0.065, 0.015)
 
 var _animation: AnimationPlayer
 var _skeleton: Skeleton3D
@@ -72,6 +75,9 @@ func set_pose(slot: int, item: Carryable) -> void:
 		pose = &"guard_idle"
 		_camera.position = Vector3(0, 1.87, 0.26)
 		_camera.near = 0.31
+	elif slot == 2:
+		# Carry the scanner at rest below the aiming line.
+		_camera.position.y = 1.835
 	_animation.play(pose)
 	_animation.seek(0.1, true)
 	_animation.pause()
@@ -84,7 +90,7 @@ func set_pose(slot: int, item: Carryable) -> void:
 			_tool_mount.add_child(_shown_tool)
 			_shown_tool.scale = Vector3.ONE * TOOL_SCALES[slot]
 			_shown_tool.rotation_degrees = TOOL_ROTATIONS[slot]
-			_shown_tool.position = FLASHLIGHT_GRIP if using_flashlight else TOOL_GRIP
+			_shown_tool.position = TOOL_GRIPS[slot]
 			PsxMaterializer.new().apply_to(_shown_tool)
 			_tools[slot] = _shown_tool
 		_shown_tool.show()

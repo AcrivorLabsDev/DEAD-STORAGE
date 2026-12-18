@@ -15,9 +15,11 @@ Last updated December 17, 2026 (local)
 - The carry view keeps the shoulders out of frame. Wider boxes with shipping labels are heavy,
   and pickup prompts identify both weights. F1 displays live collision outlines alongside the
   existing teleport, spawn, subtitle and camera-shake shortcuts.
-- Godot 4.8 Linux checks pass with 37 tests. Native Linux mouse motion, both box types, and the
-  collision toggle passed the smoke test. The 1280 × 800 grip and noclip captures are under
-  `docs/screens/` with the `m02-grip-` prefix.
+- The stethoscope rests low on the right. The thermal scanner is handheld size with its display
+  below the aiming line. The empty slot hides the arms.
+- Godot 4.8 Linux checks pass with 38 tests. Native wheel input cycled all slots in both
+  directions, and movement and looking worked with the scanner held. The 1280 × 800 tool,
+  grip, and noclip captures are under `docs/screens/`.
 
 ## Next
 - M03 a and b (storage facility and peek). M02 is fully in v0.1. Continue unlocks with run saving
@@ -57,7 +59,8 @@ Last updated December 17, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- Retest the flashlight grip in Player Test. Merge is on hold until you ask.
+- Retest the tool cycle in Player Test, including walking and looking with the scanner equipped.
+  Merge is on hold until you ask.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.

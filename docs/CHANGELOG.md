@@ -78,3 +78,10 @@
   wrist. Verified that the lens still faces forward when the hand returns after carrying.
 - Reproduced the noclip sphere effect with Show Collision Shapes enabled. The wireframe is
   the player capsule viewed from inside, with the rectangular test room visible beyond it.
+
+## December 17, 2026 — M02 stethoscope and thermal scanner follow-up
+
+- Normalized the supplied stethoscope and thermal scanner in scene wrappers and moved the
+  held props below the aiming line. Added a regression test for their equipped dimensions.
+- Verified wheel cycling in both directions, the empty slot, and movement and look with
+  the scanner selected in the Linux Player Test room.

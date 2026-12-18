@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cd7yjbgvyv3yh"]
+
+[ext_resource type="PackedScene" uid="uid://bc8rg70degt3q" path="res://assets/props/tools/thermal_scanner.glb" id="1"]
+
+[node name="ThermalScannerModel" type="Node3D" unique_id=265001375]
+
+[node name="Model" parent="." unique_id=1922860919 instance=ExtResource("1")]
+transform = Transform3D(0.0055, 0, 0, 0, 0.0055, 0, 0, 0, 0.0055, 0, 0.1485, 0.044)
