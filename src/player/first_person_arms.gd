@@ -10,19 +10,23 @@ const TOOL_MODELS: Array[PackedScene] = [
 ]
 const TOOL_SCALES: Array[float] = [0.85, 1.0, 1.0, 1.15]
 const TOOL_ROTATIONS: Array[Vector3] = [
-	Vector3(29.542, 87.767, -3.082), Vector3(85.335, 64.367, -30.361),
-	Vector3(-73.466, 131.385, 132.049), Vector3.ZERO,
+	Vector3(29.542, 87.767, -3.082), Vector3(74.037, -164.693, 126.849),
+	Vector3(-73.213, 98.217, 80.680), Vector3.ZERO,
 ]
 const TOOL_GRIPS: Array[Vector3] = [
-	Vector3(-0.008, 0.074, -0.040), Vector3(-0.0195, 0.0949, 0.0122),
-	Vector3(0.0074, 0.0816, 0.0219), Vector3(0.015, 0.065, 0.015),
+	Vector3(-0.008, 0.074, -0.040), Vector3(-0.012, 0.077, 0.038),
+	Vector3(-0.006, 0.069, 0.005), Vector3(0.015, 0.065, 0.015),
 ]
 
-# Fit the handle in the guard pose's curled fingers with the lens facing forward.
+# Orient the guard pose's curled fingers around either a forward or an upright grip.
 const FLASHLIGHT_WRIST: Quaternion = Quaternion(0.148194, -0.303662, 0.035891, 0.9405)
+const UPRIGHT_WRIST: Quaternion = Quaternion(-0.484609, 0.048984, -0.204927, 0.848976)
+const FREE_ARM_OFFSET: Vector3 = Vector3(0.0, -3.0, 0.0)
 
 var _animation: AnimationPlayer
 var _skeleton: Skeleton3D
+var _right_hand: int
+var _left_shoulder: int
 var _rig_origin: Vector3
 var _idle_time: float
 var _tools: Dictionary[int, Node3D]
@@ -36,12 +40,14 @@ var _tool_mount: BoneAttachment3D
 
 
 func _ready() -> void:
-	if DisplayServer.get_name() == "headless":
-		return
 	_rig_origin = _rig.position
 	var root: Node3D = %ArmsModel
 	_animation = root.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	_skeleton = root.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	_right_hand = _skeleton.find_bone("hand.R")
+	_left_shoulder = _skeleton.find_bone("shoulder.L")
+	if DisplayServer.get_name() == "headless":
+		return
 	_tool_mount = BoneAttachment3D.new()
 	_tool_mount.bone_name = "hand.R"
 	_skeleton.add_child(_tool_mount)
@@ -59,31 +65,13 @@ func set_pose(slot: int, item: Carryable) -> void:
 		_shown_tool.hide()
 		_shown_tool = null
 	var tool_owned: bool = slot == 0 or StoragePlayer.TOOL_IDS[slot] in RunState.owned_tools
-	_image.visible = item != null or tool_owned
+	var show_arms: bool = item != null or tool_owned
+	_image.visible = show_arms and _tool_mount != null
 	_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE if _image.visible else SubViewport.UPDATE_DISABLED
-	if not _image.visible:
+	if not show_arms:
 		return
-	var using_flashlight: bool = item == null and slot == 0
-	var pose: StringName = &"knife_idle"
-	_camera.position = Vector3(0, 1.79, 0.26)
-	_camera.near = 0.015
-	if item != null:
-		pose = &"relax"
-		_camera.position = Vector3(0, 2.00, 0.57)
-		_camera.near = 0.53
-	elif using_flashlight:
-		pose = &"guard_idle"
-		_camera.position = Vector3(0, 1.87, 0.26)
-		_camera.near = 0.31
-	elif slot == 2:
-		# Carry the scanner at rest below the aiming line.
-		_camera.position.y = 1.835
-	_animation.play(pose)
-	_animation.seek(0.1, true)
-	_animation.pause()
-	if using_flashlight:
-		_skeleton.set_bone_pose_rotation(_tool_mount.bone_idx, FLASHLIGHT_WRIST.normalized())
-	if item == null:
+	_apply_arm_pose(slot, item != null)
+	if item == null and _tool_mount != null:
 		_shown_tool = _tools.get(slot)
 		if _shown_tool == null:
 			_shown_tool = TOOL_MODELS[slot].instantiate() as Node3D
@@ -96,8 +84,36 @@ func set_pose(slot: int, item: Carryable) -> void:
 		_shown_tool.show()
 
 
+func _apply_arm_pose(slot: int, box_held: bool) -> void:
+	var pose: StringName = &"knife_idle"
+	var wrist: Quaternion = UPRIGHT_WRIST
+	_camera.position = Vector3(0, 1.79, 0.26)
+	_camera.near = 0.015
+	if box_held:
+		pose = &"relax"
+		_camera.position = Vector3(0, 2.00, 0.57)
+		_camera.near = 0.53
+	elif slot <= 2:
+		pose = &"guard_idle"
+		_camera.position = Vector3(0, 1.87, 0.26)
+		_camera.near = 0.31
+		if slot == 0:
+			wrist = FLASHLIGHT_WRIST
+
+	# The importer can omit constant tracks, so clear the off-camera offset before sampling.
+	_skeleton.set_bone_pose_position(_left_shoulder, _skeleton.get_bone_rest(_left_shoulder).origin)
+	_animation.play(pose)
+	_animation.seek(0.1, true)
+	_animation.pause()
+	if not box_held:
+		var shoulder: Vector3 = _skeleton.get_bone_pose_position(_left_shoulder)
+		_skeleton.set_bone_pose_position(_left_shoulder, shoulder + FREE_ARM_OFFSET)
+		if pose == &"guard_idle":
+			_skeleton.set_bone_pose_rotation(_right_hand, wrist.normalized())
+
+
 func sway(delta: float, turn: Vector2, bob: float) -> void:
-	if _animation == null:
+	if _tool_mount == null:
 		return
 	_idle_time += delta
 	_rig.position = _rig_origin + Vector3(turn.x * 0.09, bob - turn.y * 0.09 + sin(_idle_time * 2.0) * 0.007, 0.0)

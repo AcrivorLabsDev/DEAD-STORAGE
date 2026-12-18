@@ -235,3 +235,30 @@ func test_room_has_distinct_light_and_heavy_box_fixtures() -> void:
 	assert_ne(light.prompt_key, heavy.prompt_key)
 	assert_true((heavy.shape.shape as BoxShape3D).size.x > (light.shape.shape as BoxShape3D).size.x)
 	world.free()
+
+
+func test_tool_grips_hide_the_free_arm_and_box_carry_restores_it() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var world: Node3D = Node3D.new()
+	tree.root.add_child(world)
+	var player: StoragePlayer = PLAYER.instantiate() as StoragePlayer
+	world.add_child(player)
+	var arms: FirstPersonArms = player.get_node("%FirstPersonArms") as FirstPersonArms
+	var skeleton: Skeleton3D = arms._skeleton
+	var left_shoulder: int = skeleton.find_bone("shoulder.L")
+	for slot: int in [0, 1, 2, 1, 2]:
+		player._select_tool(slot)
+		assert_true(skeleton.get_bone_pose_position(left_shoulder).y < -2.0)
+		assert_true(skeleton.get_bone_pose_position(left_shoulder).y > -3.5)
+
+	var right_hand: int = skeleton.find_bone("hand.R")
+	var scanner_rotation: Basis = Basis.from_euler(FirstPersonArms.TOOL_ROTATIONS[2] * (PI / 180.0))
+	var scanner_up: Vector3 = skeleton.global_basis * skeleton.get_bone_global_pose(right_hand).basis * scanner_rotation.y
+	assert_true(scanner_up.normalized().dot(Vector3.UP) > 0.999)
+
+	var box: Carryable = _add_box(world, Vector3(0, 1, -1))
+	assert_true(player.take(box))
+	assert_true(skeleton.get_bone_pose_position(left_shoulder).y > 0.0)
+	player._release_carry()
+	assert_true(skeleton.get_bone_pose_position(left_shoulder).y < -2.0)
+	world.free()

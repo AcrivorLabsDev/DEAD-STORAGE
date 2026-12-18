@@ -85,3 +85,9 @@
   held props below the aiming line. Added a regression test for their equipped dimensions.
 - Verified wheel cycling in both directions, the empty slot, and movement and look with
   the scanner selected in the Linux Player Test room.
+
+## December 17, 2026 — M02 one-handed tools and grip follow-up
+
+- Hid the free arm for equipped tools and restored both arms for box carrying.
+- Fitted the stethoscope stem inside the curled fingers and posed the scanner upright in
+  the right hand. Verified the scanner grip returns after dropping a box.
