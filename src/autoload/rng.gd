@@ -24,11 +24,7 @@ func stream(stream_name: String) -> RandomNumberGenerator:
 		_week = RunState.week
 		_day = RunState.day
 	if not _streams.has(stream_name):
-		var generator: RandomNumberGenerator = RandomNumberGenerator.new()
-		# SHA-256 avoids dependence on Godot's Variant hash for the seed material.
-		var material: String = JSON.stringify([_seed, _week, _day, stream_name])
-		generator.seed = material.sha256_buffer().decode_s64(0)
-		_streams[stream_name] = generator
+		_streams[stream_name] = RunRandom.stream(_seed, _week, _day, stream_name)
 	return _streams[stream_name]
 
 

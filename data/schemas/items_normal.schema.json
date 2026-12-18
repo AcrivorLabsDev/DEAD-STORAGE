@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "tier",
+          "asset_path"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "tier": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "enum": [
+              "junk",
+              "common",
+              "valuable",
+              "jackpot"
+            ]
+          },
+          "asset_path": {
+            "type": "string",
+            "format": "resource_path",
+            "pattern": "^res://assets/.+[.]glb$"
+          }
+        }
+      }
+    }
+  }
+}

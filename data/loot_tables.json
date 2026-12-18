@@ -1,0 +1,114 @@
+{
+  "tiers": {
+    "junk": {
+      "liquidation_range": [
+        2,
+        15
+      ],
+      "items": [
+        "cone",
+        "pallet",
+        "parking_line",
+        "wheel_stop",
+        "mop_bucket",
+        "trash_can",
+        "moving_blanket",
+        "tote",
+        "crate",
+        "tires_stack"
+      ]
+    },
+    "common": {
+      "liquidation_range": [
+        15,
+        60
+      ],
+      "items": [
+        "chair",
+        "fan",
+        "ladder",
+        "toolbox",
+        "mattress",
+        "rug_roll",
+        "suitcase",
+        "toy_box",
+        "golf_bag",
+        "first_aid"
+      ]
+    },
+    "valuable": {
+      "liquidation_range": [
+        60,
+        250
+      ],
+      "items": [
+        "monitor",
+        "vacuum",
+        "desk",
+        "bookshelf",
+        "dresser",
+        "bike",
+        "tv",
+        "washer",
+        "fridge",
+        "guitar_case"
+      ]
+    },
+    "jackpot": {
+      "liquidation_range": [
+        250,
+        900
+      ],
+      "items": [
+        "safe",
+        "cash_box",
+        "trunk",
+        "frame_picture",
+        "sofa",
+        "stilllife_023",
+        "abstracts_024",
+        "mythology_020",
+        "landscapes_015",
+        "religious_015"
+      ]
+    }
+  },
+  "tables": {
+    "estate": {
+      "junk": 25,
+      "common": 46,
+      "valuable": 25,
+      "jackpot": 4
+    },
+    "hoarder": {
+      "junk": 45,
+      "common": 42,
+      "valuable": 11,
+      "jackpot": 2
+    },
+    "student": {
+      "junk": 39,
+      "common": 43,
+      "valuable": 16,
+      "jackpot": 2
+    },
+    "contractor": {
+      "junk": 35,
+      "common": 40,
+      "valuable": 22,
+      "jackpot": 3
+    },
+    "occultist": {
+      "junk": 39,
+      "common": 39,
+      "valuable": 19,
+      "jackpot": 3
+    },
+    "nearly_empty": {
+      "junk": 52,
+      "common": 36,
+      "valuable": 11,
+      "jackpot": 1
+    }
+  }
+}

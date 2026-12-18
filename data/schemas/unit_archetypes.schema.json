@@ -1,0 +1,195 @@
+{
+  "type": "object",
+  "required": [
+    "sizes",
+    "days_delinquent",
+    "tenant_name_keys",
+    "cursed_chance",
+    "cursed_sign_chance",
+    "clean_sign_chance",
+    "archetypes",
+    "cursed_appraisal_share"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sizes": {
+      "type": "object",
+      "required": [
+        "S",
+        "M",
+        "L"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "S": {
+          "type": "object",
+          "required": [
+            "box_count",
+            "items_per_box",
+            "second_curse_chance"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "box_count": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "items_per_box": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "second_curse_chance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "M": {
+          "type": "object",
+          "required": [
+            "box_count",
+            "items_per_box",
+            "second_curse_chance"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "box_count": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "items_per_box": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "second_curse_chance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "L": {
+          "type": "object",
+          "required": [
+            "box_count",
+            "items_per_box",
+            "second_curse_chance"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "box_count": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "items_per_box": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "second_curse_chance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "days_delinquent": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "tenant_name_keys": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^LOT_TENANT_[0-9]+$"
+      },
+      "minItems": 1
+    },
+    "cursed_chance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "cursed_sign_chance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "clean_sign_chance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "archetypes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "weight",
+          "loot_table",
+          "sign_weights"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "weight": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "loot_table": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "sign_weights": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "cursed_appraisal_share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

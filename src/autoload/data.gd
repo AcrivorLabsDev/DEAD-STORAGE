@@ -50,6 +50,10 @@ func reload() -> bool:
 				validation_errors.append("%s $: data file missing" % data_path)
 	if next_tables.is_empty() and validation_errors.is_empty():
 		validation_errors.append("%s $: no data tables found" % ROOT)
+	if validation_errors.is_empty():
+		var unit_error: String = UnitGenerator.validate_tables(next_tables)
+		if not unit_error.is_empty():
+			validation_errors.append(unit_error)
 	if not validation_errors.is_empty():
 		for error: String in validation_errors:
 			push_error(error)
