@@ -141,3 +141,13 @@
 - Covered the peek timer, clipboard, threshold, and deterministic previews in the project tests.
   Reduced the lot sun to two shadow splits and measured 181 visible-plus-shadow draw calls at peak
   across 50 views.
+
+## December 18, 2026 — M03 walk-up and door playtest fixes
+
+- Start the cut when the player approaches under their own control. Start the peek
+  when they reach the threshold after the door opens.
+- Mounted the lock and latch on the curtain, kept the dropped lock on the ground,
+  and turned the auctioneer toward the player after the door opens.
+- Released the threshold at zero and replaced the solid row collision with walls
+  so the player can walk into the open unit. Capped the opening cue at 1.8 s while
+  the source recording awaits editing.

@@ -8,10 +8,12 @@ Last updated December 18, 2026 (local)
 ## Now
 - M03 part b is complete on `m03-facility-and-peek`, waiting for your merge after playtest.
 - In the editor, New Run opens Gravel Hill. F1 → Open Gravel Hill Test and F6 on
-  `src/world/facility_gravel_hill.tscn` also start the door sequence.
+  `src/world/facility_gravel_hill.tscn` also open the lot. Walk toward the auctioneer at the active bay to start the door sequence.
 - Six bays support seeded dressing. Three are scheduled per day and two on Friday. The
-  auctioneer cuts the lock, the door opens in 1.8 s, and the flashlight stays on during the 15 s
-  peek. Tab opens the lot sheet while the clock runs. After the peek, F1 → Next unit advances.
+  auctioneer cuts the mounted lock, the latch rises with the door in 1.8 s, and the auctioneer
+  turns back toward the player. The 15 s flashlight peek starts at the threshold and ends with
+  the door open and the bay walkable. Tab opens the lot sheet while the clock runs. Step out of
+  the bay to use F1 → Next unit.
 - F1 has regeneration, force cursed, archetype cycling, appraisal, skip peek, and two lot
   viewpoints for free-roam. F9 hides the presentation overlays. F10 saves a dated 1920 × 1080
   nearest-neighbour PNG under `user://screenshots/`.
@@ -41,8 +43,9 @@ Last updated December 18, 2026 (local)
 - Models: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn` and the gray `PLACEHOLDER_ChildDrawing`
   on a box when that sign rolls.
 - Data: ten cursed-item stub entries with asset references, prices and active tags until M07.
-- Audio: the opening door uses the slam fallback until the opening recording arrives. Wood
-  footsteps use the existing wood creak until a dedicated set is supplied.
+- Audio: playback of the 57.16 s door fallback is capped at 1.8 s. The human is selecting
+  and trimming the opening take and will remove the long paper variant. Wood footsteps use
+  the existing wood creak until a dedicated set is supplied.
 - Lot-sheet text placeholders cover six previous-tenant names and the flavour line.
 
 ## Known issues
@@ -69,7 +72,7 @@ Last updated December 18, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- Do ten peeks and check the lock cut, door tension, camera glide, sign visibility, and sound.
+- Retest the walk-up, lock and latch, threshold release, and door sound after the audio edit.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.

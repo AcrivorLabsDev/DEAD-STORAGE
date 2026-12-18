@@ -20,6 +20,7 @@ var _leg_rest: Array[Quaternion] = []
 var _arm_bones: Array[int] = []
 var _arm_rest: Array[Quaternion] = []
 var _timing: Dictionary
+var _facing_player: bool
 
 
 func _ready() -> void:
@@ -36,17 +37,23 @@ func _ready() -> void:
 	_actor.hide()
 
 
-func begin(bay: GravelHillBay, player: StoragePlayer, timing: Dictionary) -> void:
+func stage(bay: GravelHillBay, player: StoragePlayer) -> void:
 	cancel()
 	_bay = bay
 	_player = player
-	_timing = timing
-	var lock_point: Vector3 = bay.lock_position()
-	var stop: Vector3 = Vector3(lock_point.x + 0.21, 0.04, lock_point.z + 0.94)
-	var start: Vector3 = stop + Vector3(0.92, 0.0, 1.16)
-	_actor.global_position = start
-	_actor.rotation.y = atan2(-(stop - start).z, (stop - start).x)
+	_actor.global_position = _cut_position() + Vector3(0.92, 0.0, 1.16)
 	_actor.show()
+	_facing_player = true
+	_face_player(1.0)
+
+
+func begin(timing: Dictionary) -> void:
+	_timing = timing
+	_facing_player = false
+	var lock_point: Vector3 = _bay.lock_position()
+	var stop: Vector3 = _cut_position()
+	var start: Vector3 = _actor.global_position
+	_face_direction(stop - start)
 	_cutters.global_position = lock_point + Vector3(0.0, 0.015, 0.44)
 
 	_tween = create_tween()
@@ -59,21 +66,47 @@ func begin(bay: GravelHillBay, player: StoragePlayer, timing: Dictionary) -> voi
 	_tween.parallel().tween_property(_bay.lock, "rotation_degrees:z", -67.0, float(_timing["drop_seconds"]))
 	_tween.tween_callback(_begin_roll)
 	_bay.roll_up(_tween, float(_timing["open_seconds"]))
-	_tween.parallel().tween_property(_player, "global_position", _bay.threshold.global_position, float(_timing["open_seconds"])).set_trans(Tween.TRANS_SINE)
 	_tween.parallel().tween_method(_walk.bind(stop, stop + Vector3(1.33, 0.0, 0.29)), 0.0, 1.0, float(_timing["open_seconds"]))
-	_tween.tween_callback(opened.emit)
+	_tween.tween_callback(_complete_roll)
 
 
 func cancel() -> void:
+	_facing_player = false
 	if _tween != null:
 		_tween.kill()
 		_tween = null
 	if is_instance_valid(_bay):
 		_bay.close()
+		_bay = null
 	for index: int in _arm_bones.size():
 		_skeleton.set_bone_pose_rotation(_arm_bones[index], _arm_rest[index])
 	_actor.hide()
 	_cutters.hide()
+
+
+func _process(delta: float) -> void:
+	if _facing_player:
+		_face_player(1.0 - exp(-8.0 * delta))
+
+
+func _complete_roll() -> void:
+	_facing_player = true
+	opened.emit()
+
+
+func _cut_position() -> Vector3:
+	var point: Vector3 = _bay.lock_position()
+	return Vector3(point.x + 0.21, 0.04, point.z + 0.94)
+
+
+func _face_direction(direction: Vector3) -> void:
+	_actor.rotation.y = atan2(-direction.z, direction.x)
+
+
+func _face_player(weight: float) -> void:
+	var direction: Vector3 = _player.global_position - _actor.global_position
+	if Vector2(direction.x, direction.z).length_squared() > 0.01:
+		_actor.rotation.y = lerp_angle(_actor.rotation.y, atan2(-direction.z, direction.x), weight)
 
 
 func _cache_bones(suffixes: Array[String], bones: Array[int], rests: Array[Quaternion]) -> void:
@@ -147,6 +180,6 @@ func _release_lock() -> void:
 
 func _begin_roll() -> void:
 	Audio.play_cued(&"sfx/facility/padlock_drop", &"SUBTITLE_PADLOCK_DROP", _bay.lock)
-	Audio.play_cued(OPEN_SOUND if Audio.has_sound(OPEN_SOUND) else SLAM_SOUND, &"SUBTITLE_ROLLUP", _bay.threshold)
-	_actor.rotation.y = -0.21
+	Audio.play_cued(OPEN_SOUND if Audio.has_sound(OPEN_SOUND) else SLAM_SOUND, &"SUBTITLE_ROLLUP", _bay.threshold, float(_timing["open_seconds"]))
+	_face_direction(Vector3(1.33, 0.0, 0.29))
 	_player.shake(0.016, float(_timing["open_seconds"]))

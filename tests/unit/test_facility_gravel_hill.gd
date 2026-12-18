@@ -61,15 +61,33 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	var preview: FacilityGravelHill = _add_preview(tree)
 	var player: StoragePlayer = preview.get_node("%WorldArt").get_node("%Player") as StoragePlayer
 	var bay: GravelHillBay = preview.auction_bays[0]
+	assert_eq(player.global_transform, preview._arrival.global_transform)
+	await tree.create_timer(0.1).timeout
+	assert_true(preview._clock.is_stopped())
+	assert_almost_eq(bay._curtain.scale.y, 1.0)
+	var approach: Transform3D = bay.threshold.global_transform
+	approach.origin.z += 2.65
+	player.teleport_to(approach)
+	Input.action_press(&"move_forward")
+	await tree.create_timer(0.5).timeout
+	Input.action_release(&"move_forward")
+	await tree.create_timer(0.25).timeout
+	var before_roll: Vector2 = Vector2(player.global_position.x, player.global_position.z)
 	await preview._door.opened
-	assert_almost_eq(preview._clock.time_left, 15.0)
+	await tree.physics_frame
+	await tree.physics_frame
+	assert_almost_eq(Vector2(player.global_position.x, player.global_position.z).distance_to(before_roll), 0.0, 0.01)
+	assert_true(preview._clock.is_stopped())
+	assert_false(bay._latch.visible)
+	assert_true(bay._latch.position.y > 2.0)
 	assert_almost_eq(bay._curtain.scale.y, 0.025)
-	assert_true(player._lamp.visible)
 
 	Input.action_press(&"move_forward")
-	await tree.create_timer(0.45).timeout
+	await tree.create_timer(0.85).timeout
 	Input.action_release(&"move_forward")
 	assert_true(bay.to_local(player.global_position).z >= 0.46)
+	assert_true(preview._clock.time_left > 14.0 and preview._clock.time_left <= 15.0)
+	assert_true(player._lamp.visible)
 
 	Input.action_press(&"move_back")
 	await tree.create_timer(0.45).timeout
@@ -87,14 +105,30 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	assert_true(preview._clock.time_left < before)
 	preview._input(key)
 	assert_false(preview._lot_sheet.visible)
-	preview._skip_peek()
+	preview._clock.start(0.10)
+	await preview.peek_finished
 	assert_true(preview._clock.is_stopped())
 	assert_false(preview._timer_label.visible)
 	assert_false(player._forced_flashlight)
 	assert_almost_eq(bay._curtain.scale.y, 0.025)
+	Input.action_press(&"move_forward")
+	await tree.create_timer(0.85).timeout
+	Input.action_release(&"move_forward")
+	assert_true(bay.to_local(player.global_position).z < -0.6)
 	preview._next_unit()
+	assert_eq(preview._index, 0)
+
+	Input.action_press(&"move_back")
+	await tree.create_timer(1.05).timeout
+	Input.action_release(&"move_back")
+	assert_true(bay.to_local(player.global_position).z > 0.48)
+	var before_next: Vector3 = player.global_position
+	preview._next_unit()
+	assert_eq(player.global_position, before_next)
 	assert_eq(preview._index, 1)
 	assert_almost_eq(bay._curtain.scale.y, 1.0)
+	assert_true(bay._latch.visible)
+	assert_eq(bay.lock.transform, bay._lock_pose)
 	preview.free()
 	RunState.phase = previous_phase
 	RunState.seed_code = previous_seed

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://x5rs57u6hr8a"]
 
-[ext_resource type="PackedScene" path="res://src/world/gravel_hill/gravel_hill_bay.tscn" id="Bay"]
+[ext_resource type="PackedScene" uid="uid://b2tgb17p0iecv" path="res://src/world/gravel_hill/gravel_hill_bay.tscn" id="Bay"]
 [ext_resource type="PackedScene" uid="uid://boi08t7ggtwab" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Bin_Outdoor_A.glb" id="Bin_Outdoor"]
 [ext_resource type="PackedScene" uid="uid://cq6i4vgx0glla" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Bollard_A.glb" id="Bollard"]
 [ext_resource type="PackedScene" uid="uid://c5jfgmogp3u31" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Fence_3m_A.glb" id="Fence_3m"]
@@ -43,8 +43,8 @@ size = Vector2(70, 60)
 [sub_resource type="BoxShape3D" id="YardShape"]
 size = Vector3(70, 0.2, 60)
 
-[sub_resource type="BoxShape3D" id="RowEndShape"]
-size = Vector3(18.25, 2.6, 3)
+[sub_resource type="BoxShape3D" id="BoxShape3D_8dqq0"]
+size = Vector3(18.1, 2.6, 0.1)
 
 [sub_resource type="BoxShape3D" id="OfficeShape"]
 size = Vector3(6, 2.7, 3.255)
@@ -98,9 +98,9 @@ mesh = SubResource("GravelMesh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3)
 shape = SubResource("YardShape")
 
-[node name="BuildingBounds" type="CollisionShape3D" parent="Yard" unique_id=1398814125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -3.48)
-shape = SubResource("RowEndShape")
+[node name="StorageBackWall" type="CollisionShape3D" parent="Yard" unique_id=1398814125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -4.95)
+shape = SubResource("BoxShape3D_8dqq0")
 
 [node name="OfficeBounds" type="CollisionShape3D" parent="Yard" unique_id=492750823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.35, -0.1725)

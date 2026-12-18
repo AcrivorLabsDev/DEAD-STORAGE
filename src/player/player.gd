@@ -114,10 +114,14 @@ func set_noclip(enabled: bool) -> void:
 	velocity = Vector3.ZERO
 
 
-func teleport_to(pose: Transform3D, pitch: float = 0.0) -> void:
+func body_radius() -> float:
+	return (_collision.shape as CapsuleShape3D).radius
+
+
+func teleport_to(pose: Transform3D) -> void:
 	global_transform = pose
 	_yaw = rotation.y
-	_pitch = pitch
+	_pitch = 0.0
 	velocity = Vector3.ZERO
 	reset_physics_interpolation()
 

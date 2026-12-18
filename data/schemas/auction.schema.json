@@ -107,7 +107,8 @@
         "cut_seconds",
         "drop_seconds",
         "open_seconds",
-        "peek_strip_depth"
+        "peek_strip_depth",
+        "approach_depth"
       ],
       "additionalProperties": false,
       "properties": {
@@ -124,6 +125,10 @@
           "minimum": 0.1
         },
         "open_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "approach_depth": {
           "type": "number",
           "minimum": 0.1
         },

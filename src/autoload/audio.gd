@@ -25,7 +25,7 @@ func play_one_shot(sound_id: StringName) -> void:
 	player.play()
 
 
-func play_with_subtitle(stream: AudioStream, text_key: StringName, speaker: StringName, source: Node3D = null) -> void:
+func play_with_subtitle(stream: AudioStream, text_key: StringName, speaker: StringName, source: Node3D = null, max_seconds: float = 0.0) -> void:
 	if stream == null:
 		return
 	if source == null:
@@ -35,6 +35,7 @@ func play_with_subtitle(stream: AudioStream, text_key: StringName, speaker: Stri
 		add_child(player)
 		player.finished.connect(player.queue_free)
 		player.play()
+		_limit_one_shot(player, stream, max_seconds)
 	else:
 		var player: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 		player.stream = stream
@@ -42,16 +43,28 @@ func play_with_subtitle(stream: AudioStream, text_key: StringName, speaker: Stri
 		source.add_child(player)
 		player.finished.connect(player.queue_free)
 		player.play()
-	Events.subtitle_started.emit(text_key, speaker, maxf(stream.get_length(), 1.2), source)
+		_limit_one_shot(player, stream, max_seconds)
+	var duration: float = maxf(stream.get_length(), 1.2)
+	if max_seconds > 0.0:
+		duration = minf(duration, max_seconds)
+	Events.subtitle_started.emit(text_key, speaker, duration, source)
 
 
-func play_cued(sound_id: StringName, text_key: StringName, source: Node3D = null) -> void:
+func play_cued(sound_id: StringName, text_key: StringName, source: Node3D = null, max_seconds: float = 0.0) -> void:
 	var variant: AudioStreamPlayer = _player(sound_id)
 	if variant == null:
 		return
 	var stream: AudioStream = variant.stream
 	variant.free()
-	play_with_subtitle(stream, text_key, &"", source)
+	play_with_subtitle(stream, text_key, &"", source, max_seconds)
+
+
+func _limit_one_shot(player: Node, stream: AudioStream, max_seconds: float) -> void:
+	if max_seconds > 0.0 and stream.get_length() > max_seconds:
+		var fade: float = minf(0.08, max_seconds)
+		var tween: Tween = player.create_tween()
+		tween.tween_property(player, "volume_db", -60.0, fade).set_delay(max_seconds - fade)
+		tween.tween_callback(player.queue_free)
 
 
 func play_loop(sound_id: StringName, owner_node: Node) -> void:

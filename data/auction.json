@@ -33,6 +33,7 @@
     "cut_seconds": 0.55,
     "drop_seconds": 0.4,
     "open_seconds": 1.8,
-    "peek_strip_depth": 1.0
+    "peek_strip_depth": 1.0,
+    "approach_depth": 2.6
   }
 }

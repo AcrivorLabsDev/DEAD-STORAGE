@@ -21,6 +21,8 @@ var _debug_open: bool = false
 var _show_details: bool = false
 var _free_roam: bool = false
 var _finished: bool = false
+var _awaiting_approach: bool
+var _door_open: bool
 var _seconds_displayed: int = -1
 var _door: DoorSequence = DoorSequence.new()
 var _clock: Timer = Timer.new()
@@ -57,7 +59,7 @@ func _ready() -> void:
 	_door.name = "DoorSequence"
 	_world_art.add_child(_door)
 	_materializer.apply_to(_door)
-	_door.opened.connect(_start_peek)
+	_door.opened.connect(_on_door_opened)
 	RunState.phase = RunState.Phase.DUSK
 	if RunState.seed_code.is_empty():
 		Rng.start_run(Rng.make_seed_code())
@@ -101,6 +103,20 @@ func _process(delta: float) -> void:
 		_update_timer()
 
 
+func _physics_process(_delta: float) -> void:
+	if _debug_open or not _awaiting_approach:
+		return
+	var bay: GravelHillBay = auction_bays[_index]
+	var timing: Dictionary = _timing["door_sequence"]
+	if _door_open:
+		if bay.in_peek_strip(_player.global_position, float(timing["peek_strip_depth"]), _player.body_radius()):
+			_awaiting_approach = false
+			_start_peek()
+	elif bay.in_approach_zone(_player.global_position, float(timing["approach_depth"])):
+		_awaiting_approach = false
+		_door.begin(timing)
+
+
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -124,16 +140,18 @@ func _open_current() -> void:
 	_update_details()
 	_player.set_noclip(false)
 	_player.allow_preview_sprint = false
-	_player.freeze_movement(true)
-	var start: Transform3D = bay.threshold.global_transform
-	start.origin.z += 2.05
-	_player.teleport_to(start, deg_to_rad(-15.0))
-	_door.begin(bay, _player, _timing["door_sequence"])
+	_awaiting_approach = true
+	_door.stage(bay, _player)
+
+
+func _on_door_opened() -> void:
+	# A player can walk away during the cut. Only start their clock once they're in the strip.
+	_door_open = true
+	_awaiting_approach = true
 
 
 func _start_peek() -> void:
 	_build_strip(auction_bays[_index])
-	_player.freeze_movement(false)
 	_player.force_flashlight(true)
 	_clock.start(float(_timing["peek_seconds"]))
 	_update_timer()
@@ -144,6 +162,8 @@ func _finish_peek() -> void:
 	_clock.stop()
 	_timer_label.hide()
 	_player.force_flashlight(false)
+	_release_strip()
+	auction_bays[_index].set_entry_open(true)
 	_finished = true
 	peek_finished.emit(units[_index])
 
@@ -161,7 +181,7 @@ func _build_strip(bay: GravelHillBay) -> void:
 	_strip.name = "PeekStrip"
 	bay.add_child(_strip)
 	# The existing door collider forms the invisible front wall.
-	var front: float = 0.195
+	var front: float = bay.door_front()
 	const WALL: float = 0.08
 	var span: float = depth + WALL * 2.0
 	_strip_wall(Vector3(0.24, 1.3, front + depth * 0.5), Vector3(WALL, 2.6, span))
@@ -182,15 +202,29 @@ func _clear_peek() -> void:
 	_clock.stop()
 	_timer_label.hide()
 	_player.force_flashlight(false)
+	_awaiting_approach = false
+	_door_open = false
 	_door.cancel()
-	if is_instance_valid(_strip):
-		_strip.get_parent().remove_child(_strip)
-		_strip.queue_free()
-		_strip = null
+	_release_strip()
 	if is_instance_valid(_dressing):
 		_dressing.get_parent().remove_child(_dressing)
 		_dressing.queue_free()
 		_dressing = null
+
+
+func _release_strip() -> void:
+	if is_instance_valid(_strip):
+		_strip.get_parent().remove_child(_strip)
+		_strip.queue_free()
+		_strip = null
+
+
+func _can_reset_bay() -> bool:
+	if not _door_open or not auction_bays[_index].occupies_doorway_or_interior(_player.global_position, _player.body_radius()):
+		return true
+	_details.text = tr("DEBUG_STEP_OUTSIDE_UNIT")
+	_details.show()
+	return false
 
 
 func _attach_debug_ui() -> void:
@@ -220,7 +254,7 @@ func _skip_peek() -> void:
 
 
 func _next_unit() -> void:
-	if not _finished and not _free_roam:
+	if (not _finished and not _free_roam) or not _can_reset_bay():
 		return
 	_index = (_index + 1) % units.size()
 	_revision = 0
@@ -230,16 +264,22 @@ func _next_unit() -> void:
 
 
 func _regenerate() -> void:
+	if not _can_reset_bay():
+		return
 	_revision += 1
 	_refresh_unit()
 
 
 func _toggle_force_cursed() -> void:
+	if not _can_reset_bay():
+		return
 	_force_cursed = not _force_cursed
 	_refresh_unit()
 
 
 func _cycle_archetype() -> void:
+	if not _can_reset_bay():
+		return
 	var archetypes: Array = Data.table("unit_archetypes")["archetypes"].keys()
 	_archetype = archetypes[(archetypes.find(units[_index].archetype) + 1) % archetypes.size()]
 	_refresh_unit()
