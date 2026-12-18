@@ -121,3 +121,8 @@
   post. Removed the flickering road tiles from the gravel yard.
 - Computed PSX fog at each surface pixel and extended the outdoor fog distance. Opted the office
   out of vertex snapping to keep its sign stable.
+
+## December 18, 2026 — M03 part a tool switching while sprinting
+
+- Number keys and both scroll directions switch equipment with Shift held. Added input regression
+  coverage for all three paths.

@@ -12,11 +12,11 @@ Last updated December 18, 2026 (local)
 - Six bays are built. The generator schedules three per day and two on Friday. All doors are closed
   in part a. New Run still opens Player Test in developer builds.
 - Gravel Hill playtest fixes restore Shift sprint in the preview, F flashlight while sprinting,
-  and the stethoscope HUD label. Added collision for the bin, gate bollards and lamp post, and
+  tool switching while sprinting, and the stethoscope HUD label. Added collision for the bin, gate bollards and lamp post, and
   aligned the office collider with its front wall.
 - The flashlight lights the gravel, the office retains its colors from the fence, and the office
   sign uses unsnapped geometry. Removed the two road tiles in front of the office.
-- Linux Godot 4.8 checks passed with 54 tests. The 10,080-unit demo simulation produced 34.63%
+- Linux Godot 4.8 checks passed with 55 tests. The 10,080-unit demo simulation produced 34.63%
   cursed units and met all normal-loot targets.
   Visible plus shadow draw calls peaked at 233 across 18 sampled views.
 - The three M02 editor scene saves are backed up separately on `fix/m02-scene-saves`.

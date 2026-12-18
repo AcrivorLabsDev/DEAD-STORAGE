@@ -140,13 +140,13 @@ func _apply_action_presses() -> void:
 			_crouch_toggled = not _crouch_toggled
 		if Input.is_action_just_pressed(&"sprint", true):
 			_sprint_toggled = not _sprint_toggled
-	if Input.is_action_just_pressed(&"tool_next", true):
+	if Input.is_action_just_pressed(&"tool_next"):
 		_select_tool(posmod(_tool_slot + 1, TOOL_IDS.size()))
-	elif Input.is_action_just_pressed(&"tool_prev", true):
+	elif Input.is_action_just_pressed(&"tool_prev"):
 		_select_tool(posmod(_tool_slot - 1, TOOL_IDS.size()))
 	else:
 		for index: int in TOOL_ACTIONS.size():
-			if Input.is_action_just_pressed(TOOL_ACTIONS[index], true):
+			if Input.is_action_just_pressed(TOOL_ACTIONS[index]):
 				_select_tool(index)
 
 
