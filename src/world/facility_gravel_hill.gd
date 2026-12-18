@@ -4,7 +4,7 @@ extends GamePresentation
 
 const RIVAL_MOTION: PackedScene = preload("res://assets/animations/quaternius_ual2/UAL2_Standard.glb")
 const RIVAL_SPOTS: Array[Vector3] = [
-	Vector3(-0.78, 0.03, 0.92), Vector3(0.13, 0.03, 1.78), Vector3(3.21, 0.03, 2.12),
+	Vector3(-1.20, 0.03, 1.30), Vector3(0.03, 0.03, 1.10), Vector3(4.55, 0.03, 1.38),
 ]
 
 signal peek_finished(unit: UnitData)
@@ -24,7 +24,6 @@ var _archetype: String = ""
 var _force_cursed: bool = false
 var _debug_open: bool = false
 var _show_details: bool = false
-var _free_roam: bool = false
 var _result_left: float
 var _travelling: bool
 var _pass_armed: bool
@@ -546,7 +545,7 @@ func _finish_travel() -> void:
 
 func _build_valuation_display() -> void:
 	_valuations = Label.new()
-	_valuations.position = Vector2(26.0, 370.0)
+	_valuations.position = Vector2(436.0, 26.0)
 	_valuations.add_theme_font_size_override(&"font_size", 23)
 	_valuations.add_theme_color_override(&"font_outline_color", Color.BLACK)
 	_valuations.add_theme_constant_override(&"outline_size", 9)

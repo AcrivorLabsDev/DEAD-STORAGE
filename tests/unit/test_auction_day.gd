@@ -71,7 +71,14 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 	assert_true(second_winner != &"" and second_winner != AuctionModel.PLAYER_ID)
 	var rival_balance: int = facility._auction.model.remaining_funds(second_winner)
 	assert_eq(RunState.cash, after_win)
+	var far_pose: Transform3D = facility._arrival.global_transform
+	far_pose.origin = Vector3(12.0, 0.02, 12.0)
+	facility._player.teleport_to(far_pose)
 	facility._process(3.0)
+	assert_true(facility._travelling)
+	await tree.create_timer(float(facility._auction_timing["travel_fade_seconds"]) + 0.1).timeout
+	assert_false(facility._travelling)
+	assert_true(facility._player.global_position.distance_to(facility.auction_bays[2].threshold.global_position) < 4.0)
 
 	_start_bidding(facility)
 	assert_eq(facility._index, 2)
@@ -82,6 +89,10 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 	await tree.scene_changed
 	assert_eq(RunState.phase, RunState.Phase.EVENING)
 	assert_true(tree.current_scene.scene_file_path.ends_with("/evening_stub.tscn"))
+	var summary: Label = tree.current_scene.get_node_or_null("%Result") as Label
+	assert_true(summary != null)
+	if summary != null:
+		assert_eq(summary.text, tr("AUCTION_EVENING_SUMMARY") % [1, after_win])
 	assert_eq(RunState.won_units, [first_unit])
 	assert_eq(RunState.cash, after_win)
 	assert_eq(wins.size(), 1)

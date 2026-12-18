@@ -66,14 +66,17 @@ func stage(spot: Vector3, attention: Vector3, spent: bool) -> void:
 		_motion = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 		_motion.tween_property(self, "global_position", spot, 0.65)
 		_motion.tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, yaw), 0.65)
+		_motion.tween_method(_walk_stride, 0.0, 1.0, 0.65)
+		if spent:
+			_motion.chain().tween_callback(tell.bind(&"sit"))
 	else:
 		global_position = spot
 		rotation.y = yaw
 		reset_physics_interpolation()
+		if spent:
+			_sitting = true
+			_sit(1.0)
 	show()
-	if spent:
-		_sitting = true
-		_sit(1.0)
 
 
 func tell(gesture: StringName) -> void:
@@ -95,6 +98,7 @@ func tell(gesture: StringName) -> void:
 				_motion.kill()
 			_motion = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			_motion.tween_property(self, "global_position", global_position - global_basis.x * step_distance, step_seconds)
+			_motion.parallel().tween_method(_walk_stride, 0.0, 1.0, step_seconds)
 		&"sit":
 			_cancel_gesture()
 			_sitting = true
@@ -124,6 +128,14 @@ func _point_paddle(weight: float) -> void:
 	_aim(HAND_BONES[0], Vector3.FORWARD, -1.68 * weight)
 	_aim(HAND_BONES[1], Vector3.FORWARD, -0.36 * weight)
 	_aim(HAND_BONES[2], Vector3.UP, 0.32 * weight)
+
+
+func _walk_stride(weight: float) -> void:
+	var stride: float = sin(weight * TAU)
+	for index: int in LEGS.size():
+		var side: float = 1.0 if index % 2 == 0 else -1.0
+		var angle: float = 0.28 if index < 2 else -0.16
+		_aim(LEGS[index], Vector3.BACK, stride * side * angle)
 
 
 func _sit(weight: float) -> void:

@@ -180,3 +180,11 @@
   and winner-only settlement. Remaining balances carry into the following lot.
 - Added validated profiles for Marlene, Duke, and Hollis, with seeded valuations, reaction delays,
   bid limits, and tell events. Added unit tests and 1,000 replayed simulations per rival profile.
+
+## December 18, 2026 — M04 part b live auction day
+
+- Connected the Gravel Hill peek, bid and pass input, countdown HUD, tagged padlocks and
+  automatic lot progression. The final lot fades to the Evening stub with wins and cash intact.
+- Staged the auctioneer and three rivals, reused the Quaternius idle on the Mixamo rigs,
+  and added paddle gestures, tells, chant subtitles and placeholder barks.
+- Added F1 cash, appraisal and settlement controls and a three-lot regression test.

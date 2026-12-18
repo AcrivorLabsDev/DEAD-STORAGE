@@ -66,7 +66,7 @@ func _make_tag(text: String) -> void:
 	_tag.position = _lock_pose.origin + Vector3(0.08, -0.035, 0.065)
 	_tag.rotation_degrees.z = -11.0
 	var quad: QuadMesh = QuadMesh.new()
-	quad.size = Vector2(0.15, 0.074)
+	quad.size = Vector2(0.18, 0.09)
 	_tag.mesh = quad
 	var lettering: SubViewport = SubViewport.new()
 	lettering.disable_3d = true
@@ -83,7 +83,7 @@ func _make_tag(text: String) -> void:
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_override(&"font", TAG_FONT)
-	label.add_theme_font_size_override(&"font_size", 42)
+	label.add_theme_font_size_override(&"font_size", 64 if text.length() <= 6 else 44)
 	label.add_theme_color_override(&"font_color", Color("#29190f"))
 	label.text = text
 	stock.add_child(label)
