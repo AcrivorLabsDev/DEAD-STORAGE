@@ -103,3 +103,7 @@
 
 - Merged the approved player, interaction, carrying, tool presentation, and subtitles into
   main under milestone tag `m02-done`.
+
+## December 17, 2026 — M02 scene saves
+
+- Recorded the editor-saved Player and Player Test scenes, including the full-rect HUD grow settings.

@@ -22,6 +22,8 @@ Last updated December 17, 2026 (local)
   directions and box pickup and drop restored the appropriate poses. The 1280 × 800 follow-up
   captures use the `m02-equipped-` prefix under `docs/screens/`.
 
+- M02 editor scene saves are on `fix/m02-scene-saves`, waiting for your merge.
+
 ## Next
 - M03 a and b (storage facility and peek). M02 is fully in v0.1. Continue unlocks with run saving
   in M09 b for v0.2.
