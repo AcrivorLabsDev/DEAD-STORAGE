@@ -6,14 +6,14 @@ section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Last updated December 18, 2026 (local)
 
 ## Now
-- M03 part a, Gravel Hill lot and seeded unit generation, is on `m03-facility-and-peek`.
+- M03 part a, Gravel Hill lot and seeded unit generation, is merged into `main`.
   Open Debug → Open Gravel Hill Test (F1 on the title), or run
   `src/world/facility_gravel_hill.tscn` with F6. F1 in the lot has arrival and gate viewpoints.
 - Six bays are built. The generator schedules three per day and two on Friday. All doors are closed
   in part a. New Run still opens Player Test in developer builds.
 - Gravel Hill playtest fixes restore Shift sprint in the preview, F flashlight while sprinting,
-  tool switching while sprinting, and the stethoscope HUD label. Added collision for the bin, gate bollards and lamp post, and
-  aligned the office collider with its front wall.
+  tool switching while sprinting, and the stethoscope HUD label. Added collision for the bin, gate
+  bollards and lamp post, and aligned the office collider with its front wall.
 - The flashlight lights the gravel, the office retains its colors from the fence, and the office
   sign uses unsnapped geometry. Removed the two road tiles in front of the office.
 - Linux Godot 4.8 checks passed with 55 tests. The 10,080-unit demo simulation produced 34.63%
@@ -22,8 +22,8 @@ Last updated December 18, 2026 (local)
 - The three M02 editor scene saves are backed up separately on `fix/m02-scene-saves`.
 
 ## Next
-- Playtest M03 a, then implement M03 b on the same branch. Part b covers dressing, door and peek,
-  lot sheets, generator debug controls and screenshot mode.
+- M03 part b is next on `m03-facility-and-peek`. It covers dressing, door and peek, lot sheets,
+  generator debug controls and screenshot mode.
 - Continue unlocks with run saving in M09 b for v0.2.
 - Milestone 1: door peek and auction (screenshots, store page).
 - Milestone 2: demo build runs through Steam (M14 a).
@@ -38,7 +38,7 @@ Last updated December 18, 2026 (local)
 | M00b | All v0.1 scope | `m00b-done` | PSX shaders, readable rule tags and playable rendering test |
 | M01 | All v0.1 scope | `m01-done` | Menus, settings, rebinding, credits, and 4K UI scaling |
 | M02 | All v0.1 scope | `m02-done` | Player, tool poses, device-aware prompts, carrying, and subtitles |
-| M03 | Part a | Pending part b | Dusk lot, seeded units, generator data and tests |
+| M03 | Part a merged | Pending part b | Dusk lot, seeded units, generator data and tests |
 
 ## Stand-ins and placeholders in the game
 - Model: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn`.

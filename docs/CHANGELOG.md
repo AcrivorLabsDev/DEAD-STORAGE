@@ -126,3 +126,7 @@
 
 - Number keys and both scroll directions switch equipment with Shift held. Added input regression
   coverage for all three paths.
+
+## December 18, 2026 — M03 part a merged
+
+- Merged the Gravel Hill lot, seeded unit generator, and approved playtest fixes into main.
