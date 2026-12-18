@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "walk_speed",
+    "sprint_speed",
+    "crouch_speed",
+    "standing_eye_height",
+    "crouching_eye_height",
+    "acceleration",
+    "deceleration",
+    "crouch_response",
+    "pitch_limit_degrees",
+    "mouse_radians_per_pixel",
+    "stick_radians_per_second",
+    "interaction_range",
+    "accessibility_hold_seconds",
+    "heavy_speed_multiplier",
+    "flashlight_cone_degrees",
+    "flashlight_lag_seconds",
+    "footstep_distance",
+    "bob_height",
+    "starting_tools"
+  ],
+  "properties": {
+    "walk_speed": {"type": "number", "minimum": 0.001},
+    "sprint_speed": {"type": "number", "minimum": 0.001},
+    "crouch_speed": {"type": "number", "minimum": 0.001},
+    "standing_eye_height": {"type": "number", "minimum": 0.001},
+    "crouching_eye_height": {"type": "number", "minimum": 0.001},
+    "acceleration": {"type": "number", "minimum": 0.001},
+    "deceleration": {"type": "number", "minimum": 0.001},
+    "crouch_response": {"type": "number", "minimum": 0.001},
+    "pitch_limit_degrees": {"type": "number", "minimum": 0.001, "maximum": 89},
+    "mouse_radians_per_pixel": {"type": "number", "minimum": 0.001},
+    "stick_radians_per_second": {"type": "number", "minimum": 0.001},
+    "interaction_range": {"type": "number", "minimum": 0.001},
+    "accessibility_hold_seconds": {"type": "number", "minimum": 0.001},
+    "heavy_speed_multiplier": {"type": "number", "minimum": 0.001, "maximum": 1},
+    "flashlight_cone_degrees": {"type": "number", "minimum": 0.001, "maximum": 89},
+    "flashlight_lag_seconds": {"type": "number", "minimum": 0.001},
+    "footstep_distance": {"type": "number", "minimum": 0.001},
+    "bob_height": {"type": "number", "minimum": 0.001},
+    "starting_tools": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["flashlight", "stethoscope", "thermal_scanner", "uv_lamp"]},
+      "maxItems": 4
+    }
+  }
+}

@@ -29,3 +29,20 @@ func test_4k_canvas_scale_preserves_world_render_modes() -> void:
 	window.size = previous_size
 	Settings.internal_resolution = previous_resolution
 	PsxLook.snap_resolution = previous_grid
+
+
+func test_equipped_scan_tools_have_handheld_dimensions() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	for slot: int in [1, 2]:
+		var model: Node3D = FirstPersonArms.TOOL_MODELS[slot].instantiate() as Node3D
+		model.scale = Vector3.ONE * FirstPersonArms.TOOL_SCALES[slot]
+		tree.root.add_child(model)
+		var meshes: Array[Node] = model.find_children("*", "MeshInstance3D", true, false)
+		assert_false(meshes.is_empty())
+		var bounds: AABB = AABB()
+		for node: Node in meshes:
+			var mesh: MeshInstance3D = node as MeshInstance3D
+			bounds = bounds.merge(mesh.global_transform * mesh.get_aabb())
+		var longest_axis: float = bounds.get_longest_axis_size()
+		assert_true(longest_axis >= 0.2 and longest_axis <= 0.5)
+		model.free()

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/snap_point.gd" id="1"]
+[ext_resource type="Shader" path="res://src/render/shaders/placement_preview.gdshader" id="2"]
+
+[sub_resource type="BoxShape3D" id="SensorShape"]
+size = Vector3(0.41, 0.4, 0.4)
+
+[sub_resource type="ShaderMaterial" id="GhostMaterial"]
+shader = ExtResource("2")
+
+[sub_resource type="BoxMesh" id="GhostMesh"]
+resource_local_to_scene = true
+material = SubResource("GhostMaterial")
+size = Vector3(0.35, 0.35, 0.35)
+
+[node name="TestSnapPoint" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Sensor" type="CollisionShape3D" parent="."]
+shape = SubResource("SensorShape")
+
+[node name="Placement" type="Marker3D" parent="."]
+
+[node name="Ghost" type="MeshInstance3D" parent="Placement"]
+visible = false
+cast_shadow = 0
+mesh = SubResource("GhostMesh")
+
+[node name="SnapPoint" type="Node" parent="." node_paths=PackedStringArray("placement", "preview")]
+script = ExtResource("1")
+prompt_key = &"HUD_PLACE"
+placement = NodePath("../Placement")
+preview = NodePath("../Placement/Ghost")

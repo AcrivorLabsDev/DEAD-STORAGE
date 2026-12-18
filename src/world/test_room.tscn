@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dbrxvgb87bqa"]
+
+[ext_resource type="Script" uid="uid://d3hou8vtfv70s" path="res://src/world/test_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://src/world/test_room_world.tscn" id="2"]
+[ext_resource type="Script" uid="uid://c1k1iqdrxca7u" path="res://src/ui/interaction_hud.gd" id="3"]
+[ext_resource type="PackedScene" path="res://src/ui/subtitles.tscn" id="4"]
+
+[node name="PlayerTestRoom" type="Node" unique_id=398707222]
+script = ExtResource("1")
+
+[node name="GameViewport" type="SubViewportContainer" parent="." unique_id=826296158]
+unique_name_in_owner = true
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+stretch = true
+
+[node name="WorldViewport" type="SubViewport" parent="GameViewport" unique_id=1316355953]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+audio_listener_enable_3d = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="WorldArt" parent="GameViewport/WorldViewport" unique_id=296418591 instance=ExtResource("2")]
+unique_name_in_owner = true
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=703297578]
+unique_name_in_owner = true
+
+[node name="InteractionHud" type="Control" parent="UILayer" unique_id=1330731572]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Subtitles" parent="UILayer" unique_id=661571176 instance=ExtResource("4")]
+unique_name_in_owner = true
+anchors_preset = 7

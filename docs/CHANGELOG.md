@@ -52,3 +52,54 @@
   remains readable at 4K. Keep Native world rendering tied to the actual window size.
 - Add a regression test for UI scale and the independent world render resolutions.
 - Added the supplied Kenney crosshair and input prompts packs for later milestones.
+
+## December 17, 2026 — M02 Player, interaction, carrying and subtitles, demo v0.1
+
+- Added the physics-interpolated player, live look and accessibility settings, surface footsteps,
+  a shadow-casting flashlight, and a separate first-person arms viewport for the demo tool slots.
+- Added press and hold interactions, the Kenney crosshair and device-aware prompts, one-box
+  carrying, heavy movement penalties, shelf placement previews, and physics drops.
+- Added stacked subtitles with optional source arrows, a player test room, and F1 shortcuts for
+  noclip, teleport, box spawning, subtitles, and camera shake.
+- Added tests for ray occlusion and range, hold cancellation, carrying, shelf slots, glyph lookup,
+  and subtitle settings and expiry.
+
+## December 17, 2026 — M02 player playtest fixes
+
+- Routed captured mouse motion through the presentation window so it reaches the player.
+- Aimed the flashlight along the view, stowed it while carrying, and reframed the carry
+  pose to keep the shoulders below the screen.
+- Added larger, visibly distinct heavy boxes and weight-specific pickup prompts.
+- Made Show Collision Shapes draw live outlines, including for boxes spawned during play.
+
+## December 17, 2026 — M02 flashlight grip follow-up
+
+- Mounted the flashlight inside the right-hand grip using a closed-finger pose and an adjusted
+  wrist. Verified that the lens still faces forward when the hand returns after carrying.
+- Reproduced the noclip sphere effect with Show Collision Shapes enabled. The wireframe is
+  the player capsule viewed from inside, with the rectangular test room visible beyond it.
+
+## December 17, 2026 — M02 stethoscope and thermal scanner follow-up
+
+- Normalized the supplied stethoscope and thermal scanner in scene wrappers and moved the
+  held props below the aiming line. Added a regression test for their equipped dimensions.
+- Verified wheel cycling in both directions, the empty slot, and movement and look with
+  the scanner selected in the Linux Player Test room.
+
+## December 17, 2026 — M02 one-handed tools and grip follow-up
+
+- Hid the free arm for equipped tools and restored both arms for box carrying.
+- Fitted the stethoscope stem inside the curled fingers and posed the scanner upright in
+  the right hand. Verified the scanner grip returns after dropping a box.
+
+## December 17, 2026 — M02 scanner fingers and stethoscope selection
+
+- Fitted the four fingers around the outside of the thermal scanner handle and added
+  regression coverage for the finger pose, thumb, and return to flashlight.
+- Hid the stethoscope and arms in the walking view and added a lower-left equipped label.
+  The stethoscope model remains available for the future workbench scan view.
+
+## December 17, 2026 — M02 merged for demo v0.1
+
+- Merged the approved player, interaction, carrying, tool presentation, and subtitles into
+  main under milestone tag `m02-done`.

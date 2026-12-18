@@ -28,7 +28,7 @@ func _run() -> void:
 				failed += 1
 				break
 			suite_size += 1
-			suite.call(method)
+			await suite.call(method)
 			if suite.failures.is_empty():
 				passed += 1
 			else:

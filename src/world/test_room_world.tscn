@@ -1,0 +1,357 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://src/world/test_box.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://src/world/test_snap_point.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://assets/environment/backroom/pizza_doggy_bunkers/metal_shelf_1.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/environment/backroom/pizza_doggy_mega1/electronics_and_misc/light_switch_1.glb" id="5"]
+[ext_resource type="Script" path="res://src/world/interactable.gd" id="6"]
+[ext_resource type="PackedScene" path="res://src/world/test_heavy_box.tscn" id="7"]
+
+[sub_resource type="Environment" id="RoomEnvironment"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.035, 0.033, 0.032, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.58, 0.65, 0.7, 1)
+ambient_light_energy = 0.49
+reflected_light_source = 2
+
+
+[sub_resource type="BoxShape3D" id="SwitchShape"]
+size = Vector3(0.18, 0.2, 0.075)
+
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.31, 0.31, 0.29, 1)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("FloorMaterial")
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="StandardMaterial3D" id="BackWallMaterial"]
+albedo_color = Color(0.39, 0.39, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="BackWallMesh"]
+material = SubResource("BackWallMaterial")
+size = Vector3(8.2, 3.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="BackWallShape"]
+size = Vector3(8.2, 3.1, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="FrontWallMaterial"]
+albedo_color = Color(0.39, 0.39, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="FrontWallMesh"]
+material = SubResource("FrontWallMaterial")
+size = Vector3(8.2, 3.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="FrontWallShape"]
+size = Vector3(8.2, 3.1, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="WestWallMaterial"]
+albedo_color = Color(0.39, 0.39, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="WestWallMesh"]
+material = SubResource("WestWallMaterial")
+size = Vector3(0.2, 3.1, 8)
+
+[sub_resource type="BoxShape3D" id="WestWallShape"]
+size = Vector3(0.2, 3.1, 8)
+
+[sub_resource type="StandardMaterial3D" id="EastWallMaterial"]
+albedo_color = Color(0.39, 0.39, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="EastWallMesh"]
+material = SubResource("EastWallMaterial")
+size = Vector3(0.2, 3.1, 8)
+
+[sub_resource type="BoxShape3D" id="EastWallShape"]
+size = Vector3(0.2, 3.1, 8)
+
+[sub_resource type="StandardMaterial3D" id="CeilingMaterial"]
+albedo_color = Color(0.26, 0.26, 0.24, 1)
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+material = SubResource("CeilingMaterial")
+size = Vector3(8.2, 0.18, 8.2)
+
+[sub_resource type="BoxShape3D" id="CeilingShape"]
+size = Vector3(8.2, 0.18, 8.2)
+
+[sub_resource type="StandardMaterial3D" id="GravelMaterial"]
+albedo_color = Color(0.37, 0.29, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="GravelMesh"]
+material = SubResource("GravelMaterial")
+size = Vector3(2, 0.07, 2.6)
+
+[sub_resource type="BoxShape3D" id="GravelShape"]
+size = Vector3(2, 0.07, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="MetalMaterial"]
+albedo_color = Color(0.24, 0.32, 0.36, 1)
+
+[sub_resource type="BoxMesh" id="MetalMesh"]
+material = SubResource("MetalMaterial")
+size = Vector3(2, 0.05, 2.6)
+
+[sub_resource type="BoxShape3D" id="MetalShape"]
+size = Vector3(2, 0.05, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="WoodMaterial"]
+albedo_color = Color(0.34, 0.24, 0.17, 1)
+
+[sub_resource type="BoxMesh" id="WoodMesh"]
+material = SubResource("WoodMaterial")
+size = Vector3(2, 0.05, 1.5)
+
+[sub_resource type="BoxShape3D" id="WoodShape"]
+size = Vector3(2, 0.05, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="PackingTableMaterial"]
+albedo_color = Color(0.26, 0.25, 0.21, 1)
+
+[sub_resource type="BoxMesh" id="PackingTableMesh"]
+material = SubResource("PackingTableMaterial")
+size = Vector3(2.7, 1.36, 0.68)
+
+[sub_resource type="BoxShape3D" id="PackingTableShape"]
+size = Vector3(2.7, 1.36, 0.68)
+
+[sub_resource type="StandardMaterial3D" id="LowOverhangMaterial"]
+albedo_color = Color(0.27, 0.28, 0.27, 1)
+
+[sub_resource type="BoxMesh" id="LowOverhangMesh"]
+material = SubResource("LowOverhangMaterial")
+size = Vector3(1.55, 0.56, 1.53)
+
+[sub_resource type="BoxShape3D" id="LowOverhangShape"]
+size = Vector3(1.55, 0.56, 1.53)
+
+[sub_resource type="BoxShape3D" id="ShelfBottomShape"]
+size = Vector3(1.94, 0.04, 0.62)
+
+[sub_resource type="BoxShape3D" id="ShelfUpperShape"]
+size = Vector3(1.94, 0.04, 0.62)
+
+[sub_resource type="BoxShape3D" id="ShelfTopShape"]
+size = Vector3(1.94, 0.04, 0.62)
+
+[sub_resource type="BoxShape3D" id="ShelfLeftShape"]
+size = Vector3(0.055, 2.35, 0.62)
+
+[sub_resource type="BoxShape3D" id="ShelfRightShape"]
+size = Vector3(0.055, 2.35, 0.62)
+
+[node name="TestRoomWorld" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+unique_name_in_owner = true
+environment = SubResource("RoomEnvironment")
+
+[node name="Overhead" type="SpotLight3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 2.98, 0.65)
+rotation = Vector3(-1.5708, 0, 0)
+light_color = Color(1, 0.91, 0.73, 1)
+light_energy = 6.0
+spot_range = 11.0
+spot_angle = 77.0
+spot_attenuation = 0.72
+
+[node name="Spawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 0.02, 1.9)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+unique_name_in_owner = true
+position = Vector3(0, 0.02, 1.9)
+scene_allows_sprint = true
+
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+metadata/surface = &"concrete"
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("FloorMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.55, -4)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall"]
+mesh = SubResource("BackWallMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("BackWallShape")
+
+[node name="FrontWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.55, 4)
+
+[node name="Mesh" type="MeshInstance3D" parent="FrontWall"]
+mesh = SubResource("FrontWallMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="FrontWall"]
+shape = SubResource("FrontWallShape")
+
+[node name="WestWall" type="StaticBody3D" parent="."]
+position = Vector3(-4, 1.55, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestWall"]
+mesh = SubResource("WestWallMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="WestWall"]
+shape = SubResource("WestWallShape")
+
+[node name="EastWall" type="StaticBody3D" parent="."]
+position = Vector3(4, 1.55, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="EastWall"]
+mesh = SubResource("EastWallMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="EastWall"]
+shape = SubResource("EastWallShape")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("CeilingMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("CeilingShape")
+
+[node name="Gravel" type="StaticBody3D" parent="."]
+position = Vector3(-2.6, 0.035, 0.55)
+metadata/surface = &"gravel"
+
+[node name="Mesh" type="MeshInstance3D" parent="Gravel"]
+mesh = SubResource("GravelMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Gravel"]
+shape = SubResource("GravelShape")
+
+[node name="Metal" type="StaticBody3D" parent="."]
+position = Vector3(2.65, 0.025, 0.55)
+metadata/surface = &"metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="Metal"]
+mesh = SubResource("MetalMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Metal"]
+shape = SubResource("MetalShape")
+
+[node name="Wood" type="StaticBody3D" parent="."]
+position = Vector3(-2.5, 0.025, -2.6)
+metadata/surface = &"wood"
+
+[node name="Mesh" type="MeshInstance3D" parent="Wood"]
+mesh = SubResource("WoodMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Wood"]
+shape = SubResource("WoodShape")
+
+[node name="PackingTable" type="StaticBody3D" parent="."]
+position = Vector3(1.1, 0.68, -0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="PackingTable"]
+mesh = SubResource("PackingTableMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="PackingTable"]
+shape = SubResource("PackingTableShape")
+
+[node name="LowOverhang" type="StaticBody3D" parent="."]
+position = Vector3(2.7, 1.56, -2.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowOverhang"]
+mesh = SubResource("LowOverhangMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="LowOverhang"]
+shape = SubResource("LowOverhangShape")
+
+[node name="ShelfBottom" type="StaticBody3D" parent="."]
+position = Vector3(-0.08, 0.269, -2.75)
+
+[node name="Shape" type="CollisionShape3D" parent="ShelfBottom"]
+shape = SubResource("ShelfBottomShape")
+
+[node name="ShelfUpper" type="StaticBody3D" parent="."]
+position = Vector3(-0.08, 1.249, -2.75)
+
+[node name="Shape" type="CollisionShape3D" parent="ShelfUpper"]
+shape = SubResource("ShelfUpperShape")
+
+[node name="ShelfTop" type="StaticBody3D" parent="."]
+position = Vector3(-0.08, 2.131, -2.75)
+
+[node name="Shape" type="CollisionShape3D" parent="ShelfTop"]
+shape = SubResource("ShelfTopShape")
+
+[node name="ShelfLeft" type="StaticBody3D" parent="."]
+position = Vector3(-1.014, 1.175, -2.75)
+
+[node name="Shape" type="CollisionShape3D" parent="ShelfLeft"]
+shape = SubResource("ShelfLeftShape")
+
+[node name="ShelfRight" type="StaticBody3D" parent="."]
+position = Vector3(0.854, 1.175, -2.75)
+
+[node name="Shape" type="CollisionShape3D" parent="ShelfRight"]
+shape = SubResource("ShelfRightShape")
+
+[node name="Shelf" parent="." instance=ExtResource("4")]
+position = Vector3(-0.08, 0, -2.75)
+scale = Vector3(0.57, 0.98, 0.62)
+
+[node name="SwitchBody" type="StaticBody3D" parent="."]
+position = Vector3(1.4, 1.52, -3.855)
+
+[node name="SwitchShape" type="CollisionShape3D" parent="SwitchBody"]
+shape = SubResource("SwitchShape")
+
+[node name="SwitchModel" parent="SwitchBody" instance=ExtResource("5")]
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="LightSwitch" type="Node" parent="SwitchBody"]
+unique_name_in_owner = true
+script = ExtResource("6")
+prompt_key = &"HUD_LIGHT_SWITCH"
+
+[node name="SideSound" type="Marker3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(3.4, 1.4, 2.6)
+
+
+[node name="Snap1" parent="." instance=ExtResource("3")]
+position = Vector3(-0.48, 1.475, -2.73)
+
+[node name="Snap2" parent="." instance=ExtResource("3")]
+position = Vector3(0.34, 1.475, -2.73)
+
+[node name="Snap3" parent="." instance=ExtResource("3")]
+position = Vector3(-0.48, 0.495, -2.73)
+
+[node name="Snap4" parent="." instance=ExtResource("3")]
+position = Vector3(0.34, 0.495, -2.73)
+
+[node name="Box1" parent="." instance=ExtResource("2")]
+position = Vector3(0, 1.54, 0.03)
+
+[node name="Box2" parent="." instance=ExtResource("7")]
+position = Vector3(0.7, 1.54, -0.1)
+
+[node name="Box3" parent="." instance=ExtResource("2")]
+position = Vector3(1.45, 1.54, -0.18)
+
+[node name="Box4" parent="." instance=ExtResource("7")]
+position = Vector3(2.15, 1.54, 0.02)
+
+[node name="Box5" parent="." instance=ExtResource("2")]
+position = Vector3(-1.46, 0.19, -1.15)

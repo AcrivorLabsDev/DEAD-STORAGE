@@ -14,6 +14,7 @@ const STICK_SENSITIVITY: float = 1.8
 
 
 func _ready() -> void:
+	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_setup_rule_tag()
 	super._ready()
 	Settings.changed.connect(_apply_camera_setting)

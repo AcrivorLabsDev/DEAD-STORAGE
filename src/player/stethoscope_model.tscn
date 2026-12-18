@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dexb32yhmbamb"]
+
+[ext_resource type="PackedScene" uid="uid://d0vfh83luo0te" path="res://assets/props/tools/stethoscope.glb" id="1"]
+
+[node name="StethoscopeModel" type="Node3D" unique_id=1481198128]
+
+[node name="Model" parent="." unique_id=2078328699 instance=ExtResource("1")]
+transform = Transform3D(0.0009, 0, 0, 0, 0.0009, 0, 0, 0, 0.0009, 0.1152, -0.1512, 0)

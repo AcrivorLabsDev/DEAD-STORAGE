@@ -2,7 +2,8 @@ extends Node
 ## Owns phase transitions and the pause overlay across gameplay scenes.
 
 const TITLE: String = "res://src/main.tscn"
-const TEST_ROOM: String = "res://src/debug/psx_test.tscn"
+const TEST_ROOM: String = "res://src/world/test_room.tscn"
+const PSX_TEST: String = "res://src/debug/psx_test.tscn"
 const PAUSE_MENU: PackedScene = preload("res://src/ui/pause_menu.tscn")
 const FADE_SECONDS: float = 1.0
 
@@ -42,7 +43,7 @@ func start_run(seed_text: String) -> Error:
 	RunState.day = 1
 	RunState.cash = int(Data.table("economy")["starting_cash"])
 	RunState.marks = 0
-	RunState.owned_tools.clear()
+	RunState.reset_tools()
 	RunState.items.clear()
 	RunState.boxes.clear()
 	Rng.start_run(Rng.make_seed_code() if seed_text.strip_edges().is_empty() else seed_text)
@@ -59,7 +60,7 @@ func go_to_phase(phase: RunState.Phase) -> Error:
 			if not can_start_run():
 				return ERR_UNAVAILABLE
 			# The editor test room is the playable entry point until the lot arrives.
-			_transition(TEST_ROOM, phase)
+			_transition(TEST_ROOM, RunState.Phase.EVENING)
 		_:
 			return ERR_UNAVAILABLE
 	return OK
@@ -67,7 +68,12 @@ func go_to_phase(phase: RunState.Phase) -> Error:
 
 func open_test_room() -> void:
 	if not _transitioning and ResourceLoader.exists(TEST_ROOM):
-		_transition(TEST_ROOM, RunState.Phase.DUSK)
+		_transition(TEST_ROOM, RunState.Phase.EVENING)
+
+
+func open_psx_test() -> void:
+	if not _transitioning and ResourceLoader.exists(PSX_TEST):
+		_transition(PSX_TEST, RunState.Phase.DUSK)
 
 
 func return_to_title() -> void:

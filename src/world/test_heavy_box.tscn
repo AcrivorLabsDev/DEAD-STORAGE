@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/carryable.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/props/loot/assetsfactory_boxes/SM_PL_Cardboard_ShipMedium_dirty.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape"]
+size = Vector3(0.50, 0.35, 0.37)
+
+[node name="TestHeavyBox" type="RigidBody3D"]
+collision_mask = 3
+mass = 8.0
+
+[node name="BoxShape" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="Model" parent="Visuals" instance=ExtResource("2")]
+position = Vector3(0, -0.175, 0)
+scale = Vector3(1.245, 1.147, 1.229)
+
+[node name="Carryable" type="Node" parent="." node_paths=PackedStringArray("shape", "visuals")]
+script = ExtResource("1")
+prompt_key = &"HUD_PICK_UP_HEAVY"
+weight = 1
+shape = NodePath("../BoxShape")
+visuals = NodePath("../Visuals")
