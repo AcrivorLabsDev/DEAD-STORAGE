@@ -6,8 +6,12 @@ section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Last updated December 18, 2026 (local)
 
 ## Now
-- M03 is merged into `main` and tagged `m03-done`. Its audio follow-up is tagged
-  `m03-fix-playtest-audio`. M04 part a is next.
+- M04 part a is complete on `m04-auction`. The core auction resolves bids, passes, countdowns,
+  settlement, and seeded rival reactions and tells. Each lot returns the remaining player cash
+  and rival balances for the next lot.
+- Godot 4.8 Linux checks passed with 74 tests. The simulations ran 1,000 auctions per rival
+  profile and replayed each seed. Duke's first unaffordable offer averaged 62.59% of his valuation,
+  and he gave the advance tell in 903 of 1,000 measured folds.
 - In the editor, New Run opens Gravel Hill. F1 → Open Gravel Hill Test and F6 on
   `src/world/facility_gravel_hill.tscn` also open the lot. Walk toward the auctioneer at the active bay to start the door sequence.
   Shift sprint works in the normal lot flow.
@@ -20,13 +24,14 @@ Last updated December 18, 2026 (local)
 - F1 has regeneration, force cursed, archetype cycling, appraisal, skip peek, and two lot
   viewpoints for free-roam. F9 hides the presentation overlays. F10 saves a dated 1920 × 1080
   nearest-neighbour PNG under `user://screenshots/`.
-- Linux Godot 4.8 checks passed with 59 tests. The 10,080-unit simulation produced 34.63% cursed
-  units and met the normal-loot targets. Visible plus shadow draw calls peaked at 181 across
-  50 views. Verified the 1280 × 800 lot sheet with the countdown and subtitles on screen.
+- The 10,080-unit facility simulation produced 34.63% cursed units and met the normal-loot
+  targets. The M03 review measured a peak of 181 visible plus shadow draw calls across 50 views
+  and verified the lot sheet at 1280 × 800 with the countdown and subtitles on screen.
 - The three M02 editor scene saves are backed up separately on `fix/m02-scene-saves`.
 
 ## Next
-- M04 part a adds bidding. Part b completes the auction and Milestone 1.
+- M04 part b connects the auction scene, HUD, input, day flow, barks, and debug controls. It
+  also covers the live playtest and screenshot review for Milestone 1.
 - Continue unlocks with run saving in M09 b for v0.2.
 - Milestone 2 is the demo running through Steam (M14 a).
 - Milestone 3 covers everything in v0.1 and the text freeze.
@@ -41,6 +46,7 @@ Last updated December 18, 2026 (local)
 | M01 | All v0.1 scope | `m01-done` | Menus, settings, rebinding, credits, and 4K UI scaling |
 | M02 | All v0.1 scope | `m02-done` | Player, tool poses, device-aware prompts, carrying, and subtitles |
 | M03 | Parts a and b merged | `m03-done` | Gravel Hill, seeded lots, door peek, lot sheet, screenshot mode |
+| M04 | Part a on `m04-auction` |  | Auction and rival logic, validated data, seeded tests |
 
 ## Stand-ins and placeholders in the game
 - Models: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn` and the gray `PLACEHOLDER_ChildDrawing`

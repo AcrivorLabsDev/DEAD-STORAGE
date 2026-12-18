@@ -229,3 +229,6 @@ DEBUG_UNIT_APPRAISAL,True value $%.2f   /   Cursed %s   /   %s
 DEBUG_CURSE_YES,Yes
 DEBUG_CURSE_NO,No
 DEBUG_STEP_OUTSIDE_UNIT,Step outside the bay before resetting it.
+RIVAL_MARLENE,Marlene Voss
+RIVAL_DUKE,Duke Pruitt
+RIVAL_HOLLIS,Hollis

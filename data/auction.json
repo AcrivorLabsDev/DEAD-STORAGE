@@ -23,6 +23,7 @@
     "going_twice": 5.5,
     "sold": 8.0
   },
+  "rival_bid_spacing_seconds": 0.5,
   "peek_seconds": 15,
   "units_per_day": {
     "monday_to_thursday": 3,

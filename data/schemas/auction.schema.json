@@ -4,6 +4,7 @@
     "opening_bid",
     "bid_increments",
     "countdown_seconds",
+    "rival_bid_spacing_seconds",
     "peek_seconds",
     "units_per_day",
     "door_sequence"
@@ -77,6 +78,10 @@
           "minimum": 0
         }
       }
+    },
+    "rival_bid_spacing_seconds": {
+      "type": "number",
+      "minimum": 0.5
     },
     "peek_seconds": {
       "type": "number",

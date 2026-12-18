@@ -173,3 +173,10 @@
 
 - Recorded the human's final audio edits for M03. Added the dedicated roll-up opening WAV and
   removed the long newspaper variant. The lot sheet still uses the short page turn.
+
+## December 18, 2026 — M04 part a auction logic
+
+- Added the ascending auction model with size-based openings, price bands, countdowns, passing,
+  and winner-only settlement. Remaining balances carry into the following lot.
+- Added validated profiles for Marlene, Duke, and Hollis, with seeded valuations, reaction delays,
+  bid limits, and tell events. Added unit tests and 1,000 replayed simulations per rival profile.
