@@ -6,14 +6,16 @@ section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Last updated December 17, 2026 (local)
 
 ## Now
-- Spec: M01, Main menu, pause menu and settings, demo v0.1.
-- Branch: `m01-menus-and-settings`. Waiting for your playtest and merge.
+- Spec: M01, Main menu, pause menu and settings, demo v0.1 (merged).
+- Branch: `main`. M01 playtest and 4K screenshots approved.
 - F6 on the PSX Test scene opens it directly. F1 on the title opens Debug → Open PSX Test. In the
   room, F1 still switches between the tuning panel and walking. Esc or controller Start pauses.
 - New Run in the editor uses the PSX test room until the auction exists. Use it to exercise seed
   entry, copying, Streamer Mode, and the phase-change fade.
-- Godot 4.8 Linux checks pass with 26 tests. Captures at 1280 × 800 and 3840 × 2160 are under
-  `docs/screens/` with the `m01-` prefix. The 4K captures use a 4K render viewport.
+- Menus use the 1280 × 800 canvas as their baseline and render at 2.7× at 3840 × 2160.
+  The world still uses its selected internal resolution.
+- Godot 4.8 Linux checks pass with 27 tests. Exact-size captures are under `docs/screens/`
+  with the `m01-scaled-` prefix.
 
 ## Next
 - M02 (player, interaction, carrying, subtitles), followed by M03 a and b. M01 has no separate
@@ -29,6 +31,7 @@ Last updated December 17, 2026 (local)
 |---|---|---|---|
 | M00 | All v0.1 scope | `m00-done` | Project boot, data and RNG, developer controls, checks and exports |
 | M00b | All v0.1 scope | `m00b-done` | PSX shaders, readable rule tags and playable rendering test |
+| M01 | All v0.1 scope | `m01-done` | Menus, settings, rebinding, credits, and 4K UI scaling |
 
 ## Stand-ins and placeholders in the game
 - Model: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn`, pending the M03 lot.
@@ -51,7 +54,6 @@ Last updated December 17, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- Playtest controller focus, settings persistence, volume balance, and brightness calibration.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.
