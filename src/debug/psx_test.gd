@@ -1,13 +1,11 @@
 extends GamePresentation
 ## Lets developers walk the shader test room and compare the same view with standard materials.
 
-const TITLE_PATH: String = "res://src/main.tscn"
 const CAVEAT: Font = preload("res://assets/fonts/caveat/Caveat-VariableFont_wght.ttf")
 const WALK_SPEED: float = 2.8
 const MOUSE_SENSITIVITY: float = 0.002
 const STICK_SENSITIVITY: float = 1.8
 
-var _entry_intensity: int
 
 @onready var _camera: Camera3D = _world_art.get_node("%Camera") as Camera3D
 @onready var _flashlight: SpotLight3D = _world_art.get_node("%Flashlight") as SpotLight3D
@@ -16,14 +14,15 @@ var _entry_intensity: int
 
 
 func _ready() -> void:
-	_entry_intensity = PsxLook.intensity
 	_setup_rule_tag()
 	super._ready()
+	Settings.changed.connect(_apply_camera_setting)
+	_apply_camera_setting("video", "fov")
 
 
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	PsxLook.intensity = _entry_intensity
+	PsxLook.intensity = Settings.preference("accessibility", "psx_intensity")
 	PsxLook.reset_tuning()
 
 
@@ -32,7 +31,7 @@ func _attach_debug_ui() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"debug_menu") or (not _controls.visible and event.is_action_pressed(&"pause")):
+	if event.is_action_pressed(&"debug_menu"):
 		_controls.visible = not _controls.visible
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if _controls.visible else Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed(&"flashlight"):
@@ -46,7 +45,10 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"tool_3"):
 		_controls.set_intensity(100)
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		_turn(event.screen_relative * MOUSE_SENSITIVITY)
+		var look: Vector2 = event.screen_relative * MOUSE_SENSITIVITY * float(Settings.preference("controls", "mouse_sensitivity"))
+		if bool(Settings.preference("controls", "invert_mouse")):
+			look.y *= -1
+		_turn(look)
 		return
 	else:
 		return
@@ -57,7 +59,9 @@ func _process(delta: float) -> void:
 	if _controls.visible:
 		return
 	var look: Vector2 = Input.get_vector(&"look_left", &"look_right", &"look_up", &"look_down")
-	_turn(look * STICK_SENSITIVITY * delta)
+	if bool(Settings.preference("controls", "invert_controller")):
+		look.y *= -1
+	_turn(look * STICK_SENSITIVITY * delta * float(Settings.preference("controls", "controller_sensitivity")))
 	var movement: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var heading: Basis = Basis(Vector3.UP, _camera.rotation.y)
 	var next: Vector3 = _camera.position + heading * Vector3(movement.x, 0.0, movement.y) * WALK_SPEED * delta
@@ -79,7 +83,7 @@ func _on_standard_materials_toggled(enabled: bool) -> void:
 
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file(TITLE_PATH)
+	SceneRouter.return_to_title()
 
 
 func _setup_rule_tag() -> void:
@@ -111,3 +115,10 @@ func _setup_rule_tag() -> void:
 	surface.albedo_texture = page.get_texture()
 	_rule_tag.material_override = surface
 	_rule_tag.show()
+
+
+func _apply_camera_setting(section: String, key: String) -> void:
+	if section == "video" and key == "fov":
+		_camera.fov = float(Settings.preference(section, key))
+	elif section == "accessibility" and key == "psx_intensity":
+		_controls.refresh()

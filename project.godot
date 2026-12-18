@@ -34,8 +34,10 @@ PsxLook="*res://src/render/psx_look.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=800
-window/size/min_width=640
-window/size/min_height=360
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/size/min_width=960
+window/size/min_height=600
 
 [editor_plugins]
 

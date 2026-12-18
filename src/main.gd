@@ -2,6 +2,12 @@ class_name GamePresentation
 extends Node
 ## Presents a fixed-resolution world behind the native-resolution interface.
 
+const BRIGHTNESS: Shader = preload("res://src/render/shaders/brightness.gdshader")
+
+var _brightness: ShaderMaterial
+var _title_camera: Camera3D
+var _camera_origin: Vector3
+var _drift_time: float
 var _materializer: PsxMaterializer = PsxMaterializer.new()
 var _world_pass: MeshInstance3D
 
@@ -17,6 +23,14 @@ func _ready() -> void:
 	_resize_world()
 	_materializer.apply_to(_world_art)
 	_world_pass = PsxLook.add_world_pass(_world_viewport)
+	_brightness = ShaderMaterial.new()
+	_brightness.shader = BRIGHTNESS
+	_container.material = _brightness
+	Settings.changed.connect(_apply_presentation_setting)
+	_apply_presentation_setting("video", "brightness")
+	_title_camera = _world_art.get_node_or_null("%TitleCamera") as Camera3D
+	if _title_camera != null:
+		_camera_origin = _title_camera.position
 	_attach_debug_ui()
 
 
@@ -25,13 +39,25 @@ func _attach_debug_ui() -> void:
 
 
 func _resize_world() -> void:
-	var window_size: Vector2 = get_viewport().get_visible_rect().size
+	var layout_size: Vector2 = get_viewport().get_visible_rect().size
 	var resolution: Vector2 = Vector2(Settings.internal_resolution)
 	if Settings.internal_resolution == Settings.NATIVE:
-		resolution = window_size
+		# Canvas stretch changes the layout size, while Native needs framebuffer pixels.
+		resolution = Vector2(get_window().size)
 	# A uniform scale keeps the fixed-size image undistorted on 16:10 windows.
-	var fit: float = minf(window_size.x / resolution.x, window_size.y / resolution.y)
+	var fit: float = minf(layout_size.x / resolution.x, layout_size.y / resolution.y)
 	PsxLook.snap_resolution = Vector2i(resolution)
 	_container.size = resolution
 	_container.scale = Vector2.ONE * fit
-	_container.position = ((window_size - resolution * fit) * 0.5).round()
+	_container.position = ((layout_size - resolution * fit) * 0.5).round()
+
+
+func _process(delta: float) -> void:
+	if _title_camera != null and _title_camera.is_current():
+		_drift_time += delta
+		_title_camera.position = _camera_origin + Vector3(sin(_drift_time * 0.16) * 0.22, 0.0, 0.0)
+
+
+func _apply_presentation_setting(section: String, key: String) -> void:
+	if section == "video" and key == "brightness":
+		_brightness.set_shader_parameter(&"brightness", float(Settings.preference(section, key)) / 50.0)

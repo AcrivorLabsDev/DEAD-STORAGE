@@ -1,12 +1,90 @@
 extends Node
-## Reserves the audio playback API for the audio milestone.
+## Plays numbered asset variants on the appropriate mixer bus.
+
+const ROOT: String = "res://assets/audio"
+
+var _variants: Dictionary[String, PackedStringArray] = {}
+var _previous: Dictionary[String, int] = {}
+var _missing: Dictionary[String, bool] = {}
 
 
-func play_one_shot(_sound_id: StringName) -> void:
-	## Playback is added with the audio system.
-	pass
+func _ready() -> void:
+	_scan(ROOT)
 
 
-func play_music(_sound_id: StringName) -> void:
-	## Phase music is added with the audio system.
-	pass
+func play_one_shot(sound_id: StringName) -> void:
+	var player: AudioStreamPlayer = _player(sound_id)
+	if player == null:
+		return
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+
+
+func play_loop(sound_id: StringName, owner_node: Node) -> void:
+	var player: AudioStreamPlayer = _player(sound_id)
+	if player == null:
+		return
+	player.stream = player.stream.duplicate() as AudioStream
+	if player.stream is AudioStreamOggVorbis:
+		player.stream.loop = true
+	elif player.stream is AudioStreamWAV:
+		player.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		player.stream.loop_end = roundi(player.stream.get_length() * player.stream.mix_rate)
+	owner_node.add_child(player)
+	player.play()
+
+
+func play_music(sound_id: StringName) -> void:
+	play_loop(sound_id, get_tree().current_scene)
+
+
+func _player(sound_id: StringName) -> AudioStreamPlayer:
+	var id: String = String(sound_id)
+	var variants: PackedStringArray = _variants.get(id, PackedStringArray())
+	if variants.is_empty():
+		if not _missing.has(id):
+			_missing[id] = true
+			push_warning("No audio variants for %s" % id)
+		return null
+	var previous: int = _previous.get(id, -1)
+	var index: int = 0
+	if variants.size() > 1:
+		var random: RandomNumberGenerator = Rng.stream("audio/" + id)
+		index = random.randi_range(0, variants.size() - (2 if previous >= 0 else 1))
+		if previous >= 0 and index >= previous:
+			index += 1
+	_previous[id] = index
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.stream = load(variants[index]) as AudioStream
+	match id.get_slice("/", 0):
+		"ui":
+			player.bus = &"UI"
+			player.process_mode = PROCESS_MODE_ALWAYS
+		"ambience":
+			player.bus = &"Ambience"
+		"music":
+			player.bus = &"Music"
+		_:
+			player.bus = &"SFX"
+	return player
+
+
+func _scan(directory: String) -> void:
+	var entries: PackedStringArray = ResourceLoader.list_directory(directory)
+	entries.sort()
+	for entry: String in entries:
+		var path: String = directory.path_join(entry)
+		if entry.ends_with("/"):
+			_scan(path.trim_suffix("/"))
+			continue
+		if entry.get_extension() not in ["ogg", "wav"]:
+			continue
+		var stem: String = entry.get_basename()
+		var suffix: String = stem.get_slice("_", stem.get_slice_count("_") - 1)
+		if not suffix.is_valid_int():
+			continue
+		var id: String = directory.trim_prefix(ROOT + "/").path_join(stem.trim_suffix("_" + suffix))
+		var variants: PackedStringArray = _variants.get(id, PackedStringArray())
+		variants.append(path)
+		_variants[id] = variants

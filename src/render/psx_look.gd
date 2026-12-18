@@ -41,6 +41,8 @@ var _strengths: Dictionary[StringName, float]
 func _ready() -> void:
 	reset_tuning()
 	snap_resolution = Settings.DEFAULT_RESOLUTION
+	Settings.changed.connect(_on_settings_changed)
+	_on_settings_changed("accessibility", "psx_intensity")
 
 
 func reset_tuning() -> void:
@@ -78,3 +80,8 @@ func add_world_pass(world_viewport: SubViewport) -> MeshInstance3D:
 	pass_mesh.extra_cull_margin = 16384.0
 	world_viewport.add_child(pass_mesh)
 	return pass_mesh
+
+
+func _on_settings_changed(section: String, key: String) -> void:
+	if section == "accessibility" and key == "psx_intensity":
+		intensity = Settings.preference(section, key)

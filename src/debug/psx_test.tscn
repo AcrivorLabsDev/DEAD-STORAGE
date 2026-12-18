@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ctj4n7wykklay"]
 
-[ext_resource type="Script" path="res://src/debug/psx_test.gd" id="1_h4ktw"]
+[ext_resource type="Script" uid="uid://bxoqdytwt75jr" path="res://src/debug/psx_test.gd" id="1_h4ktw"]
 [ext_resource type="PackedScene" uid="uid://dxyuxbxdh64c3" path="res://src/debug/psx_test_world.tscn" id="1_yugm6"]
-[ext_resource type="Script" path="res://src/debug/psx_test_controls.gd" id="3_cjc64"]
+[ext_resource type="Script" uid="uid://c5n71rc8ttg02" path="res://src/debug/psx_test_controls.gd" id="3_cjc64"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_puluu"]
 content_margin_left = 14.0
