@@ -63,3 +63,11 @@
   noclip, teleport, box spawning, subtitles, and camera shake.
 - Added tests for ray occlusion and range, hold cancellation, carrying, shelf slots, glyph lookup,
   and subtitle settings and expiry.
+
+## December 17, 2026 — M02 player playtest fixes
+
+- Routed captured mouse motion through the presentation window so it reaches the player.
+- Aimed the flashlight along the view, stowed it while carrying, and reframed the carry
+  pose to keep the shoulders below the screen.
+- Added larger, visibly distinct heavy boxes and weight-specific pickup prompts.
+- Made Show Collision Shapes draw live outlines, including for boxes spawned during play.

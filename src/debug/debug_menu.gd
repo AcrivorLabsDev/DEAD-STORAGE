@@ -1,7 +1,10 @@
 extends PanelContainer
 ## Displays live render counters and development controls while open.
 
+const COLLISION_OVERLAY: Script = preload("res://src/debug/collision_overlay.gd")
+
 var world_viewport: SubViewport
+var _collision_overlay: Node
 var _sample_in: float = 0.0
 
 @onready var _frames: Label = %Frames
@@ -23,7 +26,7 @@ func _input(event: InputEvent) -> void:
 	visible = not visible
 	set_process(visible)
 	if visible:
-		_collisions.set_pressed_no_signal(get_tree().debug_collisions_hint)
+		_collisions.set_pressed_no_signal(is_instance_valid(_collision_overlay))
 		_sample_in = 0.0
 
 
@@ -47,7 +50,14 @@ func _on_reload_pressed() -> void:
 
 
 func _on_collisions_toggled(enabled: bool) -> void:
-	get_tree().debug_collisions_hint = enabled
+	if enabled and not is_instance_valid(_collision_overlay):
+		_collision_overlay = COLLISION_OVERLAY.new() as Node
+		_collision_overlay.name = "CollisionOverlay"
+		world_viewport.add_child(_collision_overlay)
+	elif not enabled and is_instance_valid(_collision_overlay):
+		world_viewport.remove_child(_collision_overlay)
+		_collision_overlay.queue_free()
+		_collision_overlay = null
 
 
 func _on_psx_test_pressed() -> void:

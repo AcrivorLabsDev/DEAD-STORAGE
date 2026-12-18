@@ -42,6 +42,7 @@ var _shake_duration: float
 var _shake_strength: float
 var _turn_sway: Vector2
 var _tool_slot: int = 0
+var _flashlight_on: bool
 var _carry_query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 var _stand_query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 var _world_mask: int
@@ -71,11 +72,11 @@ func _ready() -> void:
 	_carry_query.margin = 0.006
 	_floor_ray.add_exception(self)
 	_lamp.spot_angle = float(_tuning["flashlight_cone_degrees"])
-	_lamp.visible = starts_with_flashlight_on
+	_flashlight_on = starts_with_flashlight_on
 	interactor.setup(self, float(_tuning["interaction_range"]), float(_tuning["accessibility_hold_seconds"]))
 	Settings.changed.connect(_apply_settings)
 	_apply_settings("", "")
-	_view_model.set_pose(_tool_slot, null)
+	_update_equipment()
 
 
 func _notification(what: int) -> void:
@@ -123,17 +124,14 @@ func shake(strength: float, duration: float) -> void:
 	_shake_strength = strength
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if _controls_blocked:
-		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		if not _look_frozen:
-			_mouse_look += event.screen_relative
+func add_mouse_look(screen_motion: Vector2) -> void:
+	if not _controls_blocked and not _look_frozen and can_process():
+		_mouse_look += screen_motion
+
 
 
 func _apply_action_presses() -> void:
-	if Input.is_action_just_pressed(&"flashlight", true):
-		_lamp.visible = not _lamp.visible
+	if Input.is_action_just_pressed(&"flashlight", true) and _toggle_flashlight():
 		Audio.play_one_shot(&"sfx/tools/flashlight_click")
 	if not _move_frozen:
 		if Input.is_action_just_pressed(&"crouch", true):
@@ -230,7 +228,7 @@ func take(item: Carryable) -> bool:
 	_carry_query.exclude = [get_rid(), item.body.get_rid()]
 	_update_held_object()
 	item.body.reset_physics_interpolation()
-	_view_model.set_pose(_tool_slot, carried)
+	_update_equipment()
 	carrying_changed.emit(carried)
 	return true
 
@@ -255,7 +253,7 @@ func _release_carry() -> void:
 
 func _clear_carry() -> void:
 	carried = null
-	_view_model.set_pose(_tool_slot, null)
+	_update_equipment()
 	carrying_changed.emit(null)
 
 
@@ -310,7 +308,24 @@ func _update_footsteps(delta: float) -> void:
 
 func _select_tool(slot: int) -> void:
 	_tool_slot = slot
-	_view_model.set_pose(slot, carried)
+	_update_equipment()
+
+
+func _toggle_flashlight() -> bool:
+	if carried != null or _tool_slot != 0:
+		return false
+	_flashlight_on = not _flashlight_on
+	_update_flashlight()
+	return true
+
+
+func _update_equipment() -> void:
+	_view_model.set_pose(_tool_slot, carried)
+	_update_flashlight()
+
+
+func _update_flashlight() -> void:
+	_lamp.visible = _flashlight_on and _tool_slot == 0 and carried == null
 
 
 func _cancel_input() -> void:

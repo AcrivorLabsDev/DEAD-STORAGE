@@ -163,3 +163,75 @@ func _add_box(world: Node3D, location: Vector3) -> Carryable:
 	box.freeze = true
 	world.add_child(box)
 	return Interactable.on_collider(box) as Carryable
+
+
+func test_mouse_look_respects_live_invert_and_freeze() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var player: StoragePlayer = PLAYER.instantiate() as StoragePlayer
+	tree.root.add_child(player)
+	var prior_invert: bool = Settings.preference("controls", "invert_mouse")
+	Settings.set_preference("controls", "invert_mouse", false)
+	player.add_mouse_look(Vector2(60, 40))
+	player._process(0.016)
+	assert_true(player.camera.rotation.y < 0.0)
+	assert_true(player.camera.rotation.x < 0.0)
+
+	player.freeze_look(true)
+	var frozen: Vector3 = player.camera.rotation
+	player.add_mouse_look(Vector2(60, 40))
+	player._process(0.016)
+	assert_eq(player.camera.rotation, frozen)
+
+	player.freeze_look(false)
+	Settings.set_preference("controls", "invert_mouse", true)
+	player.add_mouse_look(Vector2(0, 40))
+	player._process(0.016)
+	assert_true(player.camera.rotation.x > frozen.x)
+	player.set_controls_blocked(true)
+	var blocked: Vector3 = player.camera.rotation
+	player.add_mouse_look(Vector2(60, 40))
+	player._process(0.016)
+	assert_eq(player.camera.rotation, blocked)
+	Settings.set_preference("controls", "invert_mouse", prior_invert)
+	player.queue_free()
+	await tree.process_frame
+	await tree.process_frame
+
+
+func test_flashlight_is_stowed_and_cannot_toggle_while_carrying() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var world: Node3D = Node3D.new()
+	tree.root.add_child(world)
+	var player: StoragePlayer = PLAYER.instantiate() as StoragePlayer
+	player.starts_with_flashlight_on = true
+	world.add_child(player)
+	var lamp: SpotLight3D = player.get_node("%Flashlight") as SpotLight3D
+	var box: Carryable = _add_box(world, Vector3(0, 1, -1))
+	assert_true(lamp.visible)
+	assert_true(player.take(box))
+	assert_false(lamp.visible)
+	assert_false(player._toggle_flashlight())
+	assert_false(lamp.visible)
+	player._release_carry()
+	assert_true(lamp.visible)
+	assert_true(player._toggle_flashlight())
+	assert_false(lamp.visible)
+	assert_true(player.take(box))
+	assert_false(player._toggle_flashlight())
+	player._release_carry()
+	assert_false(lamp.visible)
+	world.queue_free()
+	await tree.process_frame
+	await tree.process_frame
+
+
+func test_room_has_distinct_light_and_heavy_box_fixtures() -> void:
+	var room: PackedScene = load("res://src/world/test_room_world.tscn") as PackedScene
+	var world: Node3D = room.instantiate() as Node3D
+	var light: Carryable = world.get_node("Box1/Carryable") as Carryable
+	var heavy: Carryable = world.get_node("Box2/Carryable") as Carryable
+	assert_eq(light.weight, Carryable.Weight.LIGHT)
+	assert_eq(heavy.weight, Carryable.Weight.HEAVY)
+	assert_ne(light.prompt_key, heavy.prompt_key)
+	assert_true((heavy.shape.shape as BoxShape3D).size.x > (light.shape.shape as BoxShape3D).size.x)
+	world.free()

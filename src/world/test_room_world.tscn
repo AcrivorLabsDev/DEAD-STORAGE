@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://assets/environment/backroom/pizza_doggy_bunkers/metal_shelf_1.glb" id="4"]
 [ext_resource type="PackedScene" path="res://assets/environment/backroom/pizza_doggy_mega1/electronics_and_misc/light_switch_1.glb" id="5"]
 [ext_resource type="Script" path="res://src/world/interactable.gd" id="6"]
-[ext_resource type="PackedScene" path="res://assets/props/loot/assetsfactory_boxes/SM_PL_Cardboard_ShipCube_dirty.glb" id="7"]
+[ext_resource type="PackedScene" path="res://src/world/test_heavy_box.tscn" id="7"]
 
 [sub_resource type="Environment" id="RoomEnvironment"]
 resource_local_to_scene = true
@@ -344,38 +344,14 @@ position = Vector3(0.34, 0.495, -2.73)
 [node name="Box1" parent="." instance=ExtResource("2")]
 position = Vector3(0, 1.54, 0.03)
 
-[node name="Box2" parent="." instance=ExtResource("2")]
+[node name="Box2" parent="." instance=ExtResource("7")]
 position = Vector3(0.7, 1.54, -0.1)
-mass = 8.0
-
-[node name="HeavyModel" parent="Box2/Visuals" instance=ExtResource("7")]
-position = Vector3(0, -0.175, 0)
-
-[node name="Carryable" parent="Box2" index="2"]
-weight = 1
 
 [node name="Box3" parent="." instance=ExtResource("2")]
 position = Vector3(1.45, 1.54, -0.18)
 
-[node name="Box4" parent="." instance=ExtResource("2")]
+[node name="Box4" parent="." instance=ExtResource("7")]
 position = Vector3(2.15, 1.54, 0.02)
-mass = 8.0
-
-[node name="HeavyModel" parent="Box4/Visuals" instance=ExtResource("7")]
-position = Vector3(0, -0.175, 0)
-
-[node name="Carryable" parent="Box4" index="2"]
-weight = 1
 
 [node name="Box5" parent="." instance=ExtResource("2")]
 position = Vector3(-1.46, 0.19, -1.15)
-
-[node name="Model" parent="Box2/Visuals" index="0"]
-visible = false
-
-[node name="Model" parent="Box4/Visuals" index="0"]
-visible = false
-
-[editable path="Box2"]
-
-[editable path="Box4"]

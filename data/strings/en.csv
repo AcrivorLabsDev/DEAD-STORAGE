@@ -182,6 +182,8 @@ UI_ERASE,Erase
 UI_DONE,Done
 SETTING_SUBTITLE_DIRECTIONS,Directional subtitle arrows
 HUD_PICK_UP,Pick up box
+HUD_PICK_UP_LIGHT,Pick up light box
+HUD_PICK_UP_HEAVY,Pick up heavy box
 HUD_PLACE,Place box
 HUD_DROP,Drop box
 HUD_LIGHT_SWITCH,Toggle light

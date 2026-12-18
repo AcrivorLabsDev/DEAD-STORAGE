@@ -20,6 +20,6 @@ position = Vector3(0, -0.175, 0)
 
 [node name="Carryable" type="Node" parent="." node_paths=PackedStringArray("shape", "visuals")]
 script = ExtResource("1")
-prompt_key = &"HUD_PICK_UP"
+prompt_key = &"HUD_PICK_UP_LIGHT"
 shape = NodePath("../BoxShape")
 visuals = NodePath("../Visuals")

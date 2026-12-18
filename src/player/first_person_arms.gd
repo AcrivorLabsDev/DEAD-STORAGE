@@ -10,7 +10,7 @@ const TOOL_MODELS: Array[PackedScene] = [
 ]
 const TOOL_SCALES: Array[float] = [1.0, 0.027, 0.52, 1.15]
 const TOOL_ROTATIONS: Array[Vector3] = [
-	Vector3(0, 90, 0), Vector3(0, 0, -10), Vector3(0, 180, 0), Vector3.ZERO,
+	Vector3.ZERO, Vector3(0, 0, -10), Vector3(0, 180, 0), Vector3.ZERO,
 ]
 
 var _animation: AnimationPlayer
@@ -27,6 +27,8 @@ var _tool_mount: BoneAttachment3D
 
 
 func _ready() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	_rig_origin = _rig.position
 	var root: Node3D = %ArmsModel
 	_animation = root.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
@@ -42,6 +44,8 @@ func _ready() -> void:
 
 
 func set_pose(slot: int, item: Carryable) -> void:
+	if _animation == null:
+		return
 	if _shown_tool != null:
 		_shown_tool.hide()
 		_shown_tool = null
@@ -50,7 +54,8 @@ func set_pose(slot: int, item: Carryable) -> void:
 	_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE if _image.visible else SubViewport.UPDATE_DISABLED
 	if not _image.visible:
 		return
-	_camera.position = Vector3(0, 1.94, 0.57) if item != null else Vector3(0, 1.79, 0.26)
+	_camera.position = Vector3(0, 2.00, 0.57) if item != null else Vector3(0, 1.79, 0.26)
+	_camera.near = 0.53 if item != null else 0.015
 	var pose: StringName = &"relax" if item != null else &"knife_idle"
 	_animation.play(pose)
 	_animation.seek(0.1, true)
@@ -66,11 +71,24 @@ func set_pose(slot: int, item: Carryable) -> void:
 			PsxMaterializer.new().apply_to(_shown_tool)
 			_tools[slot] = _shown_tool
 		_shown_tool.show()
+		_update_flashlight_grip()
 
 
 func sway(delta: float, turn: Vector2, bob: float) -> void:
+	if _animation == null:
+		return
 	_idle_time += delta
 	_rig.position = _rig_origin + Vector3(turn.x * 0.09, bob - turn.y * 0.09 + sin(_idle_time * 2.0) * 0.007, 0.0)
+	_update_flashlight_grip()
+
+
+func _update_flashlight_grip() -> void:
+	var flashlight: Node3D = _tools.get(0)
+	if flashlight == null or flashlight != _shown_tool:
+		return
+	# Keep the lens aimed ahead while its position follows the animated wrist.
+	var grip: Vector3 = _tool_mount.global_position + Vector3(0.010, 0.039, -0.036)
+	flashlight.global_transform = Transform3D(Basis(Vector3.UP, PI * 0.5), grip)
 
 
 func _resize() -> void:
