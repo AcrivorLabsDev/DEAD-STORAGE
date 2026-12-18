@@ -130,3 +130,41 @@
 ## December 18, 2026 — M03 part a merged
 
 - Merged the Gravel Hill lot, seeded unit generator, and approved playtest fixes into main.
+
+## December 18, 2026 — M03 part b, door peek and lot sheet
+
+- Dressed scheduled bays from their seeded contents and archetype, with box variants, displayed
+  items, furniture, and cursed signs.
+- Routed developer New Run to Gravel Hill. Added the auctioneer's lock cut, lock drop, 1.8 s
+  roll-up, and 15 s flashlight peek constrained to the threshold.
+- Added the Special Elite lot sheet, F1 preview controls, F9 clean view, and F10 1080p PNG export.
+- Covered the peek timer, clipboard, threshold, and deterministic previews in the project tests.
+  Reduced the lot sun to two shadow splits and measured 181 visible-plus-shadow draw calls at peak
+  across 50 views.
+
+## December 18, 2026 — M03 walk-up and door playtest fixes
+
+- Start the cut when the player approaches under their own control. Start the peek
+  when they reach the threshold after the door opens.
+- Mounted the lock and latch on the curtain, kept the dropped lock on the ground,
+  and turned the auctioneer toward the player after the door opens.
+- Released the threshold at zero and replaced the solid row collision with walls
+  so the player can walk into the open unit. Capped the opening cue at 1.8 s while
+  the source recording awaits editing.
+
+## December 18, 2026 — M03 sprint and bay layout playtest fixes
+
+- Restored sprint in Gravel Hill's normal flow. Moved storage dressing to the sides and back
+  and removed imported prop collision shapes. The bay walls and peek barrier still work.
+- Verified the new local opener and both remaining local paper variants in the editor.
+
+## December 18, 2026 — M03 prop hitboxes and peek controls
+
+- Added fitted hitboxes to boxes, display items, and furniture along the bay perimeter.
+- Equipped the lit flashlight once on approach. The player can toggle the beam and switch tools
+  throughout the peek, and their selection carries through the countdown.
+- Pinned the lot-sheet cue to `paper_02.wav`.
+
+## December 18, 2026 — M03 merged
+
+- Merged the approved Gravel Hill door peek, lot sheet, screenshot tools, and playtest fixes.

@@ -17,10 +17,11 @@ var _sample_in: float = 0.0
 func _ready() -> void:
 	hide()
 	set_process(false)
+	Debug.clean_view_changed.connect(close_for_screenshot)
 
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed(&"debug_menu"):
+	if Debug.clean_view or not event.is_action_pressed(&"debug_menu"):
 		return
 	get_viewport().set_input_as_handled()
 	visible = not visible
@@ -37,6 +38,8 @@ func _process(delta: float) -> void:
 	_sample_in = 0.25
 	var draws: int = world_viewport.get_render_info(
 		Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME
+	) + world_viewport.get_render_info(
+		Viewport.RENDER_INFO_TYPE_SHADOW, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME
 	)
 	_frames.text = tr("DEBUG_FPS") % Engine.get_frames_per_second()
 	_draw_calls.text = tr("DEBUG_DRAWS") % draws
@@ -82,3 +85,10 @@ func _on_player_test_pressed() -> void:
 
 func _on_facility_test_pressed() -> void:
 	SceneRouter.open_facility_test()
+
+
+
+func close_for_screenshot(enabled: bool) -> void:
+	if enabled and visible:
+		hide()
+		set_process(false)

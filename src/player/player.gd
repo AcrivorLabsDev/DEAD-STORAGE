@@ -112,6 +112,10 @@ func set_noclip(enabled: bool) -> void:
 	velocity = Vector3.ZERO
 
 
+func body_radius() -> float:
+	return (_collision.shape as CapsuleShape3D).radius
+
+
 func teleport_to(pose: Transform3D) -> void:
 	global_transform = pose
 	_yaw = rotation.y
@@ -310,6 +314,11 @@ func _update_footsteps(delta: float) -> void:
 	if floor_collider != null and floor_collider.has_meta(&"surface"):
 		surface = StringName(floor_collider.get_meta(&"surface"))
 	Audio.play_one_shot(SURFACE_SOUNDS.get(surface, SURFACE_SOUNDS[&"concrete"]))
+
+
+func equip_lit_flashlight() -> void:
+	_flashlight_on = true
+	_select_tool(0)
 
 
 func _select_tool(slot: int) -> void:

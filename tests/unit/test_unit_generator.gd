@@ -15,6 +15,32 @@ func test_generation_is_independent_of_request_order() -> void:
 	assert_eq(generator.generate("GRAVEL-7Q4M", 1, 5, 2), null)
 
 
+func test_preview_overrides_leave_the_seeded_schedule_intact() -> void:
+	var generator: UnitGenerator = _generator()
+	var original: UnitData = generator.generate("GRAVEL-7Q4M", 1, 1, 0)
+	var override: Dictionary = {"revision": 1, "archetype": "contractor", "force_cursed": true}
+	var preview: UnitData = generator.generate("GRAVEL-7Q4M", 1, 1, 0, override)
+	assert_eq(preview.archetype, &"contractor")
+	assert_true(preview.has_cursed)
+	assert_eq(_signature(preview), _signature(generator.generate("GRAVEL-7Q4M", 1, 1, 0, override)))
+	assert_eq(_signature(generator.generate("GRAVEL-7Q4M", 1, 1, 0)), _signature(original))
+
+
+func test_visible_items_are_unique_and_selected_from_seeded_contents() -> void:
+	var unit: UnitData = _generator().generate("GRAVEL-7Q4M", 1, 1, 0)
+	var stream: RandomNumberGenerator = RunRandom.stream("GRAVEL-7Q4M", 1, 1, "dressing")
+	var shown: Array[StringName] = UnitDressing.choose_show_items(unit, stream, 3)
+	assert_true(shown.size() >= 1 and shown.size() <= 3)
+	var available: Array[StringName] = []
+	for box: BoxData in unit.boxes:
+		available.append_array(box.normal_item_ids)
+	for item: StringName in shown:
+		assert_has(available, item)
+		available.erase(item)
+		assert_eq(shown.count(item), 1)
+	assert_eq(shown, UnitDressing.choose_show_items(unit, RunRandom.stream("GRAVEL-7Q4M", 1, 1, "dressing"), 3))
+
+
 func test_first_run_monday_always_contains_the_little_dancer() -> void:
 	var generator: UnitGenerator = _generator(true)
 	for sample: int in 30:

@@ -5,6 +5,7 @@ extends Node
 const BRIGHTNESS: Shader = preload("res://src/render/shaders/brightness.gdshader")
 
 var _brightness: ShaderMaterial
+var _capture_in_progress: bool
 var _title_camera: Camera3D
 var _camera_origin: Vector3
 var _drift_time: float
@@ -21,6 +22,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_resize_world)
 	Settings.internal_resolution_changed.connect(_resize_world)
 	_resize_world()
+	tree_exiting.connect(Debug.presentation_exited.bind(self))
 	_materializer.apply_to(_world_art)
 	_world_pass = PsxLook.add_world_pass(_world_viewport)
 	_brightness = ShaderMaterial.new()
@@ -42,7 +44,9 @@ func _attach_debug_ui() -> void:
 func _resize_world() -> void:
 	var layout_size: Vector2 = get_viewport().get_visible_rect().size
 	var resolution: Vector2 = Vector2(Settings.internal_resolution)
-	if Settings.internal_resolution == Settings.NATIVE:
+	if _capture_in_progress:
+		resolution = Vector2(640, 360)
+	elif Settings.internal_resolution == Settings.NATIVE:
 		# Canvas stretch changes the layout size, while Native needs framebuffer pixels.
 		resolution = Vector2(get_window().size)
 	# A uniform scale keeps the fixed-size image undistorted on 16:10 windows.
@@ -62,3 +66,23 @@ func _process(delta: float) -> void:
 func _apply_presentation_setting(section: String, key: String) -> void:
 	if section == "video" and key == "brightness":
 		_brightness.set_shader_parameter(&"brightness", float(Settings.preference(section, key)) / 50.0)
+
+
+
+func set_clean_view(enabled: bool) -> void:
+	_ui_layer.visible = not enabled
+	for node: Node in get_tree().get_nodes_in_group(&"screenshot_arms"):
+		if is_ancestor_of(node):
+			(node as CanvasLayer).visible = not enabled
+
+
+func capture_world_frame() -> Image:
+	if _capture_in_progress:
+		return null
+	_capture_in_progress = true
+	_resize_world()
+	await RenderingServer.frame_post_draw
+	var image: Image = _world_viewport.get_texture().get_image()
+	_capture_in_progress = false
+	_resize_world()
+	return image

@@ -209,3 +209,23 @@ LOT_TENANT_6,[[WRITE: previous tenant name 6]]
 DEBUG_FACILITY_OPEN,Open Gravel Hill Test
 DEBUG_FACILITY_ARRIVAL,Go to lot entrance
 DEBUG_FACILITY_GATE,View gate and sodium lamp
+PEEK_TIMER,%02d
+LOT_SHEET_FACILITY,Gravel Hill Self Storage
+LOT_SHEET_UNIT,Unit %02d
+LOT_SHEET_SIZE,Size  %s
+LOT_SHEET_DELINQUENT,Days delinquent  %d
+LOT_SHEET_TENANT,Previous tenant  %s
+LOT_SHEET_FLAVOUR,[[WRITE: lot sheet flavour line]]
+SUBTITLE_BOLT_CUT,[Bolt cutters snap]
+SUBTITLE_PADLOCK_DROP,[Padlock hits concrete]
+SUBTITLE_ROLLUP,[Roll-up door rattles]
+DEBUG_NEXT_UNIT,Next unit
+DEBUG_REGENERATE_UNIT,Regenerate current unit
+DEBUG_FORCE_CURSED,Toggle forced curse
+DEBUG_CYCLE_ARCHETYPE,Cycle archetype
+DEBUG_UNIT_DETAILS,Toggle unit details
+DEBUG_SKIP_PEEK,Skip peek
+DEBUG_UNIT_APPRAISAL,True value $%.2f   /   Cursed %s   /   %s
+DEBUG_CURSE_YES,Yes
+DEBUG_CURSE_NO,No
+DEBUG_STEP_OUTSIDE_UNIT,Step outside the bay before resetting it.

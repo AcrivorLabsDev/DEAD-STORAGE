@@ -6,28 +6,29 @@ section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Last updated December 18, 2026 (local)
 
 ## Now
-- M03 part a, Gravel Hill lot and seeded unit generation, is merged into `main`.
-  Open Debug → Open Gravel Hill Test (F1 on the title), or run
-  `src/world/facility_gravel_hill.tscn` with F6. F1 in the lot has arrival and gate viewpoints.
-- Six bays are built. The generator schedules three per day and two on Friday. All doors are closed
-  in part a. New Run still opens Player Test in developer builds.
-- Gravel Hill playtest fixes restore Shift sprint in the preview, F flashlight while sprinting,
-  tool switching while sprinting, and the stethoscope HUD label. Added collision for the bin, gate
-  bollards and lamp post, and aligned the office collider with its front wall.
-- The flashlight lights the gravel, the office retains its colors from the fence, and the office
-  sign uses unsnapped geometry. Removed the two road tiles in front of the office.
-- Linux Godot 4.8 checks passed with 55 tests. The 10,080-unit demo simulation produced 34.63%
-  cursed units and met all normal-loot targets.
-  Visible plus shadow draw calls peaked at 233 across 18 sampled views.
+- M03 is merged into `main` and tagged `m03-done`. M04 part a is next.
+- In the editor, New Run opens Gravel Hill. F1 → Open Gravel Hill Test and F6 on
+  `src/world/facility_gravel_hill.tscn` also open the lot. Walk toward the auctioneer at the active bay to start the door sequence.
+  Shift sprint works in the normal lot flow.
+- Six bays support seeded dressing. Three are scheduled per day and two on Friday. The
+  auctioneer cuts the mounted lock, the latch rises with the door in 1.8 s, and the auctioneer
+  turns back toward the player. The door trigger equips and lights the flashlight once.
+  Tool switches and flashlight toggling stay available during the 15 s peek and after it ends.
+  Tab opens the lot sheet with `paper_02.wav`. Step out of the bay to use F1 → Next unit.
+  Storage items and furniture have fitted hitboxes along the sides and back, with a clear aisle.
+- F1 has regeneration, force cursed, archetype cycling, appraisal, skip peek, and two lot
+  viewpoints for free-roam. F9 hides the presentation overlays. F10 saves a dated 1920 × 1080
+  nearest-neighbour PNG under `user://screenshots/`.
+- Linux Godot 4.8 checks passed with 59 tests. The 10,080-unit simulation produced 34.63% cursed
+  units and met the normal-loot targets. Visible plus shadow draw calls peaked at 181 across
+  50 views. Verified the 1280 × 800 lot sheet with the countdown and subtitles on screen.
 - The three M02 editor scene saves are backed up separately on `fix/m02-scene-saves`.
 
 ## Next
-- M03 part b is next on `m03-facility-and-peek`. It covers dressing, door and peek, lot sheets,
-  generator debug controls and screenshot mode.
+- M04 part a adds bidding. Part b completes the auction and Milestone 1.
 - Continue unlocks with run saving in M09 b for v0.2.
-- Milestone 1: door peek and auction (screenshots, store page).
-- Milestone 2: demo build runs through Steam (M14 a).
-- Milestone 3: everything in v0.1 and text freeze.
+- Milestone 2 is the demo running through Steam (M14 a).
+- Milestone 3 covers everything in v0.1 and the text freeze.
 - Target: itch.io the first week of February 2027. Steam when Steamworks allows.
 
 ## Done
@@ -38,14 +39,16 @@ Last updated December 18, 2026 (local)
 | M00b | All v0.1 scope | `m00b-done` | PSX shaders, readable rule tags and playable rendering test |
 | M01 | All v0.1 scope | `m01-done` | Menus, settings, rebinding, credits, and 4K UI scaling |
 | M02 | All v0.1 scope | `m02-done` | Player, tool poses, device-aware prompts, carrying, and subtitles |
-| M03 | Part a merged | Pending part b | Dusk lot, seeded units, generator data and tests |
+| M03 | Parts a and b merged | `m03-done` | Gravel Hill, seeded lots, door peek, lot sheet, screenshot mode |
 
 ## Stand-ins and placeholders in the game
-- Model: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn`.
+- Models: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn` and the gray `PLACEHOLDER_ChildDrawing`
+  on a box when that sign rolls.
 - Data: ten cursed-item stub entries with asset references, prices and active tags until M07.
-- Audio: wood footsteps use the existing wood creak until a dedicated set is supplied.
-- Text keys still marked `[[WRITE: ...]]`: six previous-tenant names for M03 b.
-- Debug stand-in: New Run opens Player Test in developer builds until Dusk is playable.
+- Audio: the dedicated opening clip and paper variant removal are local asset edits.
+  The repository uses the slam fallback for the door until the opening clip is supplied.
+  Opening playback is capped at 1.8 s. Wood footsteps use the existing wood creak.
+- Lot-sheet text placeholders cover six previous-tenant names and the flavour line.
 
 ## Known issues
 - Door slats and fence links can alias at a distance at the default internal resolution.
@@ -56,6 +59,10 @@ Last updated December 18, 2026 (local)
   still need playtesting.
 
 ## Differences from the specs
+- The flashlight equips and switches on when the cut starts. The player can change tools or toggle it during the peek.
+- F9 exposes the night-clock pause state for the future Night phase. M03 has no Night scene or
+  night clock to exercise it.
+- New Run still requires a developer build while the auction flow ends at the peek.
 - The 35% acceptance rate is measured across one-week demo runs. The ten-item placeholder pool
   can run out across four weeks. Generation still excludes all previously assigned cursed IDs.
 - The generator accepts a first-run flag for The Little Dancer. Persistent first-run detection

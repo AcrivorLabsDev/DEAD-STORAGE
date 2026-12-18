@@ -20,7 +20,7 @@ func _process(_delta: float) -> void:
 	for collider: CollisionShape3D in _wires:
 		var wire: MeshInstance3D = _wires[collider]
 		var body: CollisionObject3D = collider.get_parent() as CollisionObject3D
-		wire.visible = collider.shape != null and not collider.disabled and body != null and (
+		wire.visible = not Debug.clean_view and collider.shape != null and not collider.disabled and body != null and (
 			body.collision_layer != 0 or body.collision_mask != 0)
 		if wire.visible:
 			var box: BoxShape3D = collider.shape as BoxShape3D

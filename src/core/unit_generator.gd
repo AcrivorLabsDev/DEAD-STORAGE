@@ -81,22 +81,34 @@ func units_per_day(day: int) -> int:
 	return _auction["units_per_day"]["friday" if day == 5 else "monday_to_thursday"]
 
 
-func generate(run_seed: String, week: int, day: int, unit_index: int) -> UnitData:
+func generate(run_seed: String, week: int, day: int, unit_index: int, preview: Dictionary = {}) -> UnitData:
 	## Auction positions are zero based. The seed is normalized like the run autoload.
 	if week < 1 or unit_index < 0 or unit_index >= units_per_day(day):
 		return null
 	var seed_code: String = run_seed.strip_edges().to_upper()
 	_extend_curse_schedule(seed_code, (week - 1) * 5 + day)
+	var revision: int = preview.get("revision", 0)
 	var rng: RandomNumberGenerator = _unit_stream(seed_code, week, day, unit_index)
+	if revision > 0:
+		rng = RunRandom.stream(seed_code, week, day, "unit_preview_%d_%d" % [unit_index, revision])
 	var unit: UnitData = UnitData.new(_config["cursed_appraisal_share"])
 	unit.size = _size(rng)
 	var archetypes: Dictionary = _config["archetypes"]
 	unit.archetype = StringName(_weighted_id(rng, _weights(archetypes)))
+	var override_archetype: String = preview.get("archetype", "")
+	if archetypes.has(override_archetype):
+		unit.archetype = StringName(override_archetype)
 	var archetype: Dictionary = archetypes[unit.archetype]
 	var tenants: Array = _config["tenant_name_keys"]
 	unit.previous_tenant_name_key = StringName(tenants[rng.randi_range(0, tenants.size() - 1)])
 	unit.days_delinquent = _range_roll(rng, _config["days_delinquent"])
 	var curses: PackedStringArray = _curse_schedule.get(Vector3i(week, day, unit_index), PackedStringArray())
+	if curses.size() > 1:
+		unit.size = &"L"
+	if curses.is_empty() and bool(preview.get("force_cursed", false)):
+		var candidates: PackedStringArray = PackedStringArray(_cursed["items"].keys())
+		candidates.sort()
+		curses = PackedStringArray([candidates[rng.randi_range(0, candidates.size() - 1)]])
 	_roll_boxes(unit, rng, _loot["tables"][archetype["loot_table"]], curses)
 	var sign_chance: float = _config["cursed_sign_chance" if unit.has_cursed else "clean_sign_chance"]
 	if rng.randf() < sign_chance:

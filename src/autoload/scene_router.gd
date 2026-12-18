@@ -32,7 +32,7 @@ func _ready() -> void:
 
 
 func can_start_run() -> bool:
-	return OS.is_debug_build() and not OS.has_feature("demo") and ResourceLoader.exists(TEST_ROOM)
+	return OS.is_debug_build() and not OS.has_feature("demo") and ResourceLoader.exists(FACILITY_TEST)
 
 
 func start_run(seed_text: String) -> Error:
@@ -60,8 +60,7 @@ func go_to_phase(phase: RunState.Phase) -> Error:
 		RunState.Phase.DUSK:
 			if not can_start_run():
 				return ERR_UNAVAILABLE
-			# The editor test room is the playable entry point until the lot arrives.
-			_transition(TEST_ROOM, RunState.Phase.EVENING)
+			_transition(FACILITY_TEST, RunState.Phase.DUSK)
 		_:
 			return ERR_UNAVAILABLE
 	return OK

@@ -1,14 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://5ruv1vw2h3ti"]
 
-[ext_resource type="Script" path="res://src/world/facility_gravel_hill.gd" id="1"]
-[ext_resource type="PackedScene" path="res://src/world/gravel_hill/gravel_hill_lot.tscn" id="2"]
+[ext_resource type="Script" uid="uid://c3pkmmvqowr4f" path="res://src/world/facility_gravel_hill.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://x5rs57u6hr8a" path="res://src/world/gravel_hill/gravel_hill_lot.tscn" id="2"]
+[ext_resource type="Script" uid="uid://c1k1iqdrxca7u" path="res://src/ui/interaction_hud.gd" id="3"]
 
-[ext_resource type="Script" path="res://src/ui/interaction_hud.gd" id="3"]
+[ext_resource type="Script" path="res://src/ui/lot_sheet.gd" id="4"]
+[ext_resource type="FontFile" path="res://assets/fonts/special_elite/SpecialElite-Regular.ttf" id="5"]
+[ext_resource type="PackedScene" path="res://src/ui/subtitles.tscn" id="6"]
 
-[node name="FacilityGravelHill" type="Node"]
+[node name="FacilityGravelHill" type="Node" unique_id=1315873683]
 script = ExtResource("1")
 
-[node name="GameViewport" type="SubViewportContainer" parent="."]
+[node name="GameViewport" type="SubViewportContainer" parent="." unique_id=994979834]
 unique_name_in_owner = true
 texture_filter = 1
 offset_right = 640.0
@@ -16,7 +19,7 @@ offset_bottom = 360.0
 mouse_filter = 2
 stretch = true
 
-[node name="WorldViewport" type="SubViewport" parent="GameViewport"]
+[node name="WorldViewport" type="SubViewport" parent="GameViewport" unique_id=92534901]
 unique_name_in_owner = true
 own_world_3d = true
 handle_input_locally = false
@@ -24,14 +27,13 @@ audio_listener_enable_3d = true
 size = Vector2i(640, 360)
 render_target_update_mode = 4
 
-[node name="WorldArt" parent="GameViewport/WorldViewport" instance=ExtResource("2")]
+[node name="WorldArt" parent="GameViewport/WorldViewport" unique_id=674164866 instance=ExtResource("2")]
 unique_name_in_owner = true
 
-[node name="UILayer" type="CanvasLayer" parent="."]
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=225057306]
 unique_name_in_owner = true
 
-
-[node name="InteractionHud" type="Control" parent="UILayer"]
+[node name="InteractionHud" type="Control" parent="UILayer" unique_id=1353859924]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -41,3 +43,36 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3")
+
+[node name="PeekTimer" type="Label" parent="UILayer" unique_id=792196492]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 54.0
+offset_right = 160.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.05, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="LotSheet" type="PanelContainer" parent="UILayer" unique_id=1266957516]
+unique_name_in_owner = true
+script = ExtResource("4")
+
+[node name="UnitDetails" type="Label" parent="UILayer" unique_id=1666790152]
+unique_name_in_owner = true
+anchor_bottom = 1.0
+anchor_top = 1.0
+offset_left = 24.0
+offset_top = -59.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 24
+
+[node name="Subtitles" parent="UILayer" instance=ExtResource("6")]
+unique_name_in_owner = true
