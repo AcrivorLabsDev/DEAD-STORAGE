@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Rollup_Door_A.glb" id="Rollup_Door"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Hasp_A.glb" id="Hasp"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Padlock_A.glb" id="Padlock"]
+
+[sub_resource type="BoxShape3D" id="ClosedDoor"]
+size = Vector3(3, 2.5, 0.15)
+
+[node name="Bay" type="StaticBody3D"]
+
+[node name="RollupDoor" parent="." instance=ExtResource("Rollup_Door")]
+position = Vector3(0.3, 0.05, 0.17)
+
+[node name="Hasp" parent="." instance=ExtResource("Hasp")]
+position = Vector3(2.38, 1.03, 0.217)
+
+[node name="Padlock" parent="." instance=ExtResource("Padlock")]
+position = Vector3(2.39, 0.98, 0.27)
+
+[node name="ClosedDoor" type="CollisionShape3D" parent="."]
+position = Vector3(1.5, 1.25, 0.12)
+shape = SubResource("ClosedDoor")
+
+[node name="Threshold" type="Marker3D" parent="."]
+position = Vector3(1.5, 0.02, 0.95)

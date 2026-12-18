@@ -103,3 +103,12 @@
 
 - Merged the approved player, interaction, carrying, tool presentation, and subtitles into
   main under milestone tag `m02-done`.
+
+## December 17, 2026 — M03 part a, Gravel Hill lot and seeded units
+
+- Built a walkable six-bay exterior with gravel, the kit office and chain-link gate, a sodium
+  lamp, and a procedural dusk sky. Added the Gravel Hill entry and viewpoints to F1.
+- Added deterministic unit generation, six archetypes, forty normal items, and ten cursed-item
+  stubs. Each run assigns cursed items without replacement and reserves Monday's teaching item.
+- Added data validation for item assets and generator references, plus a 10,080-unit simulation
+  covering cursed and sign rates, contents and prices.

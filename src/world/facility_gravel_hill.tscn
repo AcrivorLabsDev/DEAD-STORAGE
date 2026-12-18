@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/facility_gravel_hill.gd" id="1"]
+[ext_resource type="PackedScene" path="res://src/world/gravel_hill/gravel_hill_lot.tscn" id="2"]
+
+[node name="FacilityGravelHill" type="Node"]
+script = ExtResource("1")
+
+[node name="GameViewport" type="SubViewportContainer" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+stretch = true
+
+[node name="WorldViewport" type="SubViewport" parent="GameViewport"]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+audio_listener_enable_3d = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="WorldArt" parent="GameViewport/WorldViewport" instance=ExtResource("2")]
+unique_name_in_owner = true
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
