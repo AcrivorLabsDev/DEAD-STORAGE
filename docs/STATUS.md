@@ -6,7 +6,8 @@ section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Last updated December 18, 2026 (local)
 
 ## Now
-- M03 is merged into `main` and tagged `m03-done`. M04 part a is next.
+- M03 is merged into `main` and tagged `m03-done`. Its audio follow-up is tagged
+  `m03-fix-playtest-audio`. M04 part a is next.
 - In the editor, New Run opens Gravel Hill. F1 → Open Gravel Hill Test and F6 on
   `src/world/facility_gravel_hill.tscn` also open the lot. Walk toward the auctioneer at the active bay to start the door sequence.
   Shift sprint works in the normal lot flow.
@@ -45,9 +46,9 @@ Last updated December 18, 2026 (local)
 - Models: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn` and the gray `PLACEHOLDER_ChildDrawing`
   on a box when that sign rolls.
 - Data: ten cursed-item stub entries with asset references, prices and active tags until M07.
-- Audio: the dedicated opening clip and paper variant removal are local asset edits.
-  The repository uses the slam fallback for the door until the opening clip is supplied.
-  Opening playback is capped at 1.8 s. Wood footsteps use the existing wood creak.
+- Audio: the door uses `door_rollup_open_01.wav`, with opening playback capped at 1.8 s.
+  The long `paper_03.wav` variant is removed; the lot sheet uses `paper_02.wav`.
+  Wood footsteps use the existing wood creak.
 - Lot-sheet text placeholders cover six previous-tenant names and the flavour line.
 
 ## Known issues
