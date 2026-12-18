@@ -1,0 +1,16 @@
+{
+  "boxes": {
+    "small": "res://assets/props/loot/assetsfactory_boxes/SM_PL_Cardboard_ShipSmall_dirty.glb",
+    "medium": "res://assets/props/loot/dragon1freak_boxes/CardboardBox_3.glb",
+    "large": "res://assets/props/loot/assetsfactory_boxes/SM_PL_Cardboard_ShipLarge_clean.glb"
+  },
+  "furniture": {
+    "estate": "res://assets/environment/storage_facility/simpleones/SM_SSF_Dresser_A.glb",
+    "hoarder": "res://assets/environment/storage_facility/simpleones/SM_SSF_Sofa_Sheet_A.glb",
+    "student": "res://assets/environment/storage_facility/simpleones/SM_SSF_Bookshelf_A.glb",
+    "contractor": "res://assets/environment/storage_facility/simpleones/SM_SSF_Shelf_Office_A.glb",
+    "occultist": "res://assets/environment/storage_facility/simpleones/SM_SSF_Trunk_A.glb",
+    "nearly_empty": "res://assets/environment/storage_facility/simpleones/SM_SSF_Chair_A.glb"
+  },
+  "max_show_items": 3
+}

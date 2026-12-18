@@ -5,7 +5,8 @@
     "bid_increments",
     "countdown_seconds",
     "peek_seconds",
-    "units_per_day"
+    "units_per_day",
+    "door_sequence"
   ],
   "additionalProperties": false,
   "properties": {
@@ -96,6 +97,39 @@
         "friday": {
           "type": "integer",
           "minimum": 1
+        }
+      }
+    },
+    "door_sequence": {
+      "type": "object",
+      "required": [
+        "walk_seconds",
+        "cut_seconds",
+        "drop_seconds",
+        "open_seconds",
+        "peek_strip_depth"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "walk_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "cut_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "drop_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "open_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "peek_strip_depth": {
+          "type": "number",
+          "minimum": 0.1
         }
       }
     }

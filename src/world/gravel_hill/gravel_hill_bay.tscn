@@ -1,28 +1,73 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b2tgb17p0iecv"]
 
-[ext_resource type="PackedScene" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Rollup_Door_A.glb" id="Rollup_Door"]
+[ext_resource type="PackedScene" uid="uid://nr1b0hr5qby4" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Hasp_A.glb" id="Hasp"]
+[ext_resource type="PackedScene" uid="uid://cl24uoxm21kck" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Padlock_A.glb" id="Padlock"]
+[ext_resource type="PackedScene" uid="uid://dv0hi1pwxtv8f" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Rollup_Door_A.glb" id="Rollup_Door"]
 
-[ext_resource type="PackedScene" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Hasp_A.glb" id="Hasp"]
-
-[ext_resource type="PackedScene" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Padlock_A.glb" id="Padlock"]
+[ext_resource type="Script" path="res://src/world/gravel_hill/gravel_hill_bay.gd" id="BayScript"]
 
 [sub_resource type="BoxShape3D" id="ClosedDoor"]
 size = Vector3(3, 2.5, 0.15)
 
-[node name="Bay" type="StaticBody3D"]
+[node name="Bay" type="StaticBody3D" unique_id=1768879126]
+script = ExtResource("BayScript")
 
-[node name="RollupDoor" parent="." instance=ExtResource("Rollup_Door")]
-position = Vector3(0.3, 0.05, 0.17)
+[node name="RollupDoor" parent="." unique_id=1404657077 instance=ExtResource("Rollup_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.05, 0.17)
 
-[node name="Hasp" parent="." instance=ExtResource("Hasp")]
-position = Vector3(2.38, 1.03, 0.217)
+[node name="Hasp" parent="." unique_id=340725288 instance=ExtResource("Hasp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.38, 1.03, 0.217)
 
-[node name="Padlock" parent="." instance=ExtResource("Padlock")]
-position = Vector3(2.39, 0.98, 0.27)
+[node name="Padlock" parent="." unique_id=1300819506 instance=ExtResource("Padlock")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.39, 0.98, 0.27)
 
-[node name="ClosedDoor" type="CollisionShape3D" parent="."]
-position = Vector3(1.5, 1.25, 0.12)
+[node name="ClosedDoor" type="CollisionShape3D" parent="." unique_id=127942769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.25, 0.12)
 shape = SubResource("ClosedDoor")
 
-[node name="Threshold" type="Marker3D" parent="."]
-position = Vector3(1.5, 0.02, 0.95)
+[node name="Threshold" type="Marker3D" parent="." unique_id=423705142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.02, 0.71)
+
+[node name="Interior" type="Node3D" parent="." unique_id=1288801718]
+
+[node name="Box1" type="Marker3D" parent="Interior" unique_id=476193911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.058, -0.8)
+
+[node name="Box2" type="Marker3D" parent="Interior" unique_id=1927596152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.058, -1.25)
+
+[node name="Box3" type="Marker3D" parent="Interior" unique_id=1680934736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.058, -1.45)
+
+[node name="Box4" type="Marker3D" parent="Interior" unique_id=12503736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.42, 0.058, -1.72)
+
+[node name="Box5" type="Marker3D" parent="Interior" unique_id=134939568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.058, -2.05)
+
+[node name="Box6" type="Marker3D" parent="Interior" unique_id=758161845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.058, -2.22)
+
+[node name="Show1" type="Marker3D" parent="Interior" unique_id=217009317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.058, -0.65)
+
+[node name="Show2" type="Marker3D" parent="Interior" unique_id=1588274659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.37, 0.058, -0.87)
+
+[node name="Show3" type="Marker3D" parent="Interior" unique_id=951445189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.57, 0.058, -1.65)
+
+[node name="Furniture" type="Marker3D" parent="Interior" unique_id=654344190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 0.058, -2.5)
+
+[node name="Scratches" type="Marker3D" parent="Interior" unique_id=945677465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.62, -2.885)
+
+[node name="Cross" type="Marker3D" parent="Interior" unique_id=1784337799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 1.53, -2.88)
+
+[node name="Salt" type="Marker3D" parent="Interior" unique_id=584039536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.066, -0.47)
+
+[node name="Fog" type="Marker3D" parent="Interior" unique_id=1834092945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.1, -0.68)

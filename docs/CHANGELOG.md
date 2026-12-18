@@ -130,3 +130,14 @@
 ## December 18, 2026 — M03 part a merged
 
 - Merged the Gravel Hill lot, seeded unit generator, and approved playtest fixes into main.
+
+## December 18, 2026 — M03 part b, door peek and lot sheet
+
+- Dressed scheduled bays from their seeded contents and archetype, with box variants, displayed
+  items, furniture, and cursed signs.
+- Routed developer New Run to Gravel Hill. Added the auctioneer's lock cut, lock drop, 1.8 s
+  roll-up, and 15 s flashlight peek constrained to the threshold.
+- Added the Special Elite lot sheet, F1 preview controls, F9 clean view, and F10 1080p PNG export.
+- Covered the peek timer, clipboard, threshold, and deterministic previews in the project tests.
+  Reduced the lot sun to two shadow splits and measured 181 visible-plus-shadow draw calls at peak
+  across 50 views.

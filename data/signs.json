@@ -5,5 +5,9 @@
     "upside_down_crucifix",
     "breath_fog",
     "child_drawing"
-  ]
+  ],
+  "models": {
+    "scratches": "res://assets/props/cursed/vuena/decals/px_decal_scratches.glb",
+    "upside_down_crucifix": "res://assets/environment/backroom/pizza_doggy_mega1/small_props/cross_1.glb"
+  }
 }

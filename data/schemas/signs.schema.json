@@ -1,7 +1,8 @@
 {
   "type": "object",
   "required": [
-    "ids"
+    "ids",
+    "models"
   ],
   "additionalProperties": false,
   "properties": {
@@ -12,6 +13,24 @@
         "pattern": "^[a-z][a-z0-9_]*$"
       },
       "minItems": 1
+    },
+    "models": {
+      "type": "object",
+      "required": [
+        "scratches",
+        "upside_down_crucifix"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scratches": {
+          "type": "string",
+          "format": "resource_path"
+        },
+        "upside_down_crucifix": {
+          "type": "string",
+          "format": "resource_path"
+        }
+      }
     }
   }
 }

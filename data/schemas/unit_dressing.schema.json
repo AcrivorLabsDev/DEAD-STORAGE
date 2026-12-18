@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "required": [
+    "boxes",
+    "furniture",
+    "max_show_items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "boxes": {
+      "type": "object",
+      "required": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "small": {
+          "type": "string",
+          "format": "resource_path"
+        },
+        "medium": {
+          "type": "string",
+          "format": "resource_path"
+        },
+        "large": {
+          "type": "string",
+          "format": "resource_path"
+        }
+      }
+    },
+    "furniture": {
+      "type": "object",
+      "required": [
+        "estate",
+        "hoarder",
+        "student",
+        "contractor",
+        "occultist",
+        "nearly_empty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "estate": {
+          "type": "string",
+          "format": "resource_path"
+        },
+        "hoarder": {
+          "type": "string",
+          "format": "resource_path"
+        },
+        "student": {
+          "type": "string",
+          "format": "resource_path"
+        },
+        "contractor": {
+          "type": "string",
+          "format": "resource_path"
+        },
+        "occultist": {
+          "type": "string",
+          "format": "resource_path"
+        },
+        "nearly_empty": {
+          "type": "string",
+          "format": "resource_path"
+        }
+      }
+    },
+    "max_show_items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    }
+  }
+}

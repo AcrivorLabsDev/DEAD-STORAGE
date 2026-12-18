@@ -62,7 +62,7 @@ spot_range = 13.0
 spot_attenuation = 0.63
 spot_angle = 25.0
 
-[node name="FirstPersonArms" type="CanvasLayer" parent="."]
+[node name="FirstPersonArms" type="CanvasLayer" parent="." groups=["screenshot_arms"]]
 unique_name_in_owner = true
 script = ExtResource("3")
 

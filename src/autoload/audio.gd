@@ -12,6 +12,10 @@ func _ready() -> void:
 	_scan(ROOT)
 
 
+func has_sound(sound_id: StringName) -> bool:
+	return _variants.has(String(sound_id))
+
+
 func play_one_shot(sound_id: StringName) -> void:
 	var player: AudioStreamPlayer = _player(sound_id)
 	if player == null:

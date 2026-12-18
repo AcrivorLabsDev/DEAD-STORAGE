@@ -83,6 +83,7 @@ transform = Transform3D(0.8290376, 0.12579103, -0.54486084, 0, 0.97437006, 0.224
 light_color = Color(1, 0.62, 0.43, 1)
 light_energy = 1.08
 shadow_enabled = true
+directional_shadow_mode = 1
 directional_shadow_max_distance = 45.0
 
 [node name="Yard" type="StaticBody3D" parent="." unique_id=1876682974]
