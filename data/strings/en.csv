@@ -180,3 +180,20 @@ JOY_AXIS,Axis %d %s
 UI_ON_SCREEN_KEYBOARD,On-screen keyboard
 UI_ERASE,Erase
 UI_DONE,Done
+SETTING_SUBTITLE_DIRECTIONS,Directional subtitle arrows
+HUD_PICK_UP,Pick up box
+HUD_PLACE,Place box
+HUD_DROP,Drop box
+HUD_LIGHT_SWITCH,Toggle light
+HUD_HOLD_PROMPT,Hold · %s
+HUD_MOUSE_BUTTON,Mouse %d
+HUD_PAD_BUTTON,Button %d
+HUD_PAD_AXIS,Axis %d
+DEBUG_PLAYER_OPEN,Open Player Test
+DEBUG_PLAYER_NOCLIP,Noclip
+DEBUG_PLAYER_TELEPORT,Teleport to spawn
+DEBUG_PLAYER_BOX,Spawn a box
+DEBUG_PLAYER_SUBTITLES,Play subtitle test
+DEBUG_PLAYER_SHAKE,Test camera shake
+DEBUG_SUBTITLE_METAL,[Knocking on metal]
+DEBUG_SUBTITLE_WOOD,[Wood creaking]

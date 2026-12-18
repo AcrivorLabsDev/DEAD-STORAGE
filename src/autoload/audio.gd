@@ -21,6 +21,35 @@ func play_one_shot(sound_id: StringName) -> void:
 	player.play()
 
 
+func play_with_subtitle(stream: AudioStream, text_key: StringName, speaker: StringName, source: Node3D = null) -> void:
+	if stream == null:
+		return
+	if source == null:
+		var player: AudioStreamPlayer = AudioStreamPlayer.new()
+		player.stream = stream
+		player.bus = &"Voice" if not speaker.is_empty() else &"SFX"
+		add_child(player)
+		player.finished.connect(player.queue_free)
+		player.play()
+	else:
+		var player: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+		player.stream = stream
+		player.bus = &"Voice" if not speaker.is_empty() else &"SFX"
+		source.add_child(player)
+		player.finished.connect(player.queue_free)
+		player.play()
+	Events.subtitle_started.emit(text_key, speaker, maxf(stream.get_length(), 1.2), source)
+
+
+func play_cued(sound_id: StringName, text_key: StringName, source: Node3D = null) -> void:
+	var variant: AudioStreamPlayer = _player(sound_id)
+	if variant == null:
+		return
+	var stream: AudioStream = variant.stream
+	variant.free()
+	play_with_subtitle(stream, text_key, &"", source)
+
+
 func play_loop(sound_id: StringName, owner_node: Node) -> void:
 	var player: AudioStreamPlayer = _player(sound_id)
 	if player == null:

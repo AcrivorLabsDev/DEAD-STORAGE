@@ -51,4 +51,20 @@ func _on_collisions_toggled(enabled: bool) -> void:
 
 
 func _on_psx_test_pressed() -> void:
+	SceneRouter.open_psx_test()
+
+
+
+func add_actions(actions: Dictionary) -> void:
+	var rows: VBoxContainer = %Rows
+	for key: String in actions:
+		var button: Button = Button.new()
+		button.text = key
+		button.flat = true
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.pressed.connect(actions[key])
+		rows.add_child(button)
+
+
+func _on_player_test_pressed() -> void:
 	SceneRouter.open_test_room()

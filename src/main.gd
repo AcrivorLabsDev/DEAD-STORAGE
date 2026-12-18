@@ -30,6 +30,7 @@ func _ready() -> void:
 	_apply_presentation_setting("video", "brightness")
 	_title_camera = _world_art.get_node_or_null("%TitleCamera") as Camera3D
 	if _title_camera != null:
+		_title_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		_camera_origin = _title_camera.position
 	_attach_debug_ui()
 

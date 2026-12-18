@@ -15,7 +15,7 @@ const VALUES: Dictionary = {
 		"fov": 75, "head_bob": true, "camera_shake": 100,
 	},
 	"accessibility": {
-		"subtitles": true, "subtitle_size": "medium", "subtitle_opacity": 60, "psx_intensity": 100,
+		"subtitles": true, "subtitle_directions": true, "subtitle_size": "medium", "subtitle_opacity": 60, "psx_intensity": 100,
 		"reduce_flashing": false, "high_contrast_prompts": false, "interaction_mode": "press",
 	},
 	"gameplay": {"hints": true, "hud_layout": "classic", "streamer_mode": false, "pause_on_focus_loss": true},

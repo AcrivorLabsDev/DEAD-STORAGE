@@ -2,6 +2,7 @@ class_name PsxMaterializer
 extends RefCounted
 ## Applies reusable PSX material overrides without changing source meshes or materials.
 
+const SPOT_LIT: Shader = preload("res://src/render/shaders/psx_spot_lit.gdshader")
 const LIT: Shader = preload("res://src/render/shaders/psx_lit.gdshader")
 const CUTOUT: Shader = preload("res://src/render/shaders/psx_cutout.gdshader")
 const DOUBLE_SIDED: Shader = preload("res://src/render/shaders/psx_double_sided.gdshader")
@@ -21,6 +22,8 @@ class OriginalOverride:
 		material = previous
 		surface = surface_index
 
+
+var receive_spot_shadows: bool = false
 
 var _world_cache: Dictionary[BaseMaterial3D, ShaderMaterial]
 var _readable_cache: Dictionary[BaseMaterial3D, ShaderMaterial]
@@ -82,7 +85,7 @@ func _convert(source: BaseMaterial3D, readable: bool) -> ShaderMaterial:
 	material.set_shader_parameter(&"vertex_color_srgb", source.vertex_color_is_srgb)
 	material.set_shader_parameter(&"uv_scale", Vector2(source.uv1_scale.x, source.uv1_scale.y))
 	material.set_shader_parameter(&"uv_offset", Vector2(source.uv1_offset.x, source.uv1_offset.y))
-	if material.shader != LIT and material.shader != DOUBLE_SIDED:
+	if material.shader != LIT and material.shader != DOUBLE_SIDED and material.shader != SPOT_LIT:
 		material.set_shader_parameter(&"two_sided", two_sided)
 	if cutout:
 		material.set_shader_parameter(&"alpha_cutoff", source.alpha_scissor_threshold)
@@ -99,4 +102,4 @@ func _pick_shader(source: BaseMaterial3D, readable: bool, cutout: bool, two_side
 		return CUTOUT
 	if two_sided:
 		return DOUBLE_SIDED
-	return LIT
+	return SPOT_LIT if receive_spot_shadows else LIT

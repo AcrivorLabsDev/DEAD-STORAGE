@@ -52,3 +52,14 @@
   remains readable at 4K. Keep Native world rendering tied to the actual window size.
 - Add a regression test for UI scale and the independent world render resolutions.
 - Added the supplied Kenney crosshair and input prompts packs for later milestones.
+
+## December 17, 2026 — M02 Player, interaction, carrying and subtitles, demo v0.1
+
+- Added the physics-interpolated player, live look and accessibility settings, surface footsteps,
+  a shadow-casting flashlight, and a separate first-person arms viewport for the demo tool slots.
+- Added press and hold interactions, the Kenney crosshair and device-aware prompts, one-box
+  carrying, heavy movement penalties, shelf placement previews, and physics drops.
+- Added stacked subtitles with optional source arrows, a player test room, and F1 shortcuts for
+  noclip, teleport, box spawning, subtitles, and camera shake.
+- Added tests for ray occlusion and range, hold cancellation, carrying, shelf slots, glyph lookup,
+  and subtitle settings and expiry.
