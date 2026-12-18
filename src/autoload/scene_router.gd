@@ -3,6 +3,7 @@ extends Node
 
 const TITLE: String = "res://src/main.tscn"
 const TEST_ROOM: String = "res://src/world/test_room.tscn"
+const FACILITY_TEST: String = "res://src/world/facility_gravel_hill.tscn"
 const PSX_TEST: String = "res://src/debug/psx_test.tscn"
 const PAUSE_MENU: PackedScene = preload("res://src/ui/pause_menu.tscn")
 const FADE_SECONDS: float = 1.0
@@ -69,6 +70,11 @@ func go_to_phase(phase: RunState.Phase) -> Error:
 func open_test_room() -> void:
 	if not _transitioning and ResourceLoader.exists(TEST_ROOM):
 		_transition(TEST_ROOM, RunState.Phase.EVENING)
+
+
+func open_facility_test() -> void:
+	if not _transitioning and ResourceLoader.exists(FACILITY_TEST):
+		_transition(FACILITY_TEST, RunState.Phase.DUSK)
 
 
 func open_psx_test() -> void:

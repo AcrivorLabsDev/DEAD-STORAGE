@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://x5rs57u6hr8a"]
+
+[ext_resource type="PackedScene" path="res://src/world/gravel_hill/gravel_hill_bay.tscn" id="Bay"]
+[ext_resource type="PackedScene" uid="uid://boi08t7ggtwab" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Bin_Outdoor_A.glb" id="Bin_Outdoor"]
+[ext_resource type="PackedScene" uid="uid://cq6i4vgx0glla" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Bollard_A.glb" id="Bollard"]
+[ext_resource type="PackedScene" uid="uid://c5jfgmogp3u31" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Fence_3m_A.glb" id="Fence_3m"]
+[ext_resource type="PackedScene" uid="uid://b7onkkob6thbu" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Gate_Slide_A.glb" id="Gate_Slide"]
+[ext_resource type="Texture2D" uid="uid://cv7lywqg40e6l" path="res://assets/environment/backroom/pizza_doggy_mega2/debris_and_misc/gravel_pile_hr_1_gravel_hr_1.png" id="Gravel"]
+[ext_resource type="PackedScene" uid="uid://cufidklvn4job" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Lamp_Post_A.glb" id="Lamp_Post"]
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" uid="uid://djlhmryout5e" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Reception_Building_A.glb" id="Reception_Building"]
+[ext_resource type="PackedScene" uid="uid://c0g5ukpot6gwq" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Unit_Row_3x3_x3_A.glb" id="Unit_Row_3x3_x3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Dusk"]
+sky_top_color = Color(0.114, 0.084, 0.23, 1)
+sky_horizon_color = Color(0.96, 0.41, 0.235, 1)
+sky_curve = 0.27
+ground_bottom_color = Color(0.072, 0.055, 0.095, 1)
+ground_horizon_color = Color(0.94, 0.42, 0.267, 1)
+ground_curve = 0.16
+sun_angle_max = 11.0
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Dusk")
+
+[sub_resource type="Environment" id="DuskEnvironment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.49, 0.73, 1)
+ambient_light_energy = 0.57
+reflected_light_source = 2
+
+[sub_resource type="StandardMaterial3D" id="GravelMaterial"]
+albedo_color = Color(1.08, 1.01, 0.94, 1)
+albedo_texture = ExtResource("Gravel")
+uv1_scale = Vector3(35, 30, 1)
+
+[sub_resource type="PlaneMesh" id="GravelMesh"]
+material = SubResource("GravelMaterial")
+size = Vector2(70, 60)
+
+[sub_resource type="BoxShape3D" id="YardShape"]
+size = Vector3(70, 0.2, 60)
+
+[sub_resource type="BoxShape3D" id="RowEndShape"]
+size = Vector3(18.25, 2.6, 3)
+
+[sub_resource type="BoxShape3D" id="OfficeShape"]
+size = Vector3(6, 2.7, 3.255)
+
+[sub_resource type="BoxShape3D" id="BinShape"]
+size = Vector3(0.6, 1, 0.6)
+
+[sub_resource type="CylinderShape3D" id="LampPostShape"]
+height = 4.72
+radius = 0.15
+
+[sub_resource type="CylinderShape3D" id="BollardShape"]
+height = 0.9
+radius = 0.1
+
+[sub_resource type="BoxShape3D" id="FenceAcrossShape"]
+size = Vector3(30, 2, 0.12)
+
+[sub_resource type="BoxShape3D" id="FenceSideShape"]
+size = Vector3(0.12, 2, 21)
+
+[sub_resource type="StandardMaterial3D" id="RoofMaterial"]
+albedo_color = Color(0.32, 0.29, 0.28, 1)
+
+[sub_resource type="BoxMesh" id="RoofMesh"]
+material = SubResource("RoofMaterial")
+size = Vector3(18.24, 0.14, 3.16)
+
+[node name="GravelHillLot" type="Node3D" unique_id=1485789392]
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=1190087483]
+environment = SubResource("DuskEnvironment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1567541054]
+transform = Transform3D(0.8290376, 0.12579103, -0.54486084, 0, 0.97437006, 0.22495106, 0.5591929, -0.18649289, 0.80778944, 0, 0, 0)
+light_color = Color(1, 0.62, 0.43, 1)
+light_energy = 1.08
+shadow_enabled = true
+directional_shadow_max_distance = 45.0
+
+[node name="Yard" type="StaticBody3D" parent="." unique_id=1876682974]
+metadata/surface = &"gravel"
+
+[node name="Gravel" type="MeshInstance3D" parent="Yard" unique_id=981861130 groups=["psx_unsnapped"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+cast_shadow = 0
+mesh = SubResource("GravelMesh")
+
+[node name="Ground" type="CollisionShape3D" parent="Yard" unique_id=590746028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3)
+shape = SubResource("YardShape")
+
+[node name="BuildingBounds" type="CollisionShape3D" parent="Yard" unique_id=1398814125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -3.48)
+shape = SubResource("RowEndShape")
+
+[node name="OfficeBounds" type="CollisionShape3D" parent="Yard" unique_id=492750823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.35, -0.1725)
+shape = SubResource("OfficeShape")
+
+[node name="OfficeBinBounds" type="CollisionShape3D" parent="Yard" unique_id=70594643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.65, 0.5, 2.34)
+shape = SubResource("BinShape")
+
+[node name="SodiumPostBounds" type="CollisionShape3D" parent="Yard" unique_id=1209335855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.36, 12.7)
+shape = SubResource("LampPostShape")
+
+[node name="GateBollardBounds" type="CollisionShape3D" parent="Yard" unique_id=1950550030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 0.45, 13.4)
+shape = SubResource("BollardShape")
+
+[node name="GateBollard2Bounds" type="CollisionShape3D" parent="Yard" unique_id=1902566710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0.45, 13.4)
+shape = SubResource("BollardShape")
+
+[node name="NorthFence" type="CollisionShape3D" parent="Yard" unique_id=893269643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
+shape = SubResource("FenceAcrossShape")
+
+[node name="SouthFence" type="CollisionShape3D" parent="Yard" unique_id=436703369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14)
+shape = SubResource("FenceAcrossShape")
+
+[node name="WestFence" type="CollisionShape3D" parent="Yard" unique_id=240731998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, 3.5)
+shape = SubResource("FenceSideShape")
+
+[node name="EastFence" type="CollisionShape3D" parent="Yard" unique_id=1553568255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1, 3.5)
+shape = SubResource("FenceSideShape")
+
+[node name="StorageRow" type="Node3D" parent="." unique_id=1789645816]
+
+[node name="LeftShell" parent="StorageRow" unique_id=800808161 instance=ExtResource("Unit_Row_3x3_x3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -2)
+
+[node name="RightShell" parent="StorageRow" unique_id=388492234 instance=ExtResource("Unit_Row_3x3_x3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="Roof" type="MeshInstance3D" parent="StorageRow" unique_id=2000055885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -3.45)
+mesh = SubResource("RoofMesh")
+
+[node name="Bays" type="Node3D" parent="." unique_id=2080650466]
+unique_name_in_owner = true
+
+[node name="Bay1" parent="Bays" unique_id=160584854 instance=ExtResource("Bay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -2)
+
+[node name="Bay2" parent="Bays" unique_id=147450979 instance=ExtResource("Bay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="Bay3" parent="Bays" unique_id=1207811366 instance=ExtResource("Bay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
+
+[node name="Bay4" parent="Bays" unique_id=352814341 instance=ExtResource("Bay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="Bay5" parent="Bays" unique_id=1203567125 instance=ExtResource("Bay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
+
+[node name="Bay6" parent="Bays" unique_id=2033800140 instance=ExtResource("Bay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="Office" parent="." unique_id=1188637552 groups=["psx_unsnapped"] instance=ExtResource("Reception_Building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2.2)
+
+[node name="OfficeBin" parent="." unique_id=1643271534 instance=ExtResource("Bin_Outdoor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.65, 0, 2.34)
+
+[node name="Entrance" parent="." unique_id=1904210577 instance=ExtResource("Gate_Slide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 14)
+
+[node name="SodiumPost" parent="." unique_id=39802533 instance=ExtResource("Lamp_Post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 12.7)
+
+[node name="SodiumLight" type="SpotLight3D" parent="." unique_id=953830316]
+transform = Transform3D(1, 0, 0, 0, 0.1391731, 0.99026805, 0, -0.99026805, 0.1391731, -7, 4.65, 12.7)
+light_color = Color(1, 0.53, 0.19, 1)
+light_energy = 4.25
+spot_range = 14.0
+spot_attenuation = 0.65
+spot_angle = 59.0
+
+[node name="GateBollard" parent="." unique_id=1527056457 instance=ExtResource("Bollard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 0, 13.4)
+
+[node name="GateBollard2" parent="." unique_id=1469339443 instance=ExtResource("Bollard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0, 13.4)
+
+[node name="Perimeter" type="Node3D" parent="." unique_id=2037403163]
+
+[node name="North1" parent="Perimeter" unique_id=1194817295 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -7)
+
+[node name="North2" parent="Perimeter" unique_id=1447087003 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -7)
+
+[node name="North3" parent="Perimeter" unique_id=472474900 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -7)
+
+[node name="North4" parent="Perimeter" unique_id=1416683905 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7)
+
+[node name="North5" parent="Perimeter" unique_id=613707439 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -7)
+
+[node name="North6" parent="Perimeter" unique_id=276397667 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+
+[node name="North7" parent="Perimeter" unique_id=1982251020 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -7)
+
+[node name="North8" parent="Perimeter" unique_id=646891893 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -7)
+
+[node name="North9" parent="Perimeter" unique_id=2088063154 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -7)
+
+[node name="North10" parent="Perimeter" unique_id=1746115048 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -7)
+
+[node name="South1" parent="Perimeter" unique_id=1685138536 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 14)
+
+[node name="South2" parent="Perimeter" unique_id=1210422508 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 14)
+
+[node name="South3" parent="Perimeter" unique_id=163591093 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 14)
+
+[node name="South5" parent="Perimeter" unique_id=297502253 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 14)
+
+[node name="South6" parent="Perimeter" unique_id=2051434032 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+
+[node name="South7" parent="Perimeter" unique_id=1621821356 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 14)
+
+[node name="South8" parent="Perimeter" unique_id=291387302 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 14)
+
+[node name="South9" parent="Perimeter" unique_id=222261308 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 14)
+
+[node name="South10" parent="Perimeter" unique_id=981541583 instance=ExtResource("Fence_3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 14)
+
+[node name="West1" parent="Perimeter" unique_id=832247746 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15, 0, -7)
+
+[node name="East1" parent="Perimeter" unique_id=955250128 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0, -7)
+
+[node name="West2" parent="Perimeter" unique_id=900003987 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15, 0, -4)
+
+[node name="East2" parent="Perimeter" unique_id=1040765310 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0, -4)
+
+[node name="West3" parent="Perimeter" unique_id=1552193093 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15, 0, -1)
+
+[node name="East3" parent="Perimeter" unique_id=1574508921 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0, -1)
+
+[node name="West4" parent="Perimeter" unique_id=1906422069 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15, 0, 2)
+
+[node name="East4" parent="Perimeter" unique_id=1971684701 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0, 2)
+
+[node name="West5" parent="Perimeter" unique_id=554639131 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15, 0, 5)
+
+[node name="East5" parent="Perimeter" unique_id=1497914279 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0, 5)
+
+[node name="West6" parent="Perimeter" unique_id=1109701900 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15, 0, 8)
+
+[node name="East6" parent="Perimeter" unique_id=160264136 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0, 8)
+
+[node name="West7" parent="Perimeter" unique_id=2090286812 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15, 0, 11)
+
+[node name="East7" parent="Perimeter" unique_id=1373872613 instance=ExtResource("Fence_3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0, 11)
+
+[node name="Arrival" type="Marker3D" parent="." unique_id=2013272617]
+unique_name_in_owner = true
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 5.7, 0.02, 10.8)
+
+[node name="GateView" type="Marker3D" parent="." unique_id=1168649574]
+unique_name_in_owner = true
+transform = Transform3D(-0.6946583, 0, 0.7193399, 0, 1, 0, -0.7193399, 0, -0.6946583, -1.6, 0.02, 9.6)
+
+[node name="Player" parent="." unique_id=1312108656 instance=ExtResource("Player")]
+unique_name_in_owner = true
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 5.7, 0.02, 10.8)

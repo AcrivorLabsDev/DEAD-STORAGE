@@ -15,6 +15,7 @@ const SURFACE_SOUNDS: Dictionary[StringName, StringName] = {
 }
 
 @export var scene_allows_sprint: bool = false
+@export var allow_preview_sprint: bool = false
 @export var starts_with_flashlight_on: bool = false
 
 var carried: Carryable
@@ -132,20 +133,20 @@ func add_mouse_look(screen_motion: Vector2) -> void:
 
 
 func _apply_action_presses() -> void:
-	if Input.is_action_just_pressed(&"flashlight", true) and _toggle_flashlight():
+	if Input.is_action_just_pressed(&"flashlight") and _toggle_flashlight():
 		Audio.play_one_shot(&"sfx/tools/flashlight_click")
 	if not _move_frozen:
 		if Input.is_action_just_pressed(&"crouch", true):
 			_crouch_toggled = not _crouch_toggled
 		if Input.is_action_just_pressed(&"sprint", true):
 			_sprint_toggled = not _sprint_toggled
-	if Input.is_action_just_pressed(&"tool_next", true):
+	if Input.is_action_just_pressed(&"tool_next"):
 		_select_tool(posmod(_tool_slot + 1, TOOL_IDS.size()))
-	elif Input.is_action_just_pressed(&"tool_prev", true):
+	elif Input.is_action_just_pressed(&"tool_prev"):
 		_select_tool(posmod(_tool_slot - 1, TOOL_IDS.size()))
 	else:
 		for index: int in TOOL_ACTIONS.size():
-			if Input.is_action_just_pressed(TOOL_ACTIONS[index], true):
+			if Input.is_action_just_pressed(TOOL_ACTIONS[index]):
 				_select_tool(index)
 
 
@@ -214,11 +215,15 @@ func move_speed() -> float:
 	var speed: float = float(_tuning["walk_speed"])
 	if _crouched:
 		speed = float(_tuning["crouch_speed"])
-	elif sprint and scene_allows_sprint and RunState.allows_sprint() and not heavy:
+	elif sprint and _can_sprint() and not heavy:
 		speed = float(_tuning["sprint_speed"])
 	if heavy:
 		speed *= float(_tuning["heavy_speed_multiplier"])
 	return speed
+
+
+func _can_sprint() -> bool:
+	return allow_preview_sprint or (scene_allows_sprint and RunState.allows_sprint())
 
 
 func take(item: Carryable) -> bool:

@@ -103,3 +103,30 @@
 
 - Merged the approved player, interaction, carrying, tool presentation, and subtitles into
   main under milestone tag `m02-done`.
+
+## December 17, 2026 — M03 part a, Gravel Hill lot and seeded units
+
+- Built a walkable six-bay exterior with gravel, the kit office and chain-link gate, a sodium
+  lamp, and a procedural dusk sky. Added the Gravel Hill entry and viewpoints to F1.
+- Added deterministic unit generation, six archetypes, forty normal items, and ten cursed-item
+  stubs. Each run assigns cursed items without replacement and reserves Monday's teaching item.
+- Added data validation for item assets and generator references, plus a 10,080-unit simulation
+  covering cursed and sign rates, contents and prices.
+
+## December 18, 2026 — M03 part a Gravel Hill playtest fixes
+
+- Restored preview sprint and the stethoscope HUD label. The flashlight binding also responds
+  with Shift held.
+- Matched office collision to its facade and added collision for the bin, two bollards and lamp
+  post. Removed the flickering road tiles from the gravel yard.
+- Computed PSX fog at each surface pixel and extended the outdoor fog distance. Opted the office
+  out of vertex snapping to keep its sign stable.
+
+## December 18, 2026 — M03 part a tool switching while sprinting
+
+- Number keys and both scroll directions switch equipment with Shift held. Added input regression
+  coverage for all three paths.
+
+## December 18, 2026 — M03 part a merged
+
+- Merged the Gravel Hill lot, seeded unit generator, and approved playtest fixes into main.

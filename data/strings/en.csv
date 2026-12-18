@@ -200,3 +200,12 @@ DEBUG_PLAYER_SUBTITLES,Play subtitle test
 DEBUG_PLAYER_SHAKE,Test camera shake
 DEBUG_SUBTITLE_METAL,[Knocking on metal]
 DEBUG_SUBTITLE_WOOD,[Wood creaking]
+LOT_TENANT_1,[[WRITE: previous tenant name 1]]
+LOT_TENANT_2,[[WRITE: previous tenant name 2]]
+LOT_TENANT_3,[[WRITE: previous tenant name 3]]
+LOT_TENANT_4,[[WRITE: previous tenant name 4]]
+LOT_TENANT_5,[[WRITE: previous tenant name 5]]
+LOT_TENANT_6,[[WRITE: previous tenant name 6]]
+DEBUG_FACILITY_OPEN,Open Gravel Hill Test
+DEBUG_FACILITY_ARRIVAL,Go to lot entrance
+DEBUG_FACILITY_GATE,View gate and sodium lamp

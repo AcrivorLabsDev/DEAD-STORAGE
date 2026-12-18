@@ -1,0 +1,91 @@
+{
+  "first_run_item": "little_dancer",
+  "items": {
+    "margaret": {
+      "asset_path": "res://assets/props/cursed/vuena/creepy/px_doll.glb",
+      "collector_range": [
+        700,
+        900
+      ],
+      "tags": []
+    },
+    "never_off": {
+      "asset_path": "res://assets/environment/backroom/pizza_doggy_mega1/lighting/lamp_1_off.glb",
+      "collector_range": [
+        400,
+        550
+      ],
+      "tags": []
+    },
+    "little_dancer": {
+      "asset_path": "res://assets/props/cursed/faultymcnulty/music_box/music_box.glb",
+      "collector_range": [
+        800,
+        1000
+      ],
+      "tags": [
+        "active"
+      ]
+    },
+    "party_line": {
+      "asset_path": "res://assets/props/cursed/faultymcnulty/rotary_phone/rotary_phone.glb",
+      "collector_range": [
+        500,
+        700
+      ],
+      "tags": [
+        "active"
+      ]
+    },
+    "long_look": {
+      "asset_path": "res://assets/props/cursed/vuena/bathroom/px_mirror_cracked.glb",
+      "collector_range": [
+        450,
+        600
+      ],
+      "tags": []
+    },
+    "mr_ashby": {
+      "asset_path": "res://assets/props/cursed/polite_paintings/mythology_021.glb",
+      "collector_range": [
+        600,
+        800
+      ],
+      "tags": []
+    },
+    "biscuit": {
+      "asset_path": "res://assets/props/cursed/faultymcnulty/teddy_bear/teddy_bear.glb",
+      "collector_range": [
+        350,
+        500
+      ],
+      "tags": []
+    },
+    "stand_in": {
+      "asset_path": "res://assets/props/cursed/vuena/creepy/px_mannequin.glb",
+      "collector_range": [
+        900,
+        1200
+      ],
+      "tags": []
+    },
+    "yes_no": {
+      "asset_path": "res://assets/props/cursed/faultymcnulty/spirit_board/spirit_board.glb",
+      "collector_range": [
+        500,
+        650
+      ],
+      "tags": []
+    },
+    "last_breath": {
+      "asset_path": "res://assets/props/cursed/faultymcnulty/gas_mask/gas_mask.glb",
+      "collector_range": [
+        600,
+        750
+      ],
+      "tags": [
+        "active"
+      ]
+    }
+  }
+}

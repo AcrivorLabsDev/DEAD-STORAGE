@@ -1,0 +1,161 @@
+{
+  "type": "object",
+  "required": [
+    "tiers",
+    "tables"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tiers": {
+      "type": "object",
+      "required": [
+        "junk",
+        "common",
+        "valuable",
+        "jackpot"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "junk": {
+          "type": "object",
+          "required": [
+            "liquidation_range",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "liquidation_range": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "common": {
+          "type": "object",
+          "required": [
+            "liquidation_range",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "liquidation_range": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "valuable": {
+          "type": "object",
+          "required": [
+            "liquidation_range",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "liquidation_range": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "jackpot": {
+          "type": "object",
+          "required": [
+            "liquidation_range",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "liquidation_range": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "tables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "junk",
+          "common",
+          "valuable",
+          "jackpot"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "junk": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "common": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "valuable": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "jackpot": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

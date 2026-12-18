@@ -71,7 +71,14 @@ text = "DEBUG_PLAYER_OPEN"
 flat = true
 alignment = 0
 
+[node name="FacilityTest" type="Button" parent="Margin/Rows"]
+layout_mode = 2
+text = "DEBUG_FACILITY_OPEN"
+flat = true
+alignment = 0
+
 [connection signal="pressed" from="Margin/Rows/Reload" to="." method="_on_reload_pressed"]
 [connection signal="toggled" from="Margin/Rows/Collisions" to="." method="_on_collisions_toggled"]
 [connection signal="pressed" from="Margin/Rows/PsxTest" to="." method="_on_psx_test_pressed"]
 [connection signal="pressed" from="Margin/Rows/PlayerTest" to="." method="_on_player_test_pressed"]
+[connection signal="pressed" from="Margin/Rows/FacilityTest" to="." method="_on_facility_test_pressed"]

@@ -3,28 +3,28 @@
 Where the build stands right now. Codex rewrites this file at the end of every task (AGENTS.md
 section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 
-Last updated December 17, 2026 (local)
+Last updated December 18, 2026 (local)
 
 ## Now
-- M02, Player, interaction, carrying and subtitles, demo v0.1, is merged into `main`
-  and tagged `m02-done`.
-- Open `src/world/test_room.tscn` and press F6, or open Debug → Open Player Test (F1 on the title).
-  New Run also uses Player Test in developer builds until Dusk exists. Open PSX Test remains in F1.
-- Captured mouse look works. The view model uses a closed grip with the flashlight mounted
-  inside the fingers. Carrying stows it and restores its prior beam state on release.
-- The carry view keeps the shoulders out of frame. Wider boxes with shipping labels are heavy,
-  and pickup prompts identify both weights. F1 displays live collision outlines alongside the
-  existing teleport, spawn, subtitle and camera-shake shortcuts.
-- The scanner is upright and the four fingers wrap over its handle. The flashlight and scanner
-  show one arm, box carrying shows both, and the stethoscope uses a small equipped label
-  while its prop and arms are stowed in Player Test.
-- Godot 4.8 Linux checks pass with 41 tests. Native wheel input cycled all slots in both
-  directions and box pickup and drop restored the appropriate poses. The 1280 × 800 follow-up
-  captures use the `m02-equipped-` prefix under `docs/screens/`.
+- M03 part a, Gravel Hill lot and seeded unit generation, is merged into `main`.
+  Open Debug → Open Gravel Hill Test (F1 on the title), or run
+  `src/world/facility_gravel_hill.tscn` with F6. F1 in the lot has arrival and gate viewpoints.
+- Six bays are built. The generator schedules three per day and two on Friday. All doors are closed
+  in part a. New Run still opens Player Test in developer builds.
+- Gravel Hill playtest fixes restore Shift sprint in the preview, F flashlight while sprinting,
+  tool switching while sprinting, and the stethoscope HUD label. Added collision for the bin, gate
+  bollards and lamp post, and aligned the office collider with its front wall.
+- The flashlight lights the gravel, the office retains its colors from the fence, and the office
+  sign uses unsnapped geometry. Removed the two road tiles in front of the office.
+- Linux Godot 4.8 checks passed with 55 tests. The 10,080-unit demo simulation produced 34.63%
+  cursed units and met all normal-loot targets.
+  Visible plus shadow draw calls peaked at 233 across 18 sampled views.
+- The three M02 editor scene saves are backed up separately on `fix/m02-scene-saves`.
 
 ## Next
-- M03 a and b (storage facility and peek). M02 is fully in v0.1. Continue unlocks with run saving
-  in M09 b for v0.2.
+- M03 part b is next on `m03-facility-and-peek`. It covers dressing, door and peek, lot sheets,
+  generator debug controls and screenshot mode.
+- Continue unlocks with run saving in M09 b for v0.2.
 - Milestone 1: door peek and auction (screenshots, store page).
 - Milestone 2: demo build runs through Steam (M14 a).
 - Milestone 3: everything in v0.1 and text freeze.
@@ -38,14 +38,17 @@ Last updated December 17, 2026 (local)
 | M00b | All v0.1 scope | `m00b-done` | PSX shaders, readable rule tags and playable rendering test |
 | M01 | All v0.1 scope | `m01-done` | Menus, settings, rebinding, credits, and 4K UI scaling |
 | M02 | All v0.1 scope | `m02-done` | Player, tool poses, device-aware prompts, carrying, and subtitles |
+| M03 | Part a merged | Pending part b | Dusk lot, seeded units, generator data and tests |
 
 ## Stand-ins and placeholders in the game
-- Model: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn`, pending the M03 lot.
+- Model: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn`.
+- Data: ten cursed-item stub entries with asset references, prices and active tags until M07.
 - Audio: wood footsteps use the existing wood creak until a dedicated set is supplied.
-- Text keys still marked `[[WRITE: ...]]`: none.
+- Text keys still marked `[[WRITE: ...]]`: six previous-tenant names for M03 b.
 - Debug stand-in: New Run opens Player Test in developer builds until Dusk is playable.
 
 ## Known issues
+- Door slats and fence links can alias at a distance at the default internal resolution.
 - Godot AI's editor test command discovers no custom suites. The project checker runs them.
 - F1's collision overlay draws the player capsule around the camera during noclip. Turn off
   Show Collision Shapes to view the room exterior without the wireframe.
@@ -53,6 +56,10 @@ Last updated December 17, 2026 (local)
   still need playtesting.
 
 ## Differences from the specs
+- The 35% acceptance rate is measured across one-week demo runs. The ten-item placeholder pool
+  can run out across four weeks. Generation still excludes all previously assigned cursed IDs.
+- The generator accepts a first-run flag for The Little Dancer. Persistent first-run detection
+  depends on the future profile implementation.
 - The player room opts into per-pixel lighting for opaque PSX surfaces so they receive spotlight
   shadows in Forward+. The shader test retains the M00b vertex-lighting path.
 - Continue, Daily Run, Ledger and Collection show availability reasons on the title. Steam overlay

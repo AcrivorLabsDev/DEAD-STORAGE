@@ -78,3 +78,7 @@ func add_actions(actions: Dictionary) -> void:
 
 func _on_player_test_pressed() -> void:
 	SceneRouter.open_test_room()
+
+
+func _on_facility_test_pressed() -> void:
+	SceneRouter.open_facility_test()

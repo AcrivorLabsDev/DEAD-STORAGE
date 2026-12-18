@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "required": [
+    "first_run_item",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "first_run_item": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "asset_path",
+          "collector_range",
+          "tags"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "asset_path": {
+            "type": "string",
+            "format": "resource_path",
+            "pattern": "^res://assets/.+[.]glb$"
+          },
+          "collector_range": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "minItems": 0
+          }
+        }
+      }
+    }
+  }
+}

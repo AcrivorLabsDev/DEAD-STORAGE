@@ -33,3 +33,9 @@ func test_out_of_range_names_the_key() -> void:
 func test_enum_rejects_unknown_values() -> void:
 	var error: String = DataSchema.validate({"starting_cash": 400, "unit": "tall"}, SCHEMA)
 	assert_true(error.begins_with("$.unit: expected one of"))
+
+
+func test_resource_path_format_reports_missing_asset() -> void:
+	var schema: Dictionary = {"type": "string", "format": "resource_path"}
+	assert_eq(DataSchema.validate("res://src/main.tscn", schema), "")
+	assert_true(DataSchema.validate("res://assets/nonexistent.glb", schema).contains("does not exist"))

@@ -1,0 +1,164 @@
+{
+  "items": {
+    "cone": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Cone_A.glb"
+    },
+    "pallet": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Pallet_A.glb"
+    },
+    "parking_line": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Parking_Line_A.glb"
+    },
+    "wheel_stop": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Wheel_Stop_A.glb"
+    },
+    "mop_bucket": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Mop_Bucket_A.glb"
+    },
+    "trash_can": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Trash_Can_A.glb"
+    },
+    "moving_blanket": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Moving_Blanket_A.glb"
+    },
+    "tote": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Tote_A.glb"
+    },
+    "crate": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Crate_A.glb"
+    },
+    "tires_stack": {
+      "tier": "junk",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Tires_Stack_A.glb"
+    },
+    "chair": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Chair_A.glb"
+    },
+    "fan": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Fan_A.glb"
+    },
+    "ladder": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Ladder_A.glb"
+    },
+    "toolbox": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Toolbox_A.glb"
+    },
+    "mattress": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Mattress_A.glb"
+    },
+    "rug_roll": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Rug_Roll_A.glb"
+    },
+    "suitcase": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Suitcase_A.glb"
+    },
+    "toy_box": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Toy_Box_A.glb"
+    },
+    "golf_bag": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Golf_Bag_A.glb"
+    },
+    "first_aid": {
+      "tier": "common",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_First_Aid_A.glb"
+    },
+    "monitor": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Monitor_A.glb"
+    },
+    "vacuum": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Vacuum_A.glb"
+    },
+    "desk": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Desk_A.glb"
+    },
+    "bookshelf": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Bookshelf_A.glb"
+    },
+    "dresser": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Dresser_A.glb"
+    },
+    "bike": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Bike_A.glb"
+    },
+    "tv": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_TV_A.glb"
+    },
+    "washer": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Washer_A.glb"
+    },
+    "fridge": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Fridge_A.glb"
+    },
+    "guitar_case": {
+      "tier": "valuable",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Guitar_Case_A.glb"
+    },
+    "safe": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Safe_A.glb"
+    },
+    "cash_box": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Cash_Box_A.glb"
+    },
+    "trunk": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Trunk_A.glb"
+    },
+    "frame_picture": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Frame_Picture_A.glb"
+    },
+    "sofa": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/environment/storage_facility/simpleones/SM_SSF_Sofa_A.glb"
+    },
+    "stilllife_023": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/props/cursed/polite_paintings/stilllife_023.glb"
+    },
+    "abstracts_024": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/props/cursed/polite_paintings/abstracts_024.glb"
+    },
+    "mythology_020": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/props/cursed/polite_paintings/mythology_020.glb"
+    },
+    "landscapes_015": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/props/cursed/polite_paintings/landscapes_015.glb"
+    },
+    "religious_015": {
+      "tier": "jackpot",
+      "asset_path": "res://assets/props/cursed/polite_paintings/religious_015.glb"
+    }
+  }
+}

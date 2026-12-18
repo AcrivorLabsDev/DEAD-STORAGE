@@ -19,6 +19,8 @@ static func validate(value: Variant, schema: Dictionary, path: String = "$") -> 
 		"object":
 			return _validate_object(value, schema, path)
 		"string":
+			if schema.get("format") == "resource_path" and not ResourceLoader.exists(value):
+				return "%s: resource does not exist (%s)" % [path, value]
 			if schema.has("pattern"):
 				var pattern: String = schema["pattern"]
 				var regex: RegEx = RegEx.new()
@@ -55,8 +57,14 @@ static func _validate_object(value: Dictionary, schema: Dictionary, path: String
 			var error: String = validate(value[key], properties[key], field_path)
 			if not error.is_empty():
 				return error
-		elif not bool(schema.get("additionalProperties", true)):
-			return "%s: unknown key" % field_path
+		else:
+			var additional: Variant = schema.get("additionalProperties", true)
+			if additional is Dictionary:
+				var error: String = validate(value[key], additional, field_path)
+				if not error.is_empty():
+					return error
+			elif not bool(additional):
+				return "%s: unknown key" % field_path
 	return ""
 
 

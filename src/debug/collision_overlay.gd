@@ -24,7 +24,10 @@ func _process(_delta: float) -> void:
 			body.collision_layer != 0 or body.collision_mask != 0)
 		if wire.visible:
 			var box: BoxShape3D = collider.shape as BoxShape3D
-			wire.mesh = _box_wire if box != null else collider.shape.get_debug_mesh()
+			var wire_mesh: Mesh = _box_wire
+			if box == null:
+				wire_mesh = collider.shape.get_debug_mesh()
+			wire.mesh = wire_mesh
 			wire.scale = box.size if box != null else Vector3.ONE
 
 
