@@ -6,7 +6,7 @@ section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Last updated December 18, 2026 (local)
 
 ## Now
-- M03 part b is complete on `m03-facility-and-peek`, waiting for your merge after playtest.
+- M03 is merged into `main` and tagged `m03-done`. M04 part a is next.
 - In the editor, New Run opens Gravel Hill. F1 → Open Gravel Hill Test and F6 on
   `src/world/facility_gravel_hill.tscn` also open the lot. Walk toward the auctioneer at the active bay to start the door sequence.
   Shift sprint works in the normal lot flow.
@@ -39,15 +39,15 @@ Last updated December 18, 2026 (local)
 | M00b | All v0.1 scope | `m00b-done` | PSX shaders, readable rule tags and playable rendering test |
 | M01 | All v0.1 scope | `m01-done` | Menus, settings, rebinding, credits, and 4K UI scaling |
 | M02 | All v0.1 scope | `m02-done` | Player, tool poses, device-aware prompts, carrying, and subtitles |
-| M03 | Part a merged, part b ready for playtest | Pending | Gravel Hill, seeded lots, door peek, lot sheet, screenshot mode |
+| M03 | Parts a and b merged | `m03-done` | Gravel Hill, seeded lots, door peek, lot sheet, screenshot mode |
 
 ## Stand-ins and placeholders in the game
 - Models: `PLACEHOLDER_TitleBackdrop` in `src/main.tscn` and the gray `PLACEHOLDER_ChildDrawing`
   on a box when that sign rolls.
 - Data: ten cursed-item stub entries with asset references, prices and active tags until M07.
-- Audio: the human's local opener and paper variant removal were detected in the editor.
-  The opening cue is capped at 1.8 s. Wood footsteps use the existing wood creak until a
-  dedicated set is supplied.
+- Audio: the dedicated opening clip and paper variant removal are local asset edits.
+  The repository uses the slam fallback for the door until the opening clip is supplied.
+  Opening playback is capped at 1.8 s. Wood footsteps use the existing wood creak.
 - Lot-sheet text placeholders cover six previous-tenant names and the flavour line.
 
 ## Known issues
@@ -75,7 +75,6 @@ Last updated December 18, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- Retest flashlight and tool switching during the peek, the prop hitboxes after it, and the paper cue.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.

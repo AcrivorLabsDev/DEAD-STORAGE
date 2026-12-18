@@ -164,3 +164,7 @@
 - Equipped the lit flashlight once on approach. The player can toggle the beam and switch tools
   throughout the peek, and their selection carries through the countdown.
 - Pinned the lot-sheet cue to `paper_02.wav`.
+
+## December 18, 2026 — M03 merged
+
+- Merged the approved Gravel Hill door peek, lot sheet, screenshot tools, and playtest fixes.
