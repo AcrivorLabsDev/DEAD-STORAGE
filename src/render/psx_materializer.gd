@@ -24,19 +24,23 @@ class OriginalOverride:
 
 
 var receive_spot_shadows: bool = false
+var fog_distance_scale: float = 1.0
 
 var _world_cache: Dictionary[BaseMaterial3D, ShaderMaterial]
 var _readable_cache: Dictionary[BaseMaterial3D, ShaderMaterial]
 var _originals: Array[OriginalOverride]
 
 
-func apply_to(root: Node, readable: bool = false) -> void:
+func apply_to(root: Node, readable: bool = false, snap_vertices: bool = true) -> void:
 	readable = readable or root.is_in_group(&"psx_readable")
+	snap_vertices = snap_vertices and not root.is_in_group(&"psx_unsnapped")
 	var mesh_instance: MeshInstance3D = root as MeshInstance3D
 	if mesh_instance != null:
 		_apply_to_mesh(mesh_instance, readable)
+		if not readable and not snap_vertices:
+			mesh_instance.set_instance_shader_parameter(&"snap_scale", 0.0)
 	for child: Node in root.get_children():
-		apply_to(child, readable)
+		apply_to(child, readable, snap_vertices)
 
 
 func restore() -> void:
@@ -78,6 +82,8 @@ func _convert(source: BaseMaterial3D, readable: bool) -> ShaderMaterial:
 	material.shader = _pick_shader(source, readable, cutout, two_sided)
 	if readable:
 		material.render_priority = 10
+	else:
+		material.set_shader_parameter(&"fog_distance_scale", fog_distance_scale)
 	if source.albedo_texture != null:
 		material.set_shader_parameter(&"albedo_texture", source.albedo_texture)
 	material.set_shader_parameter(&"albedo_color", source.albedo_color)

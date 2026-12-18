@@ -12,6 +12,8 @@ uniform bool use_vertex_color = false;
 uniform bool vertex_color_srgb = false;
 uniform vec2 uv_scale = vec2(1.0);
 uniform vec2 uv_offset = vec2(0.0);
+uniform float fog_distance_scale = 1.0;
+instance uniform float snap_scale = 1.0;
 #ifdef PSX_CUTOUT
 uniform float alpha_cutoff = 0.5;
 #elif defined(PSX_UNLIT)
@@ -22,7 +24,6 @@ uniform bool two_sided = false;
 #endif
 
 varying vec3 affine_uv;
-varying float distance_fog;
 
 vec3 srgb_to_linear(vec3 rgb) {
 	return mix(rgb / 12.92, pow((rgb + 0.055) / 1.055, vec3(2.4)),
@@ -40,14 +41,13 @@ void vertex() {
 	// The rasterizer divides varyings by W. Multiplying by W here cancels that
 	// correction when the interpolated UV is divided by the interpolated W.
 	affine_uv = vec3(UV * clip.w, clip.w);
-	distance_fog = clamp((length(view_position) - psx_fog_start)
-		/ (psx_fog_end - psx_fog_start), 0.0, 1.0);
 
 	// Align vertices to the display grid without moving depth or shadow casters.
-	if (psx_snap_strength > 0.0 && !IN_SHADOW_PASS && clip.w > 0.0) {
+	float snap = psx_snap_strength * snap_scale;
+	if (snap > 0.0 && !IN_SHADOW_PASS && clip.w > 0.0) {
 		vec2 half_grid = psx_snap_resolution * 0.5;
 		vec2 screen_grid = clip.xy / clip.w * half_grid;
-		clip.xy = mix(screen_grid, round(screen_grid), psx_snap_strength) / half_grid * clip.w;
+		clip.xy = mix(screen_grid, round(screen_grid), snap) / half_grid * clip.w;
 	}
 	POSITION = clip;
 }
@@ -75,5 +75,8 @@ void fragment() {
 #endif
 	ALBEDO = base.rgb;
 	SPECULAR = 0.0;
+	// Compute fog at the surface so large triangles don't inherit their corners' distance.
+	float fog_distance = length(VERTEX) * fog_distance_scale;
+	float distance_fog = clamp((fog_distance - psx_fog_start) / (psx_fog_end - psx_fog_start), 0.0, 1.0);
 	FOG = vec4(psx_fog_color.rgb, distance_fog * psx_fog_strength);
 }

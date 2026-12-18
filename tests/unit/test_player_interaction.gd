@@ -313,3 +313,27 @@ func test_scanner_fingers_wrap_over_the_handle_without_reposing_the_thumb() -> v
 	player._select_tool(0)
 	assert_true(flashlight_ring_tip.is_equal_approx(skeleton.get_bone_pose_rotation(ring_tip)))
 	player.free()
+
+
+func test_flashlight_binding_accepts_a_held_sprint_modifier() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var player: StoragePlayer = PLAYER.instantiate() as StoragePlayer
+	tree.root.add_child(player)
+	player.set_physics_process(false)
+	var lamp: SpotLight3D = player.get_node("%Flashlight") as SpotLight3D
+	var bound_key: InputEventKey = InputEventKey.new()
+	bound_key.physical_keycode = KEY_F12
+	InputMap.action_add_event(&"flashlight", bound_key)
+	var pressed: InputEventKey = bound_key.duplicate() as InputEventKey
+	pressed.shift_pressed = true
+	pressed.pressed = true
+	Input.parse_input_event(pressed)
+	Input.flush_buffered_events()
+	player._apply_action_presses()
+	assert_true(lamp.visible)
+	var released: InputEventKey = pressed.duplicate() as InputEventKey
+	released.pressed = false
+	Input.parse_input_event(released)
+	Input.flush_buffered_events()
+	InputMap.action_erase_event(&"flashlight", bound_key)
+	player.free()

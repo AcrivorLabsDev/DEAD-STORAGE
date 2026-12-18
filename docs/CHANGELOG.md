@@ -112,3 +112,12 @@
   stubs. Each run assigns cursed items without replacement and reserves Monday's teaching item.
 - Added data validation for item assets and generator references, plus a 10,080-unit simulation
   covering cursed and sign rates, contents and prices.
+
+## December 18, 2026 — M03 part a Gravel Hill playtest fixes
+
+- Restored preview sprint and the stethoscope HUD label. The flashlight binding also responds
+  with Shift held.
+- Matched office collision to its facade and added collision for the bin, two bollards and lamp
+  post. Removed the flickering road tiles from the gravel yard.
+- Computed PSX fog at each surface pixel and extended the outdoor fog distance. Opted the office
+  out of vertex snapping to keep its sign stable.

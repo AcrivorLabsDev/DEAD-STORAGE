@@ -3,12 +3,11 @@
 [ext_resource type="PackedScene" path="res://src/world/gravel_hill/gravel_hill_bay.tscn" id="Bay"]
 [ext_resource type="PackedScene" uid="uid://boi08t7ggtwab" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Bin_Outdoor_A.glb" id="Bin_Outdoor"]
 [ext_resource type="PackedScene" uid="uid://cq6i4vgx0glla" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Bollard_A.glb" id="Bollard"]
-[ext_resource type="PackedScene" uid="uid://dk8ajkfpnafxd" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Drive_Tile_3x3_A.glb" id="Drive_Tile_3x3"]
 [ext_resource type="PackedScene" uid="uid://c5jfgmogp3u31" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Fence_3m_A.glb" id="Fence_3m"]
 [ext_resource type="PackedScene" uid="uid://b7onkkob6thbu" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Gate_Slide_A.glb" id="Gate_Slide"]
 [ext_resource type="Texture2D" uid="uid://cv7lywqg40e6l" path="res://assets/environment/backroom/pizza_doggy_mega2/debris_and_misc/gravel_pile_hr_1_gravel_hr_1.png" id="Gravel"]
 [ext_resource type="PackedScene" uid="uid://cufidklvn4job" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Lamp_Post_A.glb" id="Lamp_Post"]
-[ext_resource type="PackedScene" uid="uid://mp8yqr47akjj" path="res://src/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="Player"]
 [ext_resource type="PackedScene" uid="uid://djlhmryout5e" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Reception_Building_A.glb" id="Reception_Building"]
 [ext_resource type="PackedScene" uid="uid://c0g5ukpot6gwq" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Unit_Row_3x3_x3_A.glb" id="Unit_Row_3x3_x3"]
 
@@ -33,7 +32,7 @@ ambient_light_energy = 0.57
 reflected_light_source = 2
 
 [sub_resource type="StandardMaterial3D" id="GravelMaterial"]
-albedo_color = Color(0.68, 0.61, 0.55, 1)
+albedo_color = Color(1.08, 1.01, 0.94, 1)
 albedo_texture = ExtResource("Gravel")
 uv1_scale = Vector3(35, 30, 1)
 
@@ -48,7 +47,18 @@ size = Vector3(70, 0.2, 60)
 size = Vector3(18.25, 2.6, 3)
 
 [sub_resource type="BoxShape3D" id="OfficeShape"]
-size = Vector3(6, 2.9, 4)
+size = Vector3(6, 2.7, 3.255)
+
+[sub_resource type="BoxShape3D" id="BinShape"]
+size = Vector3(0.6, 1, 0.6)
+
+[sub_resource type="CylinderShape3D" id="LampPostShape"]
+height = 4.72
+radius = 0.15
+
+[sub_resource type="CylinderShape3D" id="BollardShape"]
+height = 0.9
+radius = 0.1
 
 [sub_resource type="BoxShape3D" id="FenceAcrossShape"]
 size = Vector3(30, 2, 0.12)
@@ -76,9 +86,11 @@ shadow_enabled = true
 directional_shadow_max_distance = 45.0
 
 [node name="Yard" type="StaticBody3D" parent="." unique_id=1876682974]
+metadata/surface = &"gravel"
 
-[node name="Gravel" type="MeshInstance3D" parent="Yard" unique_id=981861130]
+[node name="Gravel" type="MeshInstance3D" parent="Yard" unique_id=981861130 groups=["psx_unsnapped"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+cast_shadow = 0
 mesh = SubResource("GravelMesh")
 
 [node name="Ground" type="CollisionShape3D" parent="Yard" unique_id=590746028]
@@ -90,8 +102,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -3.48)
 shape = SubResource("RowEndShape")
 
 [node name="OfficeBounds" type="CollisionShape3D" parent="Yard" unique_id=492750823]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.45, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.35, -0.1725)
 shape = SubResource("OfficeShape")
+
+[node name="OfficeBinBounds" type="CollisionShape3D" parent="Yard" unique_id=70594643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.65, 0.5, 2.34)
+shape = SubResource("BinShape")
+
+[node name="SodiumPostBounds" type="CollisionShape3D" parent="Yard" unique_id=1209335855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.36, 12.7)
+shape = SubResource("LampPostShape")
+
+[node name="GateBollardBounds" type="CollisionShape3D" parent="Yard" unique_id=1950550030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 0.45, 13.4)
+shape = SubResource("BollardShape")
+
+[node name="GateBollard2Bounds" type="CollisionShape3D" parent="Yard" unique_id=1902566710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0.45, 13.4)
+shape = SubResource("BollardShape")
 
 [node name="NorthFence" type="CollisionShape3D" parent="Yard" unique_id=893269643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
@@ -142,7 +170,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
 [node name="Bay6" parent="Bays" unique_id=2033800140 instance=ExtResource("Bay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
 
-[node name="Office" parent="." unique_id=1188637552 instance=ExtResource("Reception_Building")]
+[node name="Office" parent="." unique_id=1188637552 groups=["psx_unsnapped"] instance=ExtResource("Reception_Building")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2.2)
 
 [node name="OfficeBin" parent="." unique_id=1643271534 instance=ExtResource("Bin_Outdoor")]
@@ -280,9 +308,3 @@ transform = Transform3D(-0.6946583, 0, 0.7193399, 0, 1, 0, -0.7193399, 0, -0.694
 [node name="Player" parent="." unique_id=1312108656 instance=ExtResource("Player")]
 unique_name_in_owner = true
 transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 5.7, 0.02, 10.8)
-
-[node name="OfficeApron1" parent="." unique_id=1103475350 instance=ExtResource("Drive_Tile_3x3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.001, 5.2)
-
-[node name="OfficeApron2" parent="." unique_id=540823483 instance=ExtResource("Drive_Tile_3x3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.001, 5.2)

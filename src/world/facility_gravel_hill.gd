@@ -2,9 +2,12 @@ class_name FacilityGravelHill
 extends GamePresentation
 ## Presents the closed Gravel Hill lot and prepares each day's auction bays.
 
+@export_range(0.1, 1.0, 0.05) var fog_distance_scale: float = 0.35
+
 var auction_bays: Array[Node3D] = []
 var units: Array[UnitData] = []
 
+@onready var _hud: InteractionHud = %InteractionHud
 @onready var _player: StoragePlayer = _world_art.get_node("%Player")
 @onready var _bays: Node3D = _world_art.get_node("%Bays")
 @onready var _arrival: Marker3D = _world_art.get_node("%Arrival")
@@ -13,7 +16,14 @@ var units: Array[UnitData] = []
 
 func _ready() -> void:
 	_materializer.receive_spot_shadows = true
+	_materializer.fog_distance_scale = fog_distance_scale
 	super._ready()
+	# The free-roam preview uses sprint while the auction sequence is pending.
+	_player.allow_preview_sprint = true
+	_player.interactor.prompt_changed.connect(_hud.set_prompt)
+	_player.interactor.hold_progressed.connect(_hud.set_hold_progress)
+	_player.carrying_changed.connect(_hud.set_carrying)
+	_player.equipped_tool_changed.connect(_hud.set_equipped_tool)
 	RunState.phase = RunState.Phase.DUSK
 	if RunState.seed_code.is_empty():
 		Rng.start_run(Rng.make_seed_code())
@@ -55,6 +65,7 @@ func _attach_debug_ui() -> void:
 func _set_debug_open(open: bool) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open else Input.MOUSE_MODE_CAPTURED
 	_player.set_controls_blocked(open)
+	_hud.visible = not open
 
 
 func _go_to_arrival() -> void:
