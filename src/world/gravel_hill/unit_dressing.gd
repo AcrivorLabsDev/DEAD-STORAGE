@@ -20,7 +20,16 @@ func populate(unit: UnitData, anchors: Node3D, rng: RandomNumberGenerator) -> vo
 
 	var show_ids: Array[StringName] = choose_show_items(unit, rng, int(table["max_show_items"]))
 	for index: int in show_ids.size():
-		var show_item: Node3D = _place_model(normal_items[show_ids[index]]["asset_path"], _anchor(anchors, "Show%d" % (index + 1)), 0.56, false)
+		var anchor_position: Vector3
+		var extent: float = 0.42
+		if index < 2:
+			anchor_position = _anchor(anchors, "Show%d" % (index + 1))
+		else:
+			# Display the last item on a side box to keep the aisle clear.
+			var box_bounds: AABB = _bounds(box_props[1], Transform3D.IDENTITY)
+			anchor_position = Vector3(box_props[1].position.x, box_bounds.end.y, box_props[1].position.z)
+			extent = 0.33
+		var show_item: Node3D = _place_model(normal_items[show_ids[index]]["asset_path"], anchor_position, extent, false)
 		show_item.rotation.y = rng.randf_range(-0.45, 0.45)
 
 	_place_model(table["furniture"][unit.archetype], _anchor(anchors, "Furniture"), 1.25, false)
@@ -72,6 +81,11 @@ func _anchor(anchors: Node3D, id: String) -> Vector3:
 func _place_model(path: String, anchor_position: Vector3, extent: float, upscale: bool = true) -> Node3D:
 	var prop: Node3D = Node3D.new()
 	var model: Node3D = (load(path) as PackedScene).instantiate() as Node3D
+	# Some kit imports include collision shapes. The bay scene owns all peek physics.
+	for shape: Node in model.find_children("*", "CollisionShape3D", true, false):
+		shape.free()
+	for polygon: Node in model.find_children("*", "CollisionPolygon3D", true, false):
+		polygon.free()
 	var bounds: AABB = _bounds(model, Transform3D.IDENTITY)
 	var factor: float = extent / maxf(0.001, bounds.get_longest_axis_size())
 	if not upscale:

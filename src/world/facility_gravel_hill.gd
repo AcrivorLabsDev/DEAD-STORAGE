@@ -44,6 +44,7 @@ func _ready() -> void:
 	_materializer.receive_spot_shadows = true
 	_materializer.fog_distance_scale = fog_distance_scale
 	super._ready()
+	_player.allow_preview_sprint = true
 	_subtitles.camera = _player.camera
 	_player.interactor.prompt_changed.connect(_hud.set_prompt)
 	_player.interactor.hold_progressed.connect(_hud.set_hold_progress)
@@ -139,7 +140,6 @@ func _open_current() -> void:
 	_lot_sheet.set_unit(bay.get_index() + 1, unit)
 	_update_details()
 	_player.set_noclip(false)
-	_player.allow_preview_sprint = false
 	_awaiting_approach = true
 	_door.stage(bay, _player)
 
@@ -312,5 +312,4 @@ func _free_view(marker: Marker3D) -> void:
 	_free_roam = true
 	_lot_sheet.hide()
 	_player.freeze_movement(false)
-	_player.allow_preview_sprint = true
 	_player.teleport_to(marker.global_transform)

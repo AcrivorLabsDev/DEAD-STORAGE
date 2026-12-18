@@ -2,7 +2,7 @@ extends TestCase
 ## Checks that the lot wires its player HUD, preview controls and placed obstacles.
 
 
-func test_lot_preview_sprints_and_displays_the_equipped_stethoscope() -> void:
+func test_lot_sprints_during_the_normal_approach_and_displays_the_equipped_stethoscope() -> void:
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	var previous_phase: RunState.Phase = RunState.phase
 	var previous_seed: String = RunState.seed_code
@@ -10,7 +10,6 @@ func test_lot_preview_sprints_and_displays_the_equipped_stethoscope() -> void:
 	Settings.set_preference("controls", "sprint_mode", "hold")
 	var preview: FacilityGravelHill = _add_preview(tree)
 	var player: StoragePlayer = preview.get_node("%WorldArt").get_node("%Player") as StoragePlayer
-	preview._free_view(preview._arrival)
 	player.set_physics_process(false)
 	assert_almost_eq(player.move_speed(), Data.table("player")["walk_speed"])
 	Input.action_press(&"sprint")
@@ -26,6 +25,30 @@ func test_lot_preview_sprints_and_displays_the_equipped_stethoscope() -> void:
 	RunState.phase = previous_phase
 	RunState.seed_code = previous_seed
 	Settings.set_preference("controls", "sprint_mode", previous_mode)
+
+
+func test_full_dressing_keeps_the_middle_clear_and_has_no_collision_shapes() -> void:
+	var bay_scene: PackedScene = load("res://src/world/gravel_hill/gravel_hill_bay.tscn") as PackedScene
+	var bay: GravelHillBay = bay_scene.instantiate() as GravelHillBay
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	tree.root.add_child(bay)
+	var unit: UnitData = UnitData.new(0.5)
+	unit.archetype = &"hoarder"
+	for index: int in 6:
+		var box: BoxData = BoxData.new()
+		box.add_normal(&"cone", 5)
+		box.add_normal(&"pallet", 5)
+		box.add_normal(&"mop_bucket", 5)
+		unit.boxes.append(box)
+	var dressing: UnitDressing = UnitDressing.new()
+	bay.interior.add_child(dressing)
+	dressing.populate(unit, bay.interior, RunRandom.stream("GRAVEL-7Q4M", 1, 1, "walkway"))
+	assert_true(dressing.find_children("*", "CollisionShape3D", true, false).is_empty())
+	assert_true(dressing.find_children("*", "CollisionPolygon3D", true, false).is_empty())
+	for prop: Node in dressing.get_children():
+		var bounds: AABB = UnitDressing._bounds(prop as Node3D, Transform3D.IDENTITY)
+		assert_true(bounds.end.x <= 1.0 or bounds.position.x >= 2.0 or bounds.end.z < -1.8)
+	bay.free()
 
 
 func test_office_collision_stops_at_the_front_wall_and_posts_are_solid() -> void:

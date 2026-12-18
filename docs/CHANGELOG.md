@@ -151,3 +151,9 @@
 - Released the threshold at zero and replaced the solid row collision with walls
   so the player can walk into the open unit. Capped the opening cue at 1.8 s while
   the source recording awaits editing.
+
+## December 18, 2026 — M03 sprint and bay layout playtest fixes
+
+- Restored sprint in Gravel Hill's normal flow. Moved storage dressing to the sides and back
+  and removed imported prop collision shapes. The bay walls and peek barrier still work.
+- Verified the new local opener and both remaining local paper variants in the editor.
