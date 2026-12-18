@@ -7,7 +7,8 @@
     "rival_bid_spacing_seconds",
     "peek_seconds",
     "units_per_day",
-    "door_sequence"
+    "door_sequence",
+    "presentation"
   ],
   "additionalProperties": false,
   "properties": {
@@ -138,6 +139,39 @@
           "minimum": 0.1
         },
         "peek_strip_depth": {
+          "type": "number",
+          "minimum": 0.1
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "required": [
+        "pass_hold_seconds",
+        "result_seconds",
+        "travel_fade_distance",
+        "travel_fade_seconds",
+        "caption_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pass_hold_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "result_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "travel_fade_distance": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "travel_fade_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "caption_seconds": {
           "type": "number",
           "minimum": 0.1
         }

@@ -12,6 +12,7 @@ var marks: int = 0
 var owned_tools: Array[StringName] = []
 var items: Array[StringName] = []
 var boxes: Array[StringName] = []
+var won_units: Array[UnitData] = []
 
 
 func allows_sprint() -> bool:

@@ -19,13 +19,19 @@
       "additionalProperties": {
         "type": "object",
         "required": [
-          "name_key", "model_path", "category_biases", "cursed_multiplier", "aggression",
+          "name_key", "model_path", "bark_keys", "category_biases", "cursed_multiplier", "aggression",
           "daily_budget", "reaction_seconds", "habits", "tell_probabilities"
         ],
         "additionalProperties": false,
         "properties": {
           "name_key": {"type": "string", "pattern": "^RIVAL_[A-Z_]+$"},
           "model_path": {"type": "string", "format": "resource_path"},
+          "bark_keys": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 6,
+            "items": {"type": "string", "pattern": "^RIVAL_[A-Z0-9_]+$"}
+          },
           "category_biases": {
             "type": "object",
             "additionalProperties": {"type": "number", "minimum": 0.0}

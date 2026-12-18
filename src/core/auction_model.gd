@@ -156,15 +156,39 @@ func tick(delta: float) -> void:
 			if not place_bid(bidder):
 				_rival_due.erase(bidder)
 		elif state == State.GOING_TWICE:
-			if high_bidder != &"":
-				_funds[high_bidder] -= price
-				_change_state(State.SOLD)
-				if _rivals.has(high_bidder):
-					_record_budget_tell(high_bidder)
-			else:
-				_change_state(State.PASSED)
+			_settle()
 		else:
 			_change_state(State.GOING_ONCE if state == State.OPEN else State.GOING_TWICE)
+
+
+func debug_set_cash(amount: int) -> int:
+	if OS.is_debug_build() and not is_finished():
+		# A leading bid remains binding through later debug cash changes.
+		_funds[PLAYER_ID] = maxi(amount, price if high_bidder == PLAYER_ID else 0)
+		_schedule_rivals()
+	return remaining_funds(PLAYER_ID)
+
+
+func debug_settle(winner: StringName) -> void:
+	if not OS.is_debug_build() or is_finished():
+		return
+	if winner != high_bidder:
+		var offer: int = next_price()
+		if not _rivals.has(winner) or remaining_funds(winner) < offer:
+			return
+		high_bidder = winner
+		price = offer
+	_settle()
+
+
+func _settle() -> void:
+	if high_bidder == &"":
+		_change_state(State.PASSED)
+		return
+	_funds[high_bidder] -= price
+	_change_state(State.SOLD)
+	if _rivals.has(high_bidder):
+		_record_budget_tell(high_bidder)
 
 
 func _price_after(amount: int) -> int:

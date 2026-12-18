@@ -232,3 +232,47 @@ DEBUG_STEP_OUTSIDE_UNIT,Step outside the bay before resetting it.
 RIVAL_MARLENE,Marlene Voss
 RIVAL_DUKE,Duke Pruitt
 RIVAL_HOLLIS,Hollis
+AUCTION_AUCTIONEER,Auctioneer
+AUCTION_YOU,You
+AUCTION_NO_BIDDER,—
+AUCTION_NO_PRICE,—
+AUCTION_OPEN,Open for bids
+AUCTION_ONCE,Going once
+AUCTION_TWICE,Going twice
+AUCTION_SOLD,Sold
+AUCTION_SOLD_TO,Sold to %s for $%d.
+AUCTION_UNSOLD,Passed in
+AUCTION_WON,You won
+AUCTION_MONEY,$%d
+AUCTION_HIGH_BIDDER,High bidder  %s
+AUCTION_CASH,Your cash  $%d
+AUCTION_NEXT_BID,Next bid  $%d
+AUCTION_BID,Bid
+AUCTION_HOLD_PASS,Hold to pass
+AUCTION_PLAYER_PASSED,You passed
+AUCTION_YOU_LEAD,You lead
+AUCTION_INSUFFICIENT_CASH,Insufficient cash
+AUCTION_WALK,Walk to Unit %02d
+AUCTION_EVENING,Evening
+AUCTION_EVENING_SUMMARY,Units won  %d   ·   Cash  $%d
+AUCTION_WINNER_TAG,YOURS
+DEBUG_AUCTION_CASH,Set cash
+DEBUG_AUCTION_VALUES,Show rival valuations
+DEBUG_AUCTION_FORCE_WIN,Force a rival win
+DEBUG_AUCTION_SKIP_SOLD,Skip to sold
+DEBUG_AUCTION_VALUE_LINE,%s  value $%d  ·  cap $%d  ·  cash $%d
+RIVAL_MARLENE_BID_1,[[WRITE: Marlene bid bark 1]]
+RIVAL_MARLENE_BID_2,[[WRITE: Marlene bid bark 2]]
+RIVAL_MARLENE_BID_3,[[WRITE: Marlene bid bark 3]]
+RIVAL_MARLENE_BID_4,[[WRITE: Marlene bid bark 4]]
+RIVAL_MARLENE_WON,[[WRITE: Marlene wins the lot]]
+RIVAL_DUKE_BID_1,[[WRITE: Duke bid bark 1]]
+RIVAL_DUKE_BID_2,[[WRITE: Duke bid bark 2]]
+RIVAL_DUKE_BID_3,[[WRITE: Duke bid bark 3]]
+RIVAL_DUKE_BID_4,[[WRITE: Duke bid bark 4]]
+RIVAL_DUKE_WON,[[WRITE: Duke wins the lot]]
+RIVAL_HOLLIS_BID_1,[[WRITE: Hollis bid bark 1]]
+RIVAL_HOLLIS_BID_2,[[WRITE: Hollis bid bark 2]]
+RIVAL_HOLLIS_BID_3,[[WRITE: Hollis bid bark 3]]
+RIVAL_HOLLIS_BID_4,[[WRITE: Hollis bid bark 4]]
+RIVAL_HOLLIS_WON,[[WRITE: Hollis wins the lot]]

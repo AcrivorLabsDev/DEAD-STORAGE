@@ -79,6 +79,23 @@ func add_actions(actions: Dictionary) -> void:
 		rows.add_child(button)
 
 
+func add_number_action(key: String, read_value: Callable, apply_value: Callable) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	%Rows.add_child(row)
+	var amount: SpinBox = SpinBox.new()
+	amount.allow_greater = true
+	amount.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(amount)
+	var apply: Button = Button.new()
+	apply.text = key
+	row.add_child(apply)
+	visibility_changed.connect(func() -> void:
+		if visible:
+			amount.set_value_no_signal(read_value.call())
+	)
+	apply.pressed.connect(func() -> void: apply_value.call(roundi(amount.value)))
+
+
 func _on_player_test_pressed() -> void:
 	SceneRouter.open_test_room()
 

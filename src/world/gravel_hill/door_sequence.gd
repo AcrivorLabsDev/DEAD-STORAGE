@@ -14,6 +14,7 @@ var _bay: GravelHillBay
 var _player: StoragePlayer
 var _actor: Node3D
 var _cutters: Node3D
+var _clipboard: Node3D
 var _skeleton: Skeleton3D
 var _leg_bones: Array[int] = []
 var _leg_rest: Array[Quaternion] = []
@@ -29,6 +30,7 @@ func _ready() -> void:
 	_skeleton = _actor.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_cache_bones(["LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"], _leg_bones, _leg_rest)
 	_cache_bones(["LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand"], _arm_bones, _arm_rest)
+	_make_clipboard()
 	_cutters = CUTTERS.instantiate() as Node3D
 	_cutters.scale = Vector3.ONE * 0.15
 	_cutters.rotation_degrees.y = -90.0
@@ -43,6 +45,7 @@ func stage(bay: GravelHillBay, player: StoragePlayer) -> void:
 	_player = player
 	_actor.global_position = _cut_position() + Vector3(0.92, 0.0, 1.16)
 	_actor.show()
+	_clipboard.show()
 	_facing_player = true
 	_face_player(1.0)
 
@@ -50,6 +53,7 @@ func stage(bay: GravelHillBay, player: StoragePlayer) -> void:
 func begin(timing: Dictionary) -> void:
 	_timing = timing
 	_facing_player = false
+	_clipboard.hide()
 	var lock_point: Vector3 = _bay.lock_position()
 	var stop: Vector3 = _cut_position()
 	var start: Vector3 = _actor.global_position
@@ -89,9 +93,41 @@ func _process(delta: float) -> void:
 		_face_player(1.0 - exp(-8.0 * delta))
 
 
+func actor() -> Node3D:
+	return _actor
+
+
 func _complete_roll() -> void:
+	_clipboard.show()
 	_facing_player = true
 	opened.emit()
+
+
+func _make_clipboard() -> void:
+	var mount: BoneAttachment3D = BoneAttachment3D.new()
+	mount.bone_idx = _arm_bones[2]
+	_skeleton.add_child(mount)
+	_clipboard = Node3D.new()
+	_clipboard.name = "Clipboard"
+	mount.add_child(_clipboard)
+	_clipboard.position = Vector3(0.0, 0.06, 0.095)
+	_clipboard.rotation_degrees.x = -12.0
+	_board_layer("Board", Vector3(0.22, 0.30, 0.014), Vector3.ZERO, Color("#60472d"))
+	_board_layer("Paper", Vector3(0.187, 0.263, 0.003), Vector3(0.0, 0.0, 0.01), Color("#c7b994"))
+	_board_layer("Clip", Vector3(0.086, 0.031, 0.018), Vector3(0.0, 0.132, 0.012), Color("#464849"))
+
+
+func _board_layer(layer_name: String, size: Vector3, offset: Vector3, color: Color) -> void:
+	var layer: MeshInstance3D = MeshInstance3D.new()
+	layer.name = layer_name
+	var mesh: BoxMesh = BoxMesh.new()
+	mesh.size = size
+	layer.mesh = mesh
+	var material: StandardMaterial3D = StandardMaterial3D.new()
+	material.albedo_color = color
+	layer.material_override = material
+	_clipboard.add_child(layer)
+	layer.position = offset
 
 
 func _cut_position() -> Vector3:

@@ -3,6 +3,7 @@ extends Node
 
 const TITLE: String = "res://src/main.tscn"
 const TEST_ROOM: String = "res://src/world/test_room.tscn"
+const EVENING_STUB: String = "res://src/backroom/evening_stub.tscn"
 const FACILITY_TEST: String = "res://src/world/facility_gravel_hill.tscn"
 const PSX_TEST: String = "res://src/debug/psx_test.tscn"
 const PAUSE_MENU: PackedScene = preload("res://src/ui/pause_menu.tscn")
@@ -32,7 +33,7 @@ func _ready() -> void:
 
 
 func can_start_run() -> bool:
-	return OS.is_debug_build() and not OS.has_feature("demo") and ResourceLoader.exists(FACILITY_TEST)
+	return ResourceLoader.exists(FACILITY_TEST)
 
 
 func start_run(seed_text: String) -> Error:
@@ -47,6 +48,7 @@ func start_run(seed_text: String) -> Error:
 	RunState.reset_tools()
 	RunState.items.clear()
 	RunState.boxes.clear()
+	RunState.won_units.clear()
 	Rng.start_run(Rng.make_seed_code() if seed_text.strip_edges().is_empty() else seed_text)
 	return go_to_phase(RunState.Phase.DUSK)
 
@@ -61,6 +63,8 @@ func go_to_phase(phase: RunState.Phase) -> Error:
 			if not can_start_run():
 				return ERR_UNAVAILABLE
 			_transition(FACILITY_TEST, RunState.Phase.DUSK)
+		RunState.Phase.EVENING:
+			_transition(EVENING_STUB, phase)
 		_:
 			return ERR_UNAVAILABLE
 	return OK
@@ -73,7 +77,7 @@ func open_test_room() -> void:
 
 func open_facility_test() -> void:
 	if not _transitioning and ResourceLoader.exists(FACILITY_TEST):
-		_transition(FACILITY_TEST, RunState.Phase.DUSK)
+		start_run(RunState.seed_code)
 
 
 func open_psx_test() -> void:

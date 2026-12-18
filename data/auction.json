@@ -36,5 +36,12 @@
     "open_seconds": 1.8,
     "peek_strip_depth": 1.0,
     "approach_depth": 2.6
+  },
+  "presentation": {
+    "pass_hold_seconds": 0.5,
+    "result_seconds": 2.5,
+    "travel_fade_distance": 15,
+    "travel_fade_seconds": 1.0,
+    "caption_seconds": 1.75
   }
 }

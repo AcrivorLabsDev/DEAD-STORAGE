@@ -163,17 +163,18 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	Input.action_press(&"move_forward")
 	await tree.create_timer(0.85).timeout
 	Input.action_release(&"move_forward")
-	assert_true(bay.to_local(player.global_position).z < -0.6)
+	# The door stays impassable through bidding, but the strip releases the player.
+	assert_true(bay.to_local(player.global_position).z >= 0.46)
+	assert_true(preview._auction.active)
 	preview._next_unit()
 	assert_eq(preview._index, 0)
-
 	Input.action_press(&"move_back")
-	await tree.create_timer(1.05).timeout
+	await tree.create_timer(0.65).timeout
 	Input.action_release(&"move_back")
-	assert_true(bay.to_local(player.global_position).z > 0.48)
-	var before_next: Vector3 = player.global_position
-	preview._next_unit()
-	assert_eq(player.global_position, before_next)
+	assert_true(bay.to_local(player.global_position).z > 0.93)
+	preview._auction.advance(180.0)
+	assert_true(preview._auction.model.is_finished())
+	await tree.create_timer(preview._auction_timing["result_seconds"] + 0.1).timeout
 	assert_eq(preview._index, 1)
 	assert_almost_eq(bay._curtain.scale.y, 1.0)
 	assert_true(bay._latch.visible)

@@ -14,6 +14,7 @@
   "rivals": {
     "marlene": {
       "name_key": "RIVAL_MARLENE",
+      "bark_keys": ["RIVAL_MARLENE_BID_1", "RIVAL_MARLENE_BID_2", "RIVAL_MARLENE_BID_3", "RIVAL_MARLENE_BID_4", "RIVAL_MARLENE_WON"],
       "model_path": "res://assets/characters/rivals/elbolilloduro/marlene.glb",
       "category_biases": {"antiques": 1.6, "dolls": 1.6},
       "cursed_multiplier": 1.0,
@@ -30,6 +31,7 @@
     },
     "duke": {
       "name_key": "RIVAL_DUKE",
+      "bark_keys": ["RIVAL_DUKE_BID_1", "RIVAL_DUKE_BID_2", "RIVAL_DUKE_BID_3", "RIVAL_DUKE_BID_4", "RIVAL_DUKE_WON"],
       "model_path": "res://assets/characters/rivals/elbolilloduro/duke.glb",
       "category_biases": {},
       "cursed_multiplier": 1.0,
@@ -44,6 +46,7 @@
     },
     "hollis": {
       "name_key": "RIVAL_HOLLIS",
+      "bark_keys": ["RIVAL_HOLLIS_BID_1", "RIVAL_HOLLIS_BID_2", "RIVAL_HOLLIS_BID_3", "RIVAL_HOLLIS_BID_4", "RIVAL_HOLLIS_WON"],
       "model_path": "res://assets/characters/rivals/elbolilloduro/hollis.glb",
       "category_biases": {},
       "cursed_multiplier": 1.0,
