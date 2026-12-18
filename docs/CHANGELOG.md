@@ -71,3 +71,10 @@
   pose to keep the shoulders below the screen.
 - Added larger, visibly distinct heavy boxes and weight-specific pickup prompts.
 - Made Show Collision Shapes draw live outlines, including for boxes spawned during play.
+
+## December 17, 2026 — M02 flashlight grip follow-up
+
+- Mounted the flashlight inside the right-hand grip using a closed-finger pose and an adjusted
+  wrist. Verified that the lens still faces forward when the hand returns after carrying.
+- Reproduced the noclip sphere effect with Show Collision Shapes enabled. The wireframe is
+  the player capsule viewed from inside, with the rectangular test room visible beyond it.

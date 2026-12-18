@@ -10,14 +10,14 @@ Last updated December 17, 2026 (local)
   waiting for your merge after playtest.
 - Open `src/world/test_room.tscn` and press F6, or open Debug → Open Player Test (F1 on the title).
   New Run also uses Player Test in developer builds until Dusk exists. Open PSX Test remains in F1.
-- The playtest follow-up restores captured mouse look. The flashlight points forward, stows
-  while carrying, and restores its prior setting when the equipped flashlight returns.
+- Captured mouse look works. The view model uses a closed grip with the flashlight mounted
+  inside the fingers. Carrying stows it and restores its prior beam state on release.
 - The carry view keeps the shoulders out of frame. Wider boxes with shipping labels are heavy,
   and pickup prompts identify both weights. F1 displays live collision outlines alongside the
   existing teleport, spawn, subtitle and camera-shake shortcuts.
 - Godot 4.8 Linux checks pass with 37 tests. Native Linux mouse motion, both box types, and the
-  collision toggle passed the smoke test. The 1280 × 800 follow-up captures are under
-  `docs/screens/` with the `m02-fix-` prefix.
+  collision toggle passed the smoke test. The 1280 × 800 grip and noclip captures are under
+  `docs/screens/` with the `m02-grip-` prefix.
 
 ## Next
 - M03 a and b (storage facility and peek). M02 is fully in v0.1. Continue unlocks with run saving
@@ -43,6 +43,8 @@ Last updated December 17, 2026 (local)
 
 ## Known issues
 - Godot AI's editor test command discovers no custom suites. The project checker runs them.
+- F1's collision overlay draws the player capsule around the camera during noclip. Turn off
+  Show Collision Shapes to view the room exterior without the wireframe.
 - The M02 playtest approved controller movement. Steam Deck, Windows, and standalone exports
   still need playtesting.
 
@@ -55,8 +57,7 @@ Last updated December 17, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- Retest mouse look, the flashlight grip and carry lockout, both box weights, and the F1
-  collision toggle. Reply **merge** after playtest.
+- Retest the flashlight grip in Player Test. Merge is on hold until you ask.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`), before milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.
