@@ -54,7 +54,8 @@ func reload() -> bool:
 		var table_errors: Array[String] = [
 			UnitGenerator.validate_tables(next_tables),
 			AuctionModel.validate_rules(next_tables["auction"]),
-			RivalBrain.validate_profiles(next_tables)
+			RivalBrain.validate_profiles(next_tables),
+			ZoneMap.validate_table(next_tables["backroom_zones"])
 		]
 		for error: String in table_errors:
 			if not error.is_empty():

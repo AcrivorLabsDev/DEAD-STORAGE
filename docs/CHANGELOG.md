@@ -231,3 +231,14 @@
 
 - Merged the approved live auction and rival playtest changes into main. The `m04-done` tag
   marks Milestone 1 with a full Gravel Hill auction day through the Evening handoff.
+
+## December 18, 2026 — M05 part a, backroom and workbench
+
+- Added the 6 × 8 m workshop and routed the end of the auction into Evening with numbered box
+  deliveries, 12 pallet slots and overflow stacks.
+- Added workbench placement, a hold-to-cut action, one-at-a-time item reveals, and an inspect view
+  with rotation, zoom, item names and liquidation prices.
+- Added the Evening HUD, validated zone capacities and light coverage, and F1 tools for box
+  archetypes, cash and zone contents. Cash changes from purchases and the cash shortcut are logged.
+- Added tests for the auction handoff, the workbench loop, zone state, item and box snapshots,
+  overflow, and debug cash. Included the two saved M04 scenes in a separate commit.

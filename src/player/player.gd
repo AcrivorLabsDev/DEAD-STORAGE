@@ -4,6 +4,7 @@ extends CharacterBody3D
 
 signal carrying_changed(item: Carryable)
 signal equipped_tool_changed(tool: StringName)
+signal flashlight_changed(lit: bool)
 
 const TOOL_IDS: Array[StringName] = [&"flashlight", &"stethoscope", &"thermal_scanner", &"uv_lamp"]
 const TOOL_ACTIONS: Array[StringName] = [&"tool_1", &"tool_2", &"tool_3", &"tool_4"]
@@ -361,7 +362,10 @@ func _update_equipment() -> void:
 
 
 func _update_flashlight() -> void:
-	_lamp.visible = not _auction_paddle and _flashlight_on and _tool_slot == 0 and carried == null
+	var lit: bool = not _auction_paddle and _flashlight_on and _tool_slot == 0 and carried == null
+	if _lamp.visible != lit:
+		_lamp.visible = lit
+		flashlight_changed.emit(lit)
 
 
 func _cancel_input() -> void:

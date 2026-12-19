@@ -1,0 +1,127 @@
+{
+  "open_hold_seconds": 0.8,
+  "zones": {
+    "pallet": {
+      "capacity": 12,
+      "properties": [
+        "low"
+      ]
+    },
+    "overflow": {
+      "capacity": -1,
+      "properties": [
+        "low"
+      ]
+    },
+    "bench_box": {
+      "capacity": 1,
+      "properties": []
+    },
+    "bench_item": {
+      "capacity": 1,
+      "properties": []
+    },
+    "chute": {
+      "capacity": 1,
+      "properties": []
+    },
+    "incinerator": {
+      "capacity": 1,
+      "properties": [
+        "enclosed"
+      ]
+    },
+    "shelf_a_top": {
+      "capacity": 3,
+      "properties": [
+        "high",
+        "facing_wall_capable"
+      ]
+    },
+    "shelf_a_bottom": {
+      "capacity": 3,
+      "properties": [
+        "low",
+        "facing_wall_capable"
+      ]
+    },
+    "shelf_b_top": {
+      "capacity": 3,
+      "properties": [
+        "high",
+        "facing_wall_capable"
+      ]
+    },
+    "shelf_b_bottom": {
+      "capacity": 3,
+      "properties": [
+        "low",
+        "facing_wall_capable"
+      ]
+    },
+    "locker": {
+      "capacity": 2,
+      "properties": [
+        "enclosed",
+        "facing_wall_capable"
+      ]
+    },
+    "freezer": {
+      "capacity": 1,
+      "properties": [
+        "cold",
+        "enclosed"
+      ]
+    },
+    "drain": {
+      "capacity": 1,
+      "properties": [
+        "low",
+        "wet"
+      ]
+    },
+    "collector_hatch": {
+      "capacity": 1,
+      "properties": []
+    },
+    "floor": {
+      "capacity": -1,
+      "properties": [
+        "low"
+      ]
+    },
+    "carried": {
+      "capacity": 1,
+      "properties": []
+    }
+  },
+  "lights": {
+    "overhead": {
+      "mains": true,
+      "starts_on": true,
+      "coverage": [
+        "pallet",
+        "overflow",
+        "bench_box",
+        "bench_item",
+        "chute",
+        "shelf_a_top",
+        "shelf_a_bottom",
+        "shelf_b_top",
+        "shelf_b_bottom",
+        "drain",
+        "collector_hatch",
+        "floor",
+        "carried"
+      ]
+    },
+    "shelf_a_lamp": {
+      "mains": true,
+      "starts_on": true,
+      "coverage": [
+        "shelf_a_top",
+        "shelf_a_bottom"
+      ]
+    }
+  }
+}

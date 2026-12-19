@@ -55,7 +55,7 @@ func set_focus(next: Interactable) -> void:
 		key = next.prompt_key
 	if target == next and _hold_seconds == duration and _prompt == key:
 		return
-	if target is SnapPoint and target != next:
+	if is_instance_valid(target) and target is SnapPoint and target != next:
 		(target as SnapPoint).show_preview(null)
 	if next is SnapPoint and target != next:
 		(next as SnapPoint).show_preview((_actor as StoragePlayer).carried)

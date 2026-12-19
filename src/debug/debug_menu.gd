@@ -111,3 +111,28 @@ func close_for_screenshot(enabled: bool) -> void:
 	if enabled and visible:
 		hide()
 		set_process(false)
+
+
+func add_choice_action(key: String, ids: Array, apply_value: Callable) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	%Rows.add_child(row)
+	var choices: OptionButton = OptionButton.new()
+	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for id: String in ids:
+		choices.add_item(tr("BACKROOM_ARCHETYPE_" + id.to_upper()))
+		choices.set_item_metadata(choices.item_count - 1, id)
+	row.add_child(choices)
+	var apply: Button = Button.new()
+	apply.text = key
+	row.add_child(apply)
+	apply.pressed.connect(func() -> void: apply_value.call(choices.get_selected_metadata()))
+
+
+func show_status(message: String) -> void:
+	_status.text = message
+	_status.show()
+
+
+func _on_backroom_test_pressed() -> void:
+	if get_tree().current_scene is not Backroom:
+		SceneRouter.go_to_phase(RunState.Phase.EVENING)

@@ -26,9 +26,10 @@ func setup(rules: Dictionary, rival_table: Dictionary) -> void:
 	profiles = rival_table["rivals"]
 
 
-func stage(unit: UnitData, unit_id: StringName) -> void:
+func stage(unit: UnitData, unit_id: StringName, unit_number: int) -> void:
 	cancel()
 	_unit = unit
+	_unit.unit_number = unit_number
 	_unit_id = unit_id
 	var rng: RandomNumberGenerator = Rng.stream("auction")
 	for id: StringName in profiles:
@@ -110,7 +111,7 @@ func _publish_events() -> void:
 	if not model.is_finished():
 		return
 	_bidding = false
-	RunState.cash = model.remaining_funds(AuctionModel.PLAYER_ID)
+	RunState.change_cash(model.remaining_funds(AuctionModel.PLAYER_ID) - RunState.cash, &"auction_purchase")
 	for rival: RivalBrain in brains:
 		_balances[rival.id] = model.remaining_funds(rival.id)
 	if model.high_bidder == AuctionModel.PLAYER_ID:
