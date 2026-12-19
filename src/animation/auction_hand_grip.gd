@@ -9,13 +9,16 @@ var palm: Vector3
 var _rig: Skeleton3D
 var _prefix: String
 var _basis: Basis
+var _wrist_inverse: Transform3D
 var _thumb_side: float
 
 
 func _init(rig: Skeleton3D, wrist: int, thumb_side: float) -> void:
 	_rig = rig
 	_prefix = String(rig.get_bone_name(wrist))
-	_basis = rig.get_bone_global_rest(wrist).basis.orthonormalized()
+	var wrist_rest: Transform3D = rig.get_bone_global_rest(wrist)
+	_basis = wrist_rest.basis.orthonormalized()
+	_wrist_inverse = wrist_rest.affine_inverse()
 	_thumb_side = thumb_side
 	var finger: String = "Middle" if rig.find_bone(_prefix + "Middle1") >= 0 else "Index"
 	var knuckle: Vector3 = rig.get_bone_rest(rig.find_bone(_prefix + finger + "1")).origin
@@ -25,7 +28,7 @@ func _init(rig: Skeleton3D, wrist: int, thumb_side: float) -> void:
 
 func curl(strength: float) -> void:
 	# These rigs already flex their fingertips toward wrist-local +Z at rest.
-	# Continue that bend around the handle or board edge.
+	# Continue that bend around the handle.
 	for finger: String in FINGERS:
 		for joint: int in FLEXION.size():
 			var index: int = _rig.find_bone(_prefix + finger + str(joint + 1))
@@ -36,15 +39,17 @@ func curl(strength: float) -> void:
 		_pose(thumb, Vector3(0.0, -0.86, 0.51) * _thumb_side, 0.36 * strength)
 
 
-func reset() -> void:
+func support_point(normal: Vector3) -> Vector3:
+	# Position the underside at the open fingers' surface, above their joint centers.
+	var height: float = normal.dot(palm)
 	for finger: String in FINGERS:
-		for joint: int in FLEXION.size():
-			var index: int = _rig.find_bone(_prefix + finger + str(joint + 1))
+		for joint: int in range(2, 5):
+			var index: int = _rig.find_bone(_prefix + finger + str(joint))
 			if index >= 0:
-				_rig.reset_bone_pose(index)
-	var thumb: int = _rig.find_bone(_prefix + "Thumb1")
-	if thumb >= 0:
-		_rig.reset_bone_pose(thumb)
+				var point: Vector3 = _wrist_inverse * _rig.get_bone_global_rest(index).origin
+				var padding: float = 0.006 if joint == 4 else 0.008
+				height = maxf(height, normal.dot(point) + padding)
+	return palm + normal * (height - normal.dot(palm))
 
 
 func _pose(index: int, axis: Vector3, angle: float) -> void:

@@ -98,6 +98,12 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if not units.is_empty():
 		_open_current()
+		var bay: GravelHillBay = auction_bays[0]
+		var arrival: Transform3D = bay.threshold.global_transform
+		var approach_depth: float = _timing["door_sequence"]["approach_depth"]
+		var distance: float = maxf(_auction_timing["spawn_distance"], approach_depth + 0.3)
+		arrival.origin += bay.global_basis.z * (bay.door_front() + distance - bay.threshold.position.z)
+		_player.teleport_to(arrival)
 
 
 func prepare_day(seed_code: String, week: int, day: int, first_run: bool = false) -> void:

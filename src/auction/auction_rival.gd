@@ -2,7 +2,7 @@ class_name AuctionRival
 extends AuctionActorRig
 ## Carries a paddle and walks between a bidder's station and the edge of the peek.
 
-const PADDLE: PackedScene = preload("res://assets/environment/storage_facility/simpleones/SM_SSF_Paddle_A.glb")
+const PADDLE: PackedScene = preload("res://src/auction/bid_paddle.tscn")
 
 @export var step_distance: float = 0.31
 @export var step_seconds: float = 0.34

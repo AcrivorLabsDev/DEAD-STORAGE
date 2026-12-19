@@ -2,7 +2,7 @@ class_name FirstPersonArms
 extends CanvasLayer
 ## Composites the Drillimpact rig through a separate camera so world geometry cannot cut through it.
 
-const BID_PADDLE: PackedScene = preload("res://assets/environment/storage_facility/simpleones/SM_SSF_Paddle_A.glb")
+const BID_PADDLE: PackedScene = preload("res://src/auction/bid_paddle.tscn")
 
 const TOOL_MODELS: Array[PackedScene] = [
 	preload("res://assets/props/tools/flashlight.glb"),

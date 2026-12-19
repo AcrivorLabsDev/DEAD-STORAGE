@@ -44,7 +44,8 @@
     "travel_fade_seconds": 1.0,
     "caption_seconds": 1.75,
     "cast_walk_speed": 1.55,
-    "cast_step_length": 0.58,
+    "cast_step_length": 0.42,
+    "spawn_distance": 4.3,
     "paddle_bid_seconds": 0.68
   }
 }

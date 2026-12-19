@@ -154,6 +154,7 @@
         "caption_seconds",
         "cast_walk_speed",
         "cast_step_length",
+        "spawn_distance",
         "paddle_bid_seconds"
       ],
       "additionalProperties": false,
@@ -186,6 +187,10 @@
           "type": "number",
           "minimum": 0.1,
           "maximum": 0.75
+        },
+        "spawn_distance": {
+          "type": "number",
+          "minimum": 0.1
         },
         "paddle_bid_seconds": {
           "type": "number",

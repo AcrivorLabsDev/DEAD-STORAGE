@@ -214,3 +214,10 @@
 - Increased the cast's step length and adjusted hip height to keep the longer steps planted.
 - Corrected the direction of the finger curl on all three paddles and aligned the handles
   with the palms. Posed the auctioneer's clipboard in his left hand at waist height.
+
+## December 18, 2026 — M04 final playtest polish
+
+- Restored the cast's original short steps and moved the starting position to 4.3 m from
+  the first scheduled bay, facing its entrance.
+- Set the auctioneer's clipboard on his open palm so the fingers rest under the board.
+- Used a shared blank, off-white paddle for the player and all rivals.

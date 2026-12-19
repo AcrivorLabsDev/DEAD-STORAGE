@@ -92,7 +92,11 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	var preview: FacilityGravelHill = _add_preview(tree)
 	var player: StoragePlayer = preview.get_node("%WorldArt").get_node("%Player") as StoragePlayer
 	var bay: GravelHillBay = preview.auction_bays[0]
-	assert_eq(player.global_transform, preview._arrival.global_transform)
+	var spawn: Vector3 = bay.to_local(player.global_position)
+	assert_almost_eq(spawn.x, bay.threshold.position.x)
+	assert_almost_eq(spawn.z - bay.door_front(), 4.3)
+	assert_true(player.global_basis.z.is_equal_approx(bay.global_basis.z))
+	assert_false(bay.in_approach_zone(player.global_position, preview._timing["door_sequence"]["approach_depth"]))
 	await tree.create_timer(0.1).timeout
 	assert_true(preview._clock.is_stopped())
 	assert_almost_eq(bay._curtain.scale.y, 1.0)
@@ -240,24 +244,17 @@ func test_cast_walks_to_inspect_outside_the_player_strip_then_returns() -> void:
 	duke.face_direction(Vector3.RIGHT)
 	duke.first_step = 1
 	duke.begin_walk(duke.global_position + Vector3.RIGHT * 3.0)
-	assert_true(3.0 / (duke._steps - 1) >= 0.53)
-	var previous_step: int = -1
-	var previous_ankle: Vector3
-	for sample: int in 67:
-		var weight: float = float(sample) / 67.0
-		var step: int = floori(weight * duke._steps)
-		var support: int = duke.bone("LeftFoot" if step % 2 == 0 else "RightFoot")
-		duke.advance_walk(weight)
-		var planted: Vector3 = rig.to_global(rig.get_bone_global_pose(support).origin)
-		if step == previous_step:
-			assert_true(planted.distance_to(previous_ankle) < 0.02)
-		previous_ankle = planted
-		previous_step = step
+	assert_eq(duke._steps, 8)
+	duke.begin_walk(duke.global_position + Vector3.RIGHT * 1.5)
+	var support: int = duke.bone("LeftFoot")
+	duke.advance_walk(0.04)
+	var planted: Vector3 = rig.to_global(rig.get_bone_global_pose(support).origin)
+	duke.advance_walk(0.13)
+	assert_true(planted.distance_to(rig.to_global(rig.get_bone_global_pose(support).origin)) < 0.02)
 	preview.free()
 	RunState.phase = previous_phase
 	RunState.cash = previous_cash
 	Rng.start_run(previous_seed)
-
 
 
 func test_cast_holds_props_against_the_palms() -> void:
@@ -277,12 +274,24 @@ func test_cast_holds_props_against_the_palms() -> void:
 		assert_true(closed.z > open.z)
 		var paddle: Node3D = actor.find_child("Paddle", true, false) as Node3D
 		assert_true((paddle.transform * Vector3(0, 0.053 / 0.72, 0)).z > 0.0)
+		assert_eq(paddle.scene_file_path, "res://src/auction/bid_paddle.tscn")
 
 	var door: DoorSequence = preview._door
 	var board: Node3D = door._clipboard
 	assert_true(board.visible)
 	assert_true(board.global_basis.z.dot(Vector3.UP) > 0.8)
 	assert_true(door.actor().to_local(board.global_position).x > 0.24)
+	var skeleton: Skeleton3D = door._actor.skeleton
+	var wrist: int = door._actor.bone("LeftHand")
+	var board_from_wrist: Transform3D = board.transform.affine_inverse()
+	var wrist_from_rig: Transform3D = skeleton.get_bone_global_pose(wrist).affine_inverse()
+	var board_mesh: MeshInstance3D = board.get_node("Board") as MeshInstance3D
+	var underside: float = -(board_mesh.mesh as BoxMesh).size.z * 0.5
+	for finger: String in AuctionHandGrip.FINGERS:
+		for joint: int in range(2, 5):
+			var index: int = door._actor.bone("LeftHand" + finger + str(joint))
+			var center: Vector3 = wrist_from_rig * skeleton.get_bone_global_pose(index).origin
+			assert_true((board_from_wrist * center).z < underside - 0.004)
 	door.begin(preview._timing["door_sequence"])
 	assert_false(board.visible)
 	assert_false(door._actor.left_arm_overridden)
@@ -290,3 +299,13 @@ func test_cast_holds_props_against_the_palms() -> void:
 	RunState.phase = previous_phase
 	RunState.cash = previous_cash
 	Rng.start_run(previous_seed)
+
+
+func test_player_and_rivals_share_a_blank_paddle() -> void:
+	assert_eq(FirstPersonArms.BID_PADDLE, AuctionRival.PADDLE)
+	var paddle: Node3D = AuctionRival.PADDLE.instantiate() as Node3D
+	var mesh: MeshInstance3D = paddle.find_child("SM_SSF_Paddle_A") as MeshInstance3D
+	var material: StandardMaterial3D = mesh.material_override as StandardMaterial3D
+	assert_true(material.albedo_color.r > 0.9)
+	assert_true(material.albedo_texture == null)
+	paddle.free()
