@@ -226,3 +226,8 @@
 
 - Brought back the stock wood handle and purple rim on the player and rival paddles. Covered
   the printed number with the atlas's blank face color and softened the finish.
+
+## December 18, 2026 — M04 merged for demo v0.1
+
+- Merged the approved live auction and rival playtest changes into main. The `m04-done` tag
+  marks Milestone 1 with a full Gravel Hill auction day through the Evening handoff.

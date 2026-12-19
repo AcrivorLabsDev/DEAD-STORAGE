@@ -6,7 +6,7 @@ section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 Last updated December 18, 2026 (local)
 
 ## Now
-- M04 parts a and b are complete on `m04-auction`, waiting for your merge after playtesting.
+- M04 parts a and b are merged on `main` at `m04-done`. Milestone 1 is complete.
   New Run, F1 → Open Gravel Hill Test, and F6 on the Gravel Hill scene start Dusk.
 - Approach the auctioneer and move up to the door. The 15 s peek leads directly into
   bidding. Press Space or A to bid. Hold P or D-pad Up for 0.5 s to pass.
@@ -34,7 +34,7 @@ Last updated December 18, 2026 (local)
   under the local `docs/screens/` folder alongside the spawn, clipboard and paddle checks.
 
 ## Next
-- Playtest M04 and merge it. M05 a adds the backroom and handles delivery of the won boxes.
+- M05 a adds the backroom and handles delivery of the won boxes.
 - Continue unlocks with run saving in M09 b for v0.2.
 - Milestone 2 is the demo running through Steam (M14 a).
 - Milestone 3 covers everything in v0.1 and the text freeze.
@@ -49,7 +49,7 @@ Last updated December 18, 2026 (local)
 | M01 | All v0.1 scope | `m01-done` | Menus, settings, rebinding, credits, and 4K UI scaling |
 | M02 | All v0.1 scope | `m02-done` | Player, tool poses, device-aware prompts, carrying, and subtitles |
 | M03 | Parts a and b merged | `m03-done` | Gravel Hill, seeded lots, peek, lot sheet, screenshot mode |
-| M04 | Parts a and b on `m04-auction` | | Seeded rivals, live bids, day flow, Evening handoff |
+| M04 | Parts a and b merged | `m04-done` | Seeded rivals, live bids, day flow, Evening handoff |
 
 ## Stand-ins and placeholders in the game
 - Models: `PLACEHOLDER_TitleBackdrop`, `PLACEHOLDER_ChildDrawing`, and Hollis's
@@ -85,7 +85,6 @@ Last updated December 18, 2026 (local)
 - GUT has no published Godot 4.8 compatibility entry, so the project uses its GDScript runner.
 
 ## Waiting on the human
-- M04 five-day playtest, including rival tell readability, countdown pace, bid prices and audio.
 - Steamworks onboarding (tax and identity), demo app, Steam store page and itch.io draft page.
 - Capsule art and the game icon (`assets/branding/`) for Milestone 1.
 - ZapSplat gap sounds (DIRECTIONS.md section 2, "Audio"), before the first door-peek clip.
