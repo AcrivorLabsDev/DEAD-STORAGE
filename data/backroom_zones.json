@@ -1,5 +1,9 @@
 {
   "open_hold_seconds": 0.8,
+  "burn_hold_seconds": 1.0,
+  "burn_confirmation_value": 60,
+  "breaker_hold_seconds": 1.0,
+  "clock_hold_seconds": 1.0,
   "zones": {
     "pallet": {
       "capacity": 12,

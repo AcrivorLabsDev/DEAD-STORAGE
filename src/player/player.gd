@@ -209,8 +209,12 @@ func _physics_process(delta: float) -> void:
 	if _controls_blocked:
 		return
 	interactor.update_focus()
-	if Input.is_action_just_pressed(&"drop", true) and carried != null and can_place(carried.body.global_transform):
-		_release_carry()
+	if Input.is_action_just_pressed(&"drop", true) and carried != null:
+		var snap: SnapPoint = interactor.target as SnapPoint
+		if snap != null and snap.use_drop_action:
+			snap.activate(self)
+		elif can_place(carried.body.global_transform):
+			_release_carry()
 	else:
 		interactor.advance(delta, Input.is_action_just_pressed(&"interact", true), Input.is_action_pressed(&"interact", true))
 
@@ -246,7 +250,7 @@ func take(item: Carryable) -> bool:
 
 
 func place(snap: SnapPoint) -> void:
-	if not snap.can_interact(self):
+	if not snap.can_place_carried(self):
 		return
 	snap.place(carried)
 	_clear_carry()

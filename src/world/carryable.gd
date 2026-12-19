@@ -4,6 +4,7 @@ extends Interactable
 
 enum Weight { LIGHT, HEAVY }
 
+@export var drop_prompt_key: StringName = &"HUD_DROP"
 @export var weight: Weight = Weight.LIGHT
 @export var shape: CollisionShape3D
 @export var visuals: Node3D
@@ -56,6 +57,10 @@ func release_at(pose: Transform3D, snap: Interactable = null) -> void:
 	body.collision_mask = _world_mask
 	body.freeze = snap != null
 	body.sleeping = false
+
+
+func snap_point() -> Interactable:
+	return _snap
 
 
 func is_on_snap(snap: Interactable) -> bool:

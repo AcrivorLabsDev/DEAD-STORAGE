@@ -2,11 +2,31 @@
   "type": "object",
   "required": [
     "open_hold_seconds",
+    "burn_hold_seconds",
+    "burn_confirmation_value",
+    "breaker_hold_seconds",
+    "clock_hold_seconds",
     "zones",
     "lights"
   ],
   "properties": {
     "open_hold_seconds": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "burn_hold_seconds": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "burn_confirmation_value": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "breaker_hold_seconds": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "clock_hold_seconds": {
       "type": "number",
       "minimum": 0.1
     },

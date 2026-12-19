@@ -4,6 +4,7 @@ extends Node
 const TITLE: String = "res://src/main.tscn"
 const TEST_ROOM: String = "res://src/world/test_room.tscn"
 const BACKROOM: String = "res://src/world/backroom.tscn"
+const DAY_SUMMARY: String = "res://src/backroom/day_summary.tscn"
 const FACILITY_TEST: String = "res://src/world/facility_gravel_hill.tscn"
 const PSX_TEST: String = "res://src/debug/psx_test.tscn"
 const PAUSE_MENU: PackedScene = preload("res://src/ui/pause_menu.tscn")
@@ -49,6 +50,7 @@ func start_run(seed_text: String) -> Error:
 	RunState.items.clear()
 	RunState.boxes.clear()
 	RunState.won_units.clear()
+	RunState.backroom_inventory.clear()
 	RunState.history.clear()
 	Rng.start_run(Rng.make_seed_code() if seed_text.strip_edges().is_empty() else seed_text)
 	return go_to_phase(RunState.Phase.DUSK)
@@ -66,8 +68,19 @@ func go_to_phase(phase: RunState.Phase) -> Error:
 			_transition(FACILITY_TEST, RunState.Phase.DUSK)
 		RunState.Phase.EVENING:
 			_transition(BACKROOM, phase)
+		RunState.Phase.DAY_SUMMARY:
+			_transition(DAY_SUMMARY, phase)
 		_:
 			return ERR_UNAVAILABLE
+	return OK
+
+
+func open_next_auction() -> Error:
+	if _transitioning:
+		return ERR_BUSY
+	if RunState.phase != RunState.Phase.DAY_SUMMARY or not can_start_run():
+		return ERR_UNAVAILABLE
+	_transition(FACILITY_TEST, RunState.Phase.DUSK, true)
 	return OK
 
 
@@ -151,7 +164,7 @@ func _resume() -> void:
 	Input.mouse_mode = _previous_mouse_mode
 
 
-func _transition(path: String, phase: RunState.Phase) -> void:
+func _transition(path: String, phase: RunState.Phase, advance_day: bool = false) -> void:
 	_transitioning = true
 	_fade.modulate.a = 0.0
 	_fade.show()
@@ -160,6 +173,10 @@ func _transition(path: String, phase: RunState.Phase) -> void:
 	_resume()
 	var result: Error = get_tree().change_scene_to_file(path)
 	if result == OK:
+		if advance_day:
+			RunState.advance_day()
+			if RunState.seed_code.is_empty():
+				Rng.start_run(Rng.make_seed_code())
 		RunState.phase = phase
 		if phase == RunState.Phase.MAIN_MENU:
 			RunState.seed_code = ""

@@ -8,6 +8,7 @@ signal cut_requested(prop: BackroomProp)
 signal inspect_requested(prop: BackroomProp)
 
 var inventory_id: StringName
+var unit_number: int
 var box_data: BoxData
 var item_data: ItemData
 var cut_seconds: float
@@ -36,6 +37,7 @@ func pick_up(actor: Node) -> bool:
 		return false
 	if not super.pick_up(actor):
 		return false
+	body.show()
 	_update_action()
 	lifted.emit(self)
 	return true

@@ -353,3 +353,41 @@ ITEM_BISCUIT,Biscuit
 ITEM_STAND_IN,Stand-In
 ITEM_YES_NO,Yes/No
 ITEM_LAST_BREATH,Last Breath
+BACKROOM_CHUTE,Drop into liquidator
+BACKROOM_CHUTE_PAYOUT,+$%d
+BACKROOM_CHUTE_REJECTED,[The chute spits the item back]
+BACKROOM_CHUTE_RECEIPT,[Receipt slips out]
+BACKROOM_INCINERATOR,Load incinerator
+BACKROOM_INCINERATOR_FULL,Incinerator is full
+BACKROOM_BURN,Burn contents
+BACKROOM_BURN_CONFIRM,Confirm burn valuable contents
+BACKROOM_BURN_SOUND,[Incinerator ignites]
+BACKROOM_SHELF_A_TOP,Store on Shelf A top
+BACKROOM_SHELF_A_BOTTOM,Store on Shelf A bottom
+BACKROOM_SHELF_B_TOP,Store on Shelf B top
+BACKROOM_SHELF_B_BOTTOM,Store on Shelf B bottom
+BACKROOM_SHELF_FULL,Shelf is full
+BACKROOM_LOCKER,Store in locker
+BACKROOM_LOCKER_FULL,Locker is full
+BACKROOM_LOCKER_OPEN,Inspect locker contents
+BACKROOM_FREEZER,Store in freezer
+BACKROOM_FREEZER_FULL,Freezer is full
+BACKROOM_FREEZER_OPEN,Inspect freezer contents
+BACKROOM_DRAIN,Set on drain
+BACKROOM_DRAIN_FULL,Drain is occupied
+BACKROOM_SWITCH,Toggle overhead light
+BACKROOM_LAMP,Toggle desk lamp
+BACKROOM_BREAKER_RESET,Reset breaker
+BACKROOM_BREAKER_TRIPPED,[Breaker trips]
+BACKROOM_BREAKER_RESTORED,[Breaker resets]
+BACKROOM_CLOCK,Punch out
+DEBUG_BACKROOM_LIGHTS,Toggle all lights
+DEBUG_BACKROOM_TRIP,Trip breaker
+DAY_SUMMARY_TITLE,Day Summary
+DAY_SUMMARY_EARNED,Liquidation earnings  $%d
+DAY_SUMMARY_CASH,Cash on hand  $%d
+DAY_SUMMARY_BOXES,Unprocessed boxes  %d
+DAY_SUMMARY_NEXT,Next Auction
+BACKROOM_LOAD_SOUND,[Incinerator door clanks]
+BACKROOM_INCINERATOR_RETRIEVE,Retrieve incinerator contents
+BACKROOM_DROP_ITEM,Drop item

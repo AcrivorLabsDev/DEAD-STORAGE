@@ -4,6 +4,7 @@ extends Interactable
 
 @export var placement: Marker3D
 @export var preview: MeshInstance3D
+@export var use_drop_action: bool
 
 var accepts: Callable
 var _occupant: Carryable
@@ -25,6 +26,10 @@ func can_interact(actor: Node) -> bool:
 		return false
 	var allowed: bool = not accepts.is_valid() or accepts.call(actor.carried)
 	return allowed and actor.can_place(placement.global_transform)
+
+
+func can_place_carried(actor: StoragePlayer) -> bool:
+	return can_interact(actor)
 
 
 func show_preview(item: Carryable) -> void:

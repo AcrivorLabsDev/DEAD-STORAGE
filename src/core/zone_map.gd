@@ -53,7 +53,7 @@ func properties(zone_id: StringName) -> Array[StringName]:
 	result.assign(_zones[zone_id]["properties"])
 	var lit: bool = false
 	for light_id: StringName in _lights_on:
-		if _lights_on[light_id] and (power_on or not _mains_lights[light_id]) and zone_id in _light_coverage[light_id]:
+		if light_is_lit(light_id) and zone_id in _light_coverage[light_id]:
 			lit = true
 			break
 	result.append(&"lit" if lit else &"dark")
@@ -77,6 +77,20 @@ func set_light_source(light_id: StringName, coverage: Array, mains: bool, enable
 func set_light_on(light_id: StringName, enabled: bool) -> void:
 	if _lights_on.has(light_id):
 		_lights_on[light_id] = enabled
+
+
+func light_is_switched_on(light_id: StringName) -> bool:
+	return _lights_on.get(light_id, false)
+
+
+func light_is_lit(light_id: StringName) -> bool:
+	return light_is_switched_on(light_id) and (power_on or not _mains_lights[light_id])
+
+
+func toggle_all_lights() -> void:
+	var turn_on: bool = not _lights_on.values().has(true)
+	for light_id: StringName in _lights_on:
+		set_light_on(light_id, turn_on)
 
 
 func capacity_left(zone_id: StringName) -> int:

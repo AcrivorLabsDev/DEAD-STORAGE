@@ -247,3 +247,14 @@
 
 - Merged the approved backroom and workbench implementation into main, including the two
   omitted M04 scene saves. Part b continues on `m05-backroom`.
+
+## December 19, 2026 — M05 part b, selling, storage and day handoff
+
+- Connected the liquidator and incinerator. Sales pay the rolled price and record the
+  transaction. The chute ejects cursed items. Valuable burns require confirmation.
+- Enabled the shelves, locker, freezer and drain with capacity checks. Connected the
+  overhead switch, desk lamp and hold-to-reset breaker, with F1 light and breaker controls.
+- Added the punch clock and Day Summary, then returned to the next auction with labelled
+  boxes and remaining items carried over.
+- Preserved the saved backroom scene. Added coverage for payouts, rejection, burn
+  confirmation, storage and lighting, inventory round trips, and station reach from the aisle.

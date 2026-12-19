@@ -20,6 +20,7 @@ var owned_tools: Array[StringName] = []
 var items: Array[StringName] = []
 var boxes: Array[StringName] = []
 var won_units: Array[UnitData] = []
+var backroom_inventory: Dictionary = {}
 
 
 func change_cash(delta: int, reason: StringName) -> void:
@@ -27,6 +28,22 @@ func change_cash(delta: int, reason: StringName) -> void:
 		return
 	history.append({"week": week, "day": day, "reason": reason, "delta": delta, "cash": cash + delta})
 	cash += delta
+
+
+func liquidation_earnings() -> int:
+	var total: int = 0
+	for entry: Dictionary in history:
+		if entry["week"] == week and entry["day"] == day and entry["reason"] == &"chute_sale":
+			total += int(entry["delta"])
+	return total
+
+
+func advance_day() -> void:
+	if day < 5:
+		day += 1
+	else:
+		day = 1
+		week += 1
 
 
 func allows_sprint() -> bool:

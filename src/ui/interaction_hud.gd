@@ -13,7 +13,7 @@ var _key: StringName
 var _hold: bool
 var _high_contrast: bool
 var _hints: bool
-var _carrying: bool
+var _drop_key: StringName
 var _line: HBoxContainer
 var _drop_line: HBoxContainer
 var _progress: ProgressBar
@@ -96,7 +96,7 @@ func set_hold_progress(fraction: float) -> void:
 
 
 func set_carrying(item: Carryable) -> void:
-	_carrying = item != null
+	_drop_key = item.drop_prompt_key if item != null else &""
 	_refresh()
 
 
@@ -125,7 +125,7 @@ func _settings_changed(_section: String, _setting: String) -> void:
 
 func _refresh() -> void:
 	_update_row(_line, "interact", _key, _hold)
-	_update_row(_drop_line, "drop", &"HUD_DROP" if _carrying else &"", false)
+	_update_row(_drop_line, "drop", _drop_key, false)
 	_progress.visible = _line.visible and _hold
 
 
