@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://co8c4ao066ank" path="res://src/ui/lot_sheet.gd" id="4"]
 [ext_resource type="FontFile" uid="uid://b38r3qmrarain" path="res://assets/fonts/special_elite/SpecialElite-Regular.ttf" id="5"]
 [ext_resource type="PackedScene" path="res://src/ui/subtitles.tscn" id="6"]
-[ext_resource type="PackedScene" path="res://src/auction/auction_hud.tscn" id="7_ry8v4"]
+[ext_resource type="PackedScene" uid="uid://dhem5p5jahpap" path="res://src/auction/auction_hud.tscn" id="7_ry8v4"]
 
 [node name="FacilityGravelHill" type="Node" unique_id=1315873683]
 script = ExtResource("1")
@@ -52,7 +52,6 @@ anchor_right = 0.5
 offset_left = -160.0
 offset_top = 54.0
 offset_right = 160.0
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.05, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("5")
@@ -70,7 +69,6 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
 offset_top = -59.0
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 7
 theme_override_fonts/font = ExtResource("5")

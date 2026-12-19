@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/backroom/backroom_prop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/props/loot/assetsfactory_boxes/SM_PL_Cardboard_ShipMedium_clean.glb" id="2"]
+[ext_resource type="FontFile" path="res://assets/fonts/special_elite/SpecialElite-Regular.ttf" id="3"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(0.398, 0.304, 0.296)
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.87, 0.8, 0.62, 1)
+roughness = 1.0
+
+[sub_resource type="QuadMesh" id="Sticker"]
+material = SubResource("Paper")
+size = Vector2(0.32, 0.115)
+orientation = 1
+
+[node name="DeliveryBox" type="RigidBody3D"]
+freeze = true
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.152, 0)
+shape = SubResource("Shape")
+
+[node name="Art" parent="." instance=ExtResource("2")]
+
+[node name="Sticker" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.308, 0.038)
+cast_shadow = 0
+mesh = SubResource("Sticker")
+
+[node name="UnitNumber" type="Label3D" parent="."]
+position = Vector3(0, 0.309, 0.038)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0019
+shaded = false
+double_sided = false
+modulate = Color(0.14, 0.1, 0.08, 1)
+font = ExtResource("3")
+font_size = 40
+outline_size = 3
+outline_modulate = Color(0.14, 0.1, 0.08, 1)
+
+[node name="Carryable" type="Node" parent="." node_paths=PackedStringArray("shape", "visuals")]
+script = ExtResource("1")
+prompt_key = &"BACKROOM_TAKE_BOX"
+shape = NodePath("../Shape")
+visuals = NodePath("../Art")

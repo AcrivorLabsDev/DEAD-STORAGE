@@ -204,7 +204,8 @@ func _open_current() -> void:
 	_player.set_noclip(false)
 	_awaiting_approach = true
 	_door.stage(bay, _player, _auction_timing["cast_walk_speed"])
-	_auction.stage(unit, StringName("%d-%d-gravel_hill-%02d" % [_week, _day, bay.get_index() + 1]))
+	var unit_number: int = bay.get_index() + 1
+	_auction.stage(unit, StringName("%d-%d-gravel_hill-%02d" % [_week, _day, unit_number]), unit_number)
 	_stage_cast(bay)
 	_auction_hud.travel_to(bay.get_index() + 1)
 	_update_valuations()

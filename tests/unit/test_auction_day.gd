@@ -8,6 +8,7 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 	var previous_seed: String = RunState.seed_code
 	var previous_cash: int = RunState.cash
 	var previous_day: int = RunState.day
+	var previous_history: Array[Dictionary] = RunState.history.duplicate()
 	var previous_wins: Array[UnitData] = RunState.won_units.duplicate()
 	var wins: Array[Dictionary] = []
 	var record_win: Callable = func(id: StringName, price: int) -> void:
@@ -105,11 +106,14 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 	facility._process(3.0)
 	await tree.scene_changed
 	assert_eq(RunState.phase, RunState.Phase.EVENING)
-	assert_true(tree.current_scene.scene_file_path.ends_with("/evening_stub.tscn"))
-	var summary: Label = tree.current_scene.get_node_or_null("%Result") as Label
-	assert_true(summary != null)
-	if summary != null:
-		assert_eq(summary.text, tr("AUCTION_EVENING_SUMMARY") % [1, after_win])
+	var backroom: Backroom = tree.current_scene as Backroom
+	assert_true(backroom != null)
+	if backroom != null:
+		assert_eq(backroom.zones.contents(&"pallet").size(), first_unit.boxes.size())
+		assert_eq(backroom._cash.text, tr("BACKROOM_CASH") % after_win)
+		for prop: BackroomProp in backroom._pallet_boxes:
+			var unit_label: Label3D = prop.body.get_node("UnitNumber") as Label3D
+			assert_eq(unit_label.text, tr("LOT_SHEET_UNIT") % first_unit.unit_number)
 	assert_eq(RunState.won_units, [first_unit])
 	assert_eq(RunState.cash, after_win)
 	assert_eq(wins.size(), 1)
@@ -120,6 +124,7 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 	RunState.day = previous_day
 	RunState.cash = previous_cash
 	RunState.won_units = previous_wins
+	RunState.history.assign(previous_history)
 	Rng.start_run(previous_seed)
 
 

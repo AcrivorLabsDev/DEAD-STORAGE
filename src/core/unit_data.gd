@@ -2,6 +2,7 @@ class_name UnitData
 extends RefCounted
 ## Represents the lot-sheet fields, sealed boxes and hidden appraisal of a unit.
 
+var unit_number: int
 var size: StringName
 var archetype: StringName
 var previous_tenant_name_key: StringName

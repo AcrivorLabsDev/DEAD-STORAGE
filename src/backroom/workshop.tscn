@@ -1,0 +1,645 @@
+[gd_scene format=3 uid="uid://dui1mcig2jkai"]
+
+[ext_resource type="PackedScene" uid="uid://cbus8pi4g6qve" path="res://assets/environment/backroom/pizza_doggy_bunkers/table_large_3.glb" id="Bench"]
+[ext_resource type="PackedScene" uid="uid://bgdqvh4br7bk7" path="res://assets/props/tech/pizza_doggy_tech/fuse_box_etx_1.glb" id="Breaker"]
+[ext_resource type="PackedScene" uid="uid://btt5pjcc1adns" path="res://assets/environment/backroom/pizza_doggy_bunkers/chair_wooden_1.glb" id="Chair"]
+[ext_resource type="PackedScene" uid="uid://c4l2nfmyibgc8" path="res://assets/environment/backroom/pizza_doggy_mega1/small_props/clock_2.glb" id="Clock"]
+[ext_resource type="PackedScene" uid="uid://ck2bx38qxby8t" path="res://assets/environment/backroom/pizza_doggy_bunkers/metal_crate_3.glb" id="Crate"]
+[ext_resource type="PackedScene" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Lamp_Floor_A.glb" id="DeskLamp"]
+[ext_resource type="PackedScene" uid="uid://d24kgnxan1j25" path="res://assets/environment/backroom/pizza_doggy_bunkers/drain_cover_2.glb" id="Drain"]
+[ext_resource type="PackedScene" uid="uid://cpe0bl3vm1r6o" path="res://assets/props/cursed/vuena/industrial/px_fire_extinguisher.glb" id="Extinguisher"]
+[ext_resource type="PackedScene" uid="uid://dth8a8xshvdq5" path="res://assets/environment/backroom/pizza_doggy_bunkers/floor_1.glb" id="Floor"]
+[ext_resource type="PackedScene" uid="uid://bel7cyeqipmpd" path="res://assets/props/cursed/vuena/furniture/px_locker.glb" id="Locker"]
+[ext_resource type="PackedScene" uid="uid://chrhqhcrueicn" path="res://assets/props/loot/assetsfactory_boxes/SM_PL_Cardboard_OpenMedium_clean.glb" id="OpenBox"]
+[ext_resource type="PackedScene" uid="uid://ceuur7kn5a7bj" path="res://assets/environment/backroom/pizza_doggy_bunkers/wood_pallet_1.glb" id="Pallet"]
+[ext_resource type="PackedScene" uid="uid://bwxh6g1a6lq7" path="res://assets/props/cursed/vuena/electronics/px_rotary_phone.glb" id="Phone"]
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="Player"]
+[ext_resource type="Shader" uid="uid://58iy31rnnvlj" path="res://src/render/shaders/placement_preview.gdshader" id="Preview"]
+[ext_resource type="PackedScene" uid="uid://dv0hi1pwxtv8f" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Rollup_Door_A.glb" id="Rollup"]
+[ext_resource type="PackedScene" uid="uid://dt5ymocfct666" path="res://assets/environment/backroom/pizza_doggy_bunkers/metal_shelf_1.glb" id="ShelfA"]
+[ext_resource type="PackedScene" uid="uid://cnavew7fldquf" path="res://assets/environment/backroom/pizza_doggy_bunkers/metal_shelf_2.glb" id="ShelfB"]
+[ext_resource type="Script" uid="uid://dhf43w8bty4cr" path="res://src/world/snap_point.gd" id="Snap"]
+[ext_resource type="PackedScene" uid="uid://ck4a45cqikgnc" path="res://assets/environment/backroom/pizza_doggy_mega1/electronics_and_misc/light_switch_1.glb" id="Switch"]
+[ext_resource type="PackedScene" uid="uid://dherclr6c5xt8" path="res://assets/props/cursed/vuena/industrial/px_toolbox.glb" id="Toolbox"]
+[ext_resource type="PackedScene" uid="uid://d3t46haxswwku" path="res://assets/props/cursed/vuena/lighting/px_fluorescent_light.glb" id="Tube"]
+[ext_resource type="PackedScene" uid="uid://b37ygc4icy5cc" path="res://assets/environment/backroom/pizza_doggy_bunkers/vent_4.glb" id="Vent"]
+[ext_resource type="PackedScene" uid="uid://2voc85pywf40" path="res://assets/environment/backroom/pizza_doggy_bunkers/wall_1_plain.glb" id="Wall"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.045, 0.038, 0.033, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.74, 0.78, 1)
+ambient_light_energy = 0.48
+reflected_light_source = 2
+
+[sub_resource type="BoxShape3D" id="SlabShape"]
+size = Vector3(6, 0.24, 8)
+
+[sub_resource type="BoxShape3D" id="NorthCollisionShape"]
+size = Vector3(6, 3, 0.15)
+
+[sub_resource type="BoxShape3D" id="SouthCollisionShape"]
+size = Vector3(6, 3, 0.15)
+
+[sub_resource type="BoxShape3D" id="WestCollisionShape"]
+size = Vector3(0.14, 3, 8)
+
+[sub_resource type="BoxShape3D" id="EastCollisionShape"]
+size = Vector3(0.14, 3, 8)
+
+[sub_resource type="BoxShape3D" id="WorkbenchSolidShape"]
+size = Vector3(1.7, 0.97, 0.9)
+
+[sub_resource type="BoxShape3D" id="BenchTarget"]
+size = Vector3(0.63, 0.24, 0.6)
+
+[sub_resource type="ShaderMaterial" id="PlacementMaterial"]
+render_priority = 0
+shader = ExtResource("Preview")
+
+[sub_resource type="BoxMesh" id="PlacementMesh"]
+material = SubResource("PlacementMaterial")
+size = Vector3(0.4, 0.304, 0.296)
+
+[sub_resource type="StandardMaterial3D" id="DarkMetal"]
+albedo_color = Color(0.16, 0.16, 0.15, 1)
+roughness = 0.81
+
+[sub_resource type="BoxMesh" id="HandleMesh"]
+material = SubResource("DarkMetal")
+size = Vector3(0.12, 0.025, 0.036)
+
+[sub_resource type="BoxShape3D" id="DeliveryPalletSolidShape"]
+size = Vector3(1.44, 0.2, 1.53)
+
+[sub_resource type="BoxShape3D" id="SteelLockerSolidShape"]
+size = Vector3(0.45, 1.8, 0.49)
+
+[sub_resource type="BoxShape3D" id="BreakerPanelSolidShape"]
+size = Vector3(0.38, 0.62, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="FreezerMetal"]
+albedo_color = Color(0.58, 0.59, 0.56, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="FreezerBodyMesh"]
+material = SubResource("FreezerMetal")
+size = Vector3(0.98, 0.834, 1.19)
+
+[sub_resource type="BoxMesh" id="FreezerLidMesh"]
+material = SubResource("FreezerMetal")
+size = Vector3(1.02, 0.072, 1.23)
+
+[sub_resource type="BoxMesh" id="FreezerHandleMesh"]
+material = SubResource("DarkMetal")
+size = Vector3(0.08, 0.038, 0.3)
+
+[sub_resource type="BoxShape3D" id="FreezerSolidShape"]
+size = Vector3(1.02, 0.902, 1.23)
+
+[sub_resource type="StandardMaterial3D" id="GrayMetal"]
+albedo_color = Color(0.36, 0.37, 0.36, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="ChuteBodyMesh"]
+material = SubResource("GrayMetal")
+size = Vector3(0.68, 1.04, 0.68)
+
+[sub_resource type="BoxMesh" id="FlapMesh"]
+material = SubResource("DarkMetal")
+size = Vector3(0.48, 0.27, 0.045)
+
+[sub_resource type="BoxShape3D" id="ChuteSolidShape"]
+size = Vector3(0.68, 1.04, 0.7)
+
+[sub_resource type="BoxMesh" id="IncineratorBodyMesh"]
+material = SubResource("GrayMetal")
+size = Vector3(0.68, 1.04, 0.68)
+
+[sub_resource type="BoxMesh" id="HingedDoorMesh"]
+material = SubResource("DarkMetal")
+size = Vector3(0.48, 0.27, 0.045)
+
+[sub_resource type="BoxShape3D" id="IncineratorSolidShape"]
+size = Vector3(0.68, 1.04, 0.7)
+
+[sub_resource type="BoxMesh" id="HatchFrameMesh"]
+material = SubResource("DarkMetal")
+size = Vector3(0.72, 0.53, 0.11)
+
+[sub_resource type="BoxMesh" id="HatchDoorMesh"]
+material = SubResource("GrayMetal")
+size = Vector3(0.61, 0.41, 0.07)
+
+[sub_resource type="BoxMesh" id="PhoneShelfMesh"]
+material = SubResource("DarkMetal")
+size = Vector3(0.48, 0.08, 0.36)
+
+[sub_resource type="BoxMesh" id="TimeCardReaderMesh"]
+material = SubResource("GrayMetal")
+size = Vector3(0.28, 0.39, 0.15)
+
+[sub_resource type="BoxMesh" id="TimeCardSlotMesh"]
+material = SubResource("DarkMetal")
+size = Vector3(0.19, 0.02, 0.012)
+
+[sub_resource type="BoxShape3D" id="ShelfPlankShape"]
+size = Vector3(2.52, 0.05, 0.73)
+
+[sub_resource type="BoxShape3D" id="ShelfPostShape"]
+size = Vector3(0.085, 2.4, 0.73)
+
+[node name="Workshop" type="Node3D" unique_id=185907271]
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=190160314]
+environment = SubResource("Env")
+
+[node name="Floor0" parent="." unique_id=243837430 instance=ExtResource("Floor")]
+transform = Transform3D(1.49, 0, 0, 0, 1, 0, 0, 0, 0.99, 0, -0.011, -2)
+
+[node name="Ceiling0" parent="." unique_id=1045131655 instance=ExtResource("Floor")]
+transform = Transform3D(-1.49, 8.742278e-08, 0, -1.3025993e-07, -1, 0, 0, 0, 0.99, 0, 3, -2)
+
+[node name="Floor1" parent="." unique_id=2087355951 instance=ExtResource("Floor")]
+transform = Transform3D(1.49, 0, 0, 0, 1, 0, 0, 0, 0.99, 0, -0.011, 2)
+
+[node name="Ceiling1" parent="." unique_id=1843192199 instance=ExtResource("Floor")]
+transform = Transform3D(-1.49, 8.742278e-08, 0, -1.3025993e-07, -1, 0, 0, 0, 0.99, 0, 3, 2)
+
+[node name="Slab" type="StaticBody3D" parent="." unique_id=869442941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Slab" unique_id=1520596501]
+shape = SubResource("SlabShape")
+
+[node name="NorthCollision" type="StaticBody3D" parent="." unique_id=1588070146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4)
+
+[node name="Collision" type="CollisionShape3D" parent="NorthCollision" unique_id=1456463349]
+shape = SubResource("NorthCollisionShape")
+
+[node name="SouthCollision" type="StaticBody3D" parent="." unique_id=1308235618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4)
+
+[node name="Collision" type="CollisionShape3D" parent="SouthCollision" unique_id=629889069]
+shape = SubResource("SouthCollisionShape")
+
+[node name="WestCollision" type="StaticBody3D" parent="." unique_id=1719268637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="WestCollision" unique_id=1639840781]
+shape = SubResource("WestCollisionShape")
+
+[node name="EastCollision" type="StaticBody3D" parent="." unique_id=2061055772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="EastCollision" unique_id=513775544]
+shape = SubResource("EastCollisionShape")
+
+[node name="West0" parent="." unique_id=1207311024 instance=ExtResource("Wall")]
+transform = Transform3D(-4.2924583e-08, 0, 1, 0, 1, 0, -0.982, 0, -4.371139e-08, -2.99, 0, -2)
+
+[node name="West1" parent="." unique_id=2116158603 instance=ExtResource("Wall")]
+transform = Transform3D(-4.2924583e-08, 0, 1, 0, 1, 0, -0.982, 0, -4.371139e-08, -2.99, 0, 2)
+
+[node name="East0" parent="." unique_id=733417195 instance=ExtResource("Wall")]
+transform = Transform3D(-4.2924583e-08, 0, -1, 0, 1, 0, 0.982, 0, -4.371139e-08, 2.99, 0, -2)
+
+[node name="East1" parent="." unique_id=2108740960 instance=ExtResource("Wall")]
+transform = Transform3D(-4.2924583e-08, 0, -1, 0, 1, 0, 0.982, 0, -4.371139e-08, 2.99, 0, 2)
+
+[node name="North" parent="." unique_id=1786824579 instance=ExtResource("Wall")]
+transform = Transform3D(1.48, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.99)
+
+[node name="SouthWest" parent="." unique_id=1124113204 instance=ExtResource("Wall")]
+transform = Transform3D(-0.411, 0, -8.742278e-08, 0, 1, 0, 3.593076e-08, 0, -1, -2.17, 0, 3.98)
+
+[node name="SouthEast" parent="." unique_id=477867488 instance=ExtResource("Wall")]
+transform = Transform3D(-0.411, 0, -8.742278e-08, 0, 1, 0, 3.593076e-08, 0, -1, 2.17, 0, 3.98)
+
+[node name="Lintel" parent="." unique_id=869253159 instance=ExtResource("Wall")]
+transform = Transform3D(-0.69, 0, -8.742278e-08, 0, 0.21, 0, 6.032172e-08, 0, -1, 0, 2.38, 3.98)
+
+[node name="AlleyDoor" parent="." unique_id=1697419916 instance=ExtResource("Rollup")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2, 0, 3.99)
+
+[node name="Vent" parent="." unique_id=6397833 instance=ExtResource("Vent")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, -1.65, 2.37, -3.9)
+
+[node name="OverheadFixture" parent="." unique_id=1830835064 instance=ExtResource("Tube")]
+transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 2.96, -2.12)
+
+[node name="Overhead" type="SpotLight3D" parent="." unique_id=324228936]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.121869326, 0.99254614, 0, -0.99254614, 0.121869326, 0.25, 2.77, -2.22)
+light_color = Color(1, 0.9, 0.73, 1)
+light_energy = 6.4
+shadow_enabled = true
+spot_range = 9.0
+spot_attenuation = 0.31
+spot_angle = 76.0
+spot_angle_attenuation = 0.38
+
+[node name="RearFill" type="OmniLight3D" parent="." unique_id=1780260893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 2.58, 2.3)
+light_color = Color(0.69, 0.73, 0.77, 1)
+light_energy = 0.55
+
+[node name="Workbench" type="Node3D" parent="." unique_id=1549530310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -2.94)
+
+[node name="Art" parent="Workbench" unique_id=2018580311 instance=ExtResource("Bench")]
+transform = Transform3D(1.11, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="WorkbenchSolid" type="StaticBody3D" parent="Workbench" unique_id=1352934100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Workbench/WorkbenchSolid" unique_id=4844990]
+shape = SubResource("WorkbenchSolidShape")
+
+[node name="BenchPlacement" type="Area3D" parent="." unique_id=1866873028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.002, -2.96)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="BenchPlacement" unique_id=34227805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, 0.04)
+shape = SubResource("BenchTarget")
+
+[node name="BoxSlot" type="Marker3D" parent="BenchPlacement" unique_id=1614817200]
+unique_name_in_owner = true
+
+[node name="Preview" type="MeshInstance3D" parent="BenchPlacement/BoxSlot" unique_id=1121899057]
+unique_name_in_owner = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("PlacementMesh")
+
+[node name="BenchBoxSnap" type="Node" parent="BenchPlacement" unique_id=1124407452]
+unique_name_in_owner = true
+script = ExtResource("Snap")
+prompt_key = &"BACKROOM_PLACE_BOX"
+
+[node name="BenchItemSlot" type="Marker3D" parent="." unique_id=389451467]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.002, -2.92)
+
+[node name="OpenBox" parent="." unique_id=618279620 instance=ExtResource("OpenBox")]
+unique_name_in_owner = true
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.974, -2.96)
+visible = false
+
+[node name="CutterRest" type="Marker3D" parent="." unique_id=90666855]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.004, -3.22)
+
+[node name="CutterStart" type="Marker3D" parent="." unique_id=1334774729]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.329, -2.96)
+
+[node name="PLACEHOLDER_BoxCutter" type="Node3D" parent="." unique_id=243049389]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.004, -3.22)
+
+[node name="Handle" type="MeshInstance3D" parent="PLACEHOLDER_BoxCutter" unique_id=1594709542]
+mesh = SubResource("HandleMesh")
+
+[node name="Toolbox" parent="." unique_id=647477332 instance=ExtResource("Toolbox")]
+transform = Transform3D(0.47, 0, 0, 0, 0.47, 0, 0, 0, 0.47, -0.45, 0.98, -3.27)
+
+[node name="DeliveryPallet" type="Node3D" parent="." unique_id=1378956651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.78, 0, -1.6)
+
+[node name="Art" parent="DeliveryPallet" unique_id=190814436 instance=ExtResource("Pallet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.17, 0, 0, 0)
+
+[node name="DeliveryPalletSolid" type="StaticBody3D" parent="DeliveryPallet" unique_id=595818850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="DeliveryPallet/DeliveryPalletSolid" unique_id=1485156650]
+shape = SubResource("DeliveryPalletSolidShape")
+
+[node name="PalletSlots" type="Node3D" parent="." unique_id=1792894226]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.78, 0.204, -1.6)
+
+[node name="Pallet01" type="Marker3D" parent="PalletSlots" unique_id=1964514814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0, -0.55)
+
+[node name="Pallet02" type="Marker3D" parent="PalletSlots" unique_id=1000950749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55)
+
+[node name="Pallet03" type="Marker3D" parent="PalletSlots" unique_id=763146482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 0, -0.55)
+
+[node name="Pallet04" type="Marker3D" parent="PalletSlots" unique_id=354617100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0, -0.185)
+
+[node name="Pallet05" type="Marker3D" parent="PalletSlots" unique_id=948016198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.185)
+
+[node name="Pallet06" type="Marker3D" parent="PalletSlots" unique_id=26965559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 0, -0.185)
+
+[node name="Pallet07" type="Marker3D" parent="PalletSlots" unique_id=1195204957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0, 0.185)
+
+[node name="Pallet08" type="Marker3D" parent="PalletSlots" unique_id=1352478799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.185)
+
+[node name="Pallet09" type="Marker3D" parent="PalletSlots" unique_id=1978112008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 0, 0.185)
+
+[node name="Pallet10" type="Marker3D" parent="PalletSlots" unique_id=1767141384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0, 0.55)
+
+[node name="Pallet11" type="Marker3D" parent="PalletSlots" unique_id=902535756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.55)
+
+[node name="Pallet12" type="Marker3D" parent="PalletSlots" unique_id=939296267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 0, 0.55)
+
+[node name="OverflowSlots" type="Node3D" parent="." unique_id=1802897985]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.02, -0.48)
+
+[node name="Stack1" type="Marker3D" parent="OverflowSlots" unique_id=1120496448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0, 0)
+
+[node name="Stack2" type="Marker3D" parent="OverflowSlots" unique_id=275470921]
+
+[node name="Stack3" type="Marker3D" parent="OverflowSlots" unique_id=1059217690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0, 0)
+
+[node name="ShelfA" type="Node3D" parent="." unique_id=1770159817]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.53, 0, -2.13)
+
+[node name="Art" parent="ShelfA" unique_id=926830498 instance=ExtResource("ShelfA")]
+transform = Transform3D(0.74, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, 0, 0)
+
+[node name="ShelfASolid" type="StaticBody3D" parent="ShelfA"]
+
+[node name="Lower" type="CollisionShape3D" parent="ShelfA/ShelfASolid"]
+position = Vector3(0, 0.275, 0)
+shape = SubResource("ShelfPlankShape")
+
+[node name="Middle" type="CollisionShape3D" parent="ShelfA/ShelfASolid"]
+position = Vector3(0, 1.275, 0)
+shape = SubResource("ShelfPlankShape")
+
+[node name="Upper" type="CollisionShape3D" parent="ShelfA/ShelfASolid"]
+position = Vector3(0, 2.175, 0)
+shape = SubResource("ShelfPlankShape")
+
+[node name="LeftPost" type="CollisionShape3D" parent="ShelfA/ShelfASolid"]
+position = Vector3(-1.22, 1.2, 0)
+shape = SubResource("ShelfPostShape")
+
+[node name="RightPost" type="CollisionShape3D" parent="ShelfA/ShelfASolid"]
+position = Vector3(1.22, 1.2, 0)
+shape = SubResource("ShelfPostShape")
+
+[node name="TopRow" type="Marker3D" parent="ShelfA" unique_id=656520150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.308, 0)
+
+[node name="Slot1" type="Marker3D" parent="ShelfA/TopRow" unique_id=69599307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0, 0.1)
+
+[node name="Slot2" type="Marker3D" parent="ShelfA/TopRow" unique_id=450666619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+
+[node name="Slot3" type="Marker3D" parent="ShelfA/TopRow" unique_id=1606045255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0, 0.1)
+
+[node name="BottomRow" type="Marker3D" parent="ShelfA" unique_id=842036852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.308, 0)
+
+[node name="Slot1" type="Marker3D" parent="ShelfA/BottomRow" unique_id=927450431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0, 0.1)
+
+[node name="Slot2" type="Marker3D" parent="ShelfA/BottomRow" unique_id=31892635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+
+[node name="Slot3" type="Marker3D" parent="ShelfA/BottomRow" unique_id=329602409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0, 0.1)
+
+[node name="ShelfB" type="Node3D" parent="." unique_id=1110670580]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.52, 0, 1.8)
+
+[node name="Art" parent="ShelfB" unique_id=202693228 instance=ExtResource("ShelfB")]
+transform = Transform3D(0.74, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, 0, 0)
+
+[node name="ShelfBSolid" type="StaticBody3D" parent="ShelfB"]
+
+[node name="Lower" type="CollisionShape3D" parent="ShelfB/ShelfBSolid"]
+position = Vector3(0, 0.275, 0)
+shape = SubResource("ShelfPlankShape")
+
+[node name="Middle" type="CollisionShape3D" parent="ShelfB/ShelfBSolid"]
+position = Vector3(0, 1.275, 0)
+shape = SubResource("ShelfPlankShape")
+
+[node name="Upper" type="CollisionShape3D" parent="ShelfB/ShelfBSolid"]
+position = Vector3(0, 2.175, 0)
+shape = SubResource("ShelfPlankShape")
+
+[node name="LeftPost" type="CollisionShape3D" parent="ShelfB/ShelfBSolid"]
+position = Vector3(-1.22, 1.2, 0)
+shape = SubResource("ShelfPostShape")
+
+[node name="RightPost" type="CollisionShape3D" parent="ShelfB/ShelfBSolid"]
+position = Vector3(1.22, 1.2, 0)
+shape = SubResource("ShelfPostShape")
+
+[node name="TopRow" type="Marker3D" parent="ShelfB" unique_id=1709733091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.308, 0)
+
+[node name="Slot1" type="Marker3D" parent="ShelfB/TopRow" unique_id=1684294381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0, 0.1)
+
+[node name="Slot2" type="Marker3D" parent="ShelfB/TopRow" unique_id=1974798734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+
+[node name="Slot3" type="Marker3D" parent="ShelfB/TopRow" unique_id=830370214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0, 0.1)
+
+[node name="BottomRow" type="Marker3D" parent="ShelfB" unique_id=1576471969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.308, 0)
+
+[node name="Slot1" type="Marker3D" parent="ShelfB/BottomRow" unique_id=349713124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0, 0.1)
+
+[node name="Slot2" type="Marker3D" parent="ShelfB/BottomRow" unique_id=374146263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+
+[node name="Slot3" type="Marker3D" parent="ShelfB/BottomRow" unique_id=262146752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0, 0.1)
+
+[node name="DeskLamp" parent="." unique_id=260049486 instance=ExtResource("DeskLamp")]
+transform = Transform3D(0.29, 0, 0, 0, 0.29, 0, 0, 0, 0.29, 2.46, 1.303, -3.15)
+
+[node name="ShelfLight" type="SpotLight3D" parent="." unique_id=1173097821]
+transform = Transform3D(-4.371139e-08, 0.9975641, -0.06975651, 0, 0.06975651, 0.9975641, 1, 4.360491e-08, -3.0491538e-09, 2.40, 1.70, -3.15)
+light_color = Color(1, 0.72, 0.46, 1)
+light_energy = 1.8
+spot_range = 3.0
+spot_angle = 48.0
+
+[node name="SteelLocker" type="Node3D" parent="." unique_id=1698861048]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.9, 0, -0.19)
+
+[node name="Art" parent="SteelLocker" unique_id=1781543449 instance=ExtResource("Locker")]
+
+[node name="SteelLockerSolid" type="StaticBody3D" parent="SteelLocker" unique_id=2106140189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.245)
+
+[node name="Collision" type="CollisionShape3D" parent="SteelLocker/SteelLockerSolid" unique_id=581200687]
+shape = SubResource("SteelLockerSolidShape")
+
+[node name="LowerSlot" type="Marker3D" parent="SteelLocker" unique_id=1607485950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.24)
+
+[node name="UpperSlot" type="Marker3D" parent="SteelLocker" unique_id=1139457150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.24)
+
+[node name="BreakerPanel" type="Node3D" parent="." unique_id=1575084608]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.79, 1.48, 3.87)
+
+[node name="Art" parent="BreakerPanel" unique_id=1473497419 instance=ExtResource("Breaker")]
+transform = Transform3D(0.68, 0, 0, 0, 0.68, 0, 0, 0, 0.68, 0, 0, 0)
+
+[node name="BreakerPanelSolid" type="StaticBody3D" parent="BreakerPanel" unique_id=905375786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11)
+
+[node name="Collision" type="CollisionShape3D" parent="BreakerPanel/BreakerPanelSolid" unique_id=1575627116]
+shape = SubResource("BreakerPanelSolidShape")
+
+[node name="LightSwitch" parent="." unique_id=569339801 instance=ExtResource("Switch")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.53, 1.26, 3.88)
+
+[node name="Drain" parent="." unique_id=382767494 instance=ExtResource("Drain")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, 0.009, 0.57)
+
+[node name="DrainSlot" type="Marker3D" parent="." unique_id=769198492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, 0.018, 0.57)
+
+[node name="FireExtinguisher" parent="." unique_id=1782959974 instance=ExtResource("Extinguisher")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.96, 0, 3.59)
+
+[node name="Chair" parent="." unique_id=1672889053 instance=ExtResource("Chair")]
+transform = Transform3D(0.7063581, 0, -0.37557727, 0, 0.8, 0, 0.37557727, 0, 0.7063581, 1.62, 0, -3.46)
+
+[node name="Crate" parent="." unique_id=1969319279 instance=ExtResource("Crate")]
+transform = Transform3D(0.69546664, 0, -0.18634972, 0, 0.72, 0, 0.18634972, 0, 0.69546664, 2.48, 0, 3.3)
+
+[node name="PLACEHOLDER_ChestFreezer" type="Node3D" parent="." unique_id=1966193794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, 0, 1.19)
+
+[node name="FreezerBody" type="MeshInstance3D" parent="PLACEHOLDER_ChestFreezer" unique_id=1877171951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.417, 0)
+mesh = SubResource("FreezerBodyMesh")
+
+[node name="FreezerLid" type="MeshInstance3D" parent="PLACEHOLDER_ChestFreezer" unique_id=1735559678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+mesh = SubResource("FreezerLidMesh")
+
+[node name="FreezerHandle" type="MeshInstance3D" parent="PLACEHOLDER_ChestFreezer" unique_id=1755314900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.837, 0)
+mesh = SubResource("FreezerHandleMesh")
+
+[node name="FreezerSolid" type="StaticBody3D" parent="PLACEHOLDER_ChestFreezer" unique_id=1858483792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.451, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="PLACEHOLDER_ChestFreezer/FreezerSolid" unique_id=802711894]
+shape = SubResource("FreezerSolidShape")
+
+[node name="FreezerSlot" type="Marker3D" parent="PLACEHOLDER_ChestFreezer" unique_id=1279419692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="PLACEHOLDER_LiquidatorChute" type="Node3D" parent="." unique_id=272769121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0, -3.38)
+
+[node name="ChuteBody" type="MeshInstance3D" parent="PLACEHOLDER_LiquidatorChute" unique_id=1982569127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("ChuteBodyMesh")
+
+[node name="Flap" type="MeshInstance3D" parent="PLACEHOLDER_LiquidatorChute" unique_id=1678410285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.351)
+mesh = SubResource("FlapMesh")
+
+[node name="ChuteSolid" type="StaticBody3D" parent="PLACEHOLDER_LiquidatorChute" unique_id=1067620311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="PLACEHOLDER_LiquidatorChute/ChuteSolid" unique_id=147378440]
+shape = SubResource("ChuteSolidShape")
+
+[node name="Intake" type="Marker3D" parent="PLACEHOLDER_LiquidatorChute" unique_id=2086421522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.15)
+
+[node name="PLACEHOLDER_Incinerator" type="Node3D" parent="." unique_id=1698975465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.39, 0, 2.46)
+
+[node name="IncineratorBody" type="MeshInstance3D" parent="PLACEHOLDER_Incinerator" unique_id=267134064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("IncineratorBodyMesh")
+
+[node name="HingedDoor" type="MeshInstance3D" parent="PLACEHOLDER_Incinerator" unique_id=1872143931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.351)
+mesh = SubResource("HingedDoorMesh")
+
+[node name="IncineratorSolid" type="StaticBody3D" parent="PLACEHOLDER_Incinerator" unique_id=1392729924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="PLACEHOLDER_Incinerator/IncineratorSolid" unique_id=1367416101]
+shape = SubResource("IncineratorSolidShape")
+
+[node name="Intake" type="Marker3D" parent="PLACEHOLDER_Incinerator" unique_id=1247964744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.15)
+
+[node name="PLACEHOLDER_CollectorHatch" type="Node3D" parent="." unique_id=512506310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04, 1.49, -3.86)
+
+[node name="HatchFrame" type="MeshInstance3D" parent="PLACEHOLDER_CollectorHatch" unique_id=2117258091]
+mesh = SubResource("HatchFrameMesh")
+
+[node name="HatchDoor" type="MeshInstance3D" parent="PLACEHOLDER_CollectorHatch" unique_id=1113537553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.075)
+mesh = SubResource("HatchDoorMesh")
+
+[node name="HatchTray" type="Marker3D" parent="PLACEHOLDER_CollectorHatch" unique_id=898229834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0.25)
+
+[node name="CatalogPhone" type="Node3D" parent="." unique_id=881513446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44, 1.08, -3.82)
+
+[node name="PhoneShelf" type="MeshInstance3D" parent="CatalogPhone" unique_id=1529840706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0.16)
+mesh = SubResource("PhoneShelfMesh")
+
+[node name="Handset" parent="CatalogPhone" unique_id=1037935182 instance=ExtResource("Phone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.16)
+
+[node name="PLACEHOLDER_PunchClock" type="Node3D" parent="." unique_id=580395359]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.87, 1.29, 3.04)
+
+[node name="TimeCardReader" type="MeshInstance3D" parent="PLACEHOLDER_PunchClock" unique_id=723409956]
+mesh = SubResource("TimeCardReaderMesh")
+
+[node name="TimeCardSlot" type="MeshInstance3D" parent="PLACEHOLDER_PunchClock" unique_id=777756090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.105, 0.08)
+mesh = SubResource("TimeCardSlotMesh")
+
+[node name="ClockFace" parent="PLACEHOLDER_PunchClock" unique_id=1143413952 instance=ExtResource("Clock")]
+transform = Transform3D(-0.64, 0, -5.5950576e-08, 0, 0.64, 0, 5.5950576e-08, 0, -0.64, 0, 0.06, 0.095)
+
+[node name="Props" type="Node3D" parent="." unique_id=2142255015]
+unique_name_in_owner = true
+
+[node name="Player" parent="." unique_id=990019283 instance=ExtResource("Player")]
+unique_name_in_owner = true
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -0.15, 0, 0.25)
+scene_allows_sprint = true

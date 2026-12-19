@@ -3,7 +3,7 @@ extends Node
 
 const TITLE: String = "res://src/main.tscn"
 const TEST_ROOM: String = "res://src/world/test_room.tscn"
-const EVENING_STUB: String = "res://src/backroom/evening_stub.tscn"
+const BACKROOM: String = "res://src/world/backroom.tscn"
 const FACILITY_TEST: String = "res://src/world/facility_gravel_hill.tscn"
 const PSX_TEST: String = "res://src/debug/psx_test.tscn"
 const PAUSE_MENU: PackedScene = preload("res://src/ui/pause_menu.tscn")
@@ -49,6 +49,7 @@ func start_run(seed_text: String) -> Error:
 	RunState.items.clear()
 	RunState.boxes.clear()
 	RunState.won_units.clear()
+	RunState.history.clear()
 	Rng.start_run(Rng.make_seed_code() if seed_text.strip_edges().is_empty() else seed_text)
 	return go_to_phase(RunState.Phase.DUSK)
 
@@ -64,7 +65,7 @@ func go_to_phase(phase: RunState.Phase) -> Error:
 				return ERR_UNAVAILABLE
 			_transition(FACILITY_TEST, RunState.Phase.DUSK)
 		RunState.Phase.EVENING:
-			_transition(EVENING_STUB, phase)
+			_transition(BACKROOM, phase)
 		_:
 			return ERR_UNAVAILABLE
 	return OK
