@@ -151,7 +151,9 @@
         "result_seconds",
         "travel_fade_distance",
         "travel_fade_seconds",
-        "caption_seconds"
+        "caption_seconds",
+        "cast_walk_speed",
+        "paddle_bid_seconds"
       ],
       "additionalProperties": false,
       "properties": {
@@ -172,6 +174,14 @@
           "minimum": 0.1
         },
         "caption_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "cast_walk_speed": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "paddle_bid_seconds": {
           "type": "number",
           "minimum": 0.1
         }

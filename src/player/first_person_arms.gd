@@ -2,6 +2,8 @@ class_name FirstPersonArms
 extends CanvasLayer
 ## Composites the Drillimpact rig through a separate camera so world geometry cannot cut through it.
 
+const BID_PADDLE: PackedScene = preload("res://assets/environment/storage_facility/simpleones/SM_SSF_Paddle_A.glb")
+
 const TOOL_MODELS: Array[PackedScene] = [
 	preload("res://assets/props/tools/flashlight.glb"),
 	preload("res://src/player/stethoscope_model.tscn"),
@@ -49,6 +51,15 @@ var _idle_time: float
 var _tools: Dictionary[int, Node3D]
 var _shown_tool: Node3D
 var _tool_mount: BoneAttachment3D
+var paddle_equipped: bool
+var _paddle: Node3D
+var _raise: Tween
+var _paddle_height: float
+var _paddle_elbow: int
+var _paddle_elbow_rest: Quaternion
+var _pose_slot: int
+var _pose_tool: StringName
+var _pose_item: Carryable
 
 @onready var _viewport: SubViewport = %ArmsViewport
 @onready var _image: TextureRect = %ArmsImage
@@ -62,6 +73,7 @@ func _ready() -> void:
 	_animation = root.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	_skeleton = root.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_right_hand = _skeleton.find_bone("hand.R")
+	_paddle_elbow = _skeleton.find_bone("forearm.R")
 	_left_shoulder = _skeleton.find_bone("shoulder.L")
 	for bone_name: StringName in SCANNER_FINGER_ROTATIONS:
 		_scanner_finger_rotations[_skeleton.find_bone(bone_name)] = SCANNER_FINGER_ROTATIONS[bone_name].normalized()
@@ -78,19 +90,56 @@ func _ready() -> void:
 
 
 func set_pose(slot: int, tool: StringName, item: Carryable) -> void:
+	_pose_slot = slot
+	_pose_tool = tool
+	_pose_item = item
+	_refresh_pose()
+
+
+func set_auction_paddle(equipped: bool) -> void:
+	if paddle_equipped == equipped:
+		return
+	paddle_equipped = equipped
+	if _raise != null:
+		_raise.kill()
+		_raise = null
+	_paddle_height = 0.0
+	_refresh_pose()
+
+
+func raise_bid_paddle(seconds: float) -> void:
+	if not paddle_equipped:
+		return
+	if _raise != null:
+		_raise.kill()
+	_raise = create_tween().set_trans(Tween.TRANS_SINE)
+	_raise.tween_property(self, "_paddle_height", 1.0, seconds * 0.29)
+	_raise.tween_interval(seconds * 0.33)
+	_raise.tween_property(self, "_paddle_height", 0.0, seconds * 0.38)
+
+
+func _refresh_pose() -> void:
 	if _animation == null:
 		return
 	if _shown_tool != null:
 		_shown_tool.hide()
 		_shown_tool = null
 	# The stethoscope is carried offscreen outside the workbench scan view.
-	var show_arms: bool = item != null or (not tool.is_empty() and tool != &"stethoscope")
+	var holding_paddle: bool = paddle_equipped and _pose_item == null
+	var show_arms: bool = holding_paddle or _pose_item != null or (not _pose_tool.is_empty() and _pose_tool != &"stethoscope")
 	_image.visible = show_arms and _tool_mount != null
 	_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE if _image.visible else SubViewport.UPDATE_DISABLED
 	if not show_arms:
 		return
-	_apply_arm_pose(slot, item != null)
-	if item == null and _tool_mount != null:
+	if holding_paddle:
+		_apply_arm_pose(1, false)
+		_camera.near = 0.55
+		if _tool_mount != null:
+			_show_paddle()
+		return
+	_apply_arm_pose(_pose_slot, _pose_item != null)
+	if _pose_item == null and _tool_mount != null:
+		var slot: int = _pose_slot
 		_shown_tool = _tools.get(slot)
 		if _shown_tool == null:
 			_shown_tool = TOOL_MODELS[slot].instantiate() as Node3D
@@ -101,6 +150,21 @@ func set_pose(slot: int, tool: StringName, item: Carryable) -> void:
 			PsxMaterializer.new().apply_to(_shown_tool)
 			_tools[slot] = _shown_tool
 		_shown_tool.show()
+
+
+func _show_paddle() -> void:
+	_paddle_elbow_rest = _skeleton.get_bone_pose_rotation(_paddle_elbow)
+	if _paddle == null:
+		_paddle = BID_PADDLE.instantiate() as Node3D
+		_paddle.name = "BidPaddle"
+		_tool_mount.add_child(_paddle)
+		var hand: Basis = _skeleton.global_basis * _skeleton.get_bone_global_pose(_right_hand).basis
+		var upright: Basis = hand.inverse() * _camera.global_basis * Basis(Vector3.FORWARD, -0.15)
+		_paddle.basis = upright.orthonormalized().scaled(Vector3.ONE * 0.74)
+		_paddle.position = Vector3(-0.008, 0.071, -0.025) - upright.y * 0.05
+		PsxMaterializer.new().apply_to(_paddle)
+	_shown_tool = _paddle
+	_paddle.show()
 
 
 func _apply_arm_pose(slot: int, box_held: bool) -> void:
@@ -140,7 +204,12 @@ func sway(delta: float, turn: Vector2, bob: float) -> void:
 	if _tool_mount == null:
 		return
 	_idle_time += delta
-	_rig.position = _rig_origin + Vector3(turn.x * 0.09, bob - turn.y * 0.09 + sin(_idle_time * 2.0) * 0.007, 0.0)
+	if _shown_tool == _paddle and _paddle != null:
+		var bend: Quaternion = Quaternion(Vector3.RIGHT, -0.12 * _paddle_height)
+		_skeleton.set_bone_pose_rotation(_paddle_elbow, _paddle_elbow_rest * bend)
+	var lift: Vector3 = Vector3(-0.02, 0.22, -0.05) * _paddle_height
+	var rest: Vector3 = Vector3(0.11, -0.07, -0.10) if paddle_equipped else Vector3.ZERO
+	_rig.position = _rig_origin + rest + lift + Vector3(turn.x * 0.09, bob - turn.y * 0.09 + sin(_idle_time * 2.0) * 0.007, 0.0)
 
 
 func _resize() -> void:

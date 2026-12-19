@@ -42,6 +42,8 @@
     "result_seconds": 2.5,
     "travel_fade_distance": 15,
     "travel_fade_seconds": 1.0,
-    "caption_seconds": 1.75
+    "caption_seconds": 1.75,
+    "cast_walk_speed": 1.55,
+    "paddle_bid_seconds": 0.68
   }
 }

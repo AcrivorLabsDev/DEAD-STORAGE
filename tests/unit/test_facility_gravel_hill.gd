@@ -193,3 +193,42 @@ func _add_preview(tree: SceneTree) -> FacilityGravelHill:
 	var preview: FacilityGravelHill = scene.instantiate() as FacilityGravelHill
 	tree.root.add_child(preview)
 	return preview
+
+
+func test_cast_walks_to_inspect_outside_the_player_strip_then_returns() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var previous_phase: RunState.Phase = RunState.phase
+	var previous_seed: String = RunState.seed_code
+	var previous_cash: int = RunState.cash
+	var preview: FacilityGravelHill = _add_preview(tree)
+	preview.set_physics_process(false)
+	var bay: GravelHillBay = preview.auction_bays[0]
+	var duke: AuctionRival = preview._rivals[&"duke"]
+	var start: Vector3 = duke.global_position
+	await tree.create_timer(0.24).timeout
+	var rig: Skeleton3D = duke.skeleton
+	var upper: Vector3 = rig.get_bone_global_pose(duke.bone("RightArm")).origin
+	var elbow: Vector3 = rig.get_bone_global_pose(duke.bone("RightForeArm")).origin
+	assert_true(absf((elbow - upper).normalized().z) < 0.30)
+
+	preview._start_peek()
+	await tree.create_timer(0.18).timeout
+	assert_eq(duke._animation.current_animation, &"walk")
+	assert_true(duke.global_position.distance_to(start) > 0.12)
+	for sample: int in 10:
+		for actor: AuctionRival in preview._rivals.values():
+			var local: Vector3 = bay.to_local(actor.global_position)
+			var back: float = bay.door_front() + float(preview._timing["door_sequence"]["peek_strip_depth"])
+			assert_true(local.x < -0.07 or local.x > 3.07 or local.z > back + 0.30)
+		await tree.create_timer(0.1).timeout
+	assert_eq(duke._animation.current_animation, &"idle")
+	assert_true(duke.global_position.distance_to(start) > 0.8)
+
+	preview._finish_peek()
+	await tree.create_timer(1.23).timeout
+	assert_true(duke.global_position.is_equal_approx(start))
+	assert_true(preview._auction.active)
+	preview.free()
+	RunState.phase = previous_phase
+	RunState.cash = previous_cash
+	Rng.start_run(previous_seed)

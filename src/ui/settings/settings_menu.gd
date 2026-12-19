@@ -90,6 +90,8 @@ func _select(section: String) -> void:
 			first = row_control
 		if section == "video" and key == "brightness":
 			_add_calibration()
+		elif section == "accessibility" and key == "psx_intensity":
+			_add_psx_preview()
 	if section == "controls":
 		var bindings: BindingsTable = BindingsTable.new()
 		bindings.editable = true
@@ -162,6 +164,22 @@ func _add_calibration() -> void:
 	_calibration.set_shader_parameter(&"brightness", float(Settings.preference("video", "brightness")) / 50.0)
 	sample.material = _calibration
 	_rows.add_child(sample)
+
+
+func _add_psx_preview() -> void:
+	var presentation: GamePresentation = get_tree().current_scene as GamePresentation
+	if presentation != null:
+		var preview: TextureRect = TextureRect.new()
+		preview.accessibility_name = tr("UI_PSX_PREVIEW")
+		preview.texture = presentation.world_preview_texture()
+		preview.texture_filter = TEXTURE_FILTER_NEAREST
+		preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		preview.custom_minimum_size.y = 185.0
+		preview.mouse_filter = MOUSE_FILTER_IGNORE
+		_rows.add_child(preview)
+	var help: Label = make_label("UI_PSX_RESOLUTION_HELP", _rows)
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _format_choice(option: Variant) -> String:

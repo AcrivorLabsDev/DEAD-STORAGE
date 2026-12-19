@@ -2,6 +2,7 @@ keys,en
 TITLE_NAME,DEAD STORAGE
 DEBUG_TITLE,Debug
 DEBUG_FPS,FPS · %d
+DEBUG_FPS_DISPLAY,FPS · %d   Display · %.0f Hz
 DEBUG_DRAWS,Draw calls · %d
 DEBUG_SEED,Seed · %s
 DEBUG_NO_SEED,None
@@ -107,6 +108,8 @@ SETTING_SUBTITLES,Subtitles
 SETTING_SUBTITLE_SIZE,Subtitle size
 SETTING_SUBTITLE_OPACITY,Subtitle background opacity
 SETTING_PSX_INTENSITY,PS1 effects intensity
+UI_PSX_PREVIEW,Live PS1 effects preview
+UI_PSX_RESOLUTION_HELP,Change pixel size under Video → Internal resolution.
 SETTING_REDUCE_FLASHING,Reduce flashing lights
 SETTING_HIGH_CONTRAST_PROMPTS,High-contrast prompts
 SETTING_INTERACTION_MODE,Interact

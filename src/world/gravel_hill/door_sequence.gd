@@ -8,27 +8,30 @@ const AUCTIONEER: PackedScene = preload("res://assets/characters/rivals/elbolill
 const CUTTERS: PackedScene = preload("res://assets/props/tools/low_poly_psx_bolt_cutters.glb")
 const OPEN_SOUND: StringName = &"sfx/facility/door_rollup_open"
 const SLAM_SOUND: StringName = &"sfx/facility/door_rollup_slam"
+const CLEAR_CURTAIN_STEP: Vector3 = Vector3(1.33, 0.0, 0.90)
 
 var _tween: Tween
 var _bay: GravelHillBay
 var _player: StoragePlayer
-var _actor: Node3D
+var _actor: AuctionActorRig
 var _cutters: Node3D
 var _clipboard: Node3D
 var _skeleton: Skeleton3D
-var _leg_bones: Array[int] = []
-var _leg_rest: Array[Quaternion] = []
 var _arm_bones: Array[int] = []
 var _arm_rest: Array[Quaternion] = []
 var _timing: Dictionary
-var _facing_player: bool
+var _arrival: Tween
+var _staged: bool
 
 
 func _ready() -> void:
-	_actor = AUCTIONEER.instantiate() as Node3D
+	_actor = AuctionActorRig.new()
+	_actor.name = "Auctioneer"
 	add_child(_actor)
-	_skeleton = _actor.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	_cache_bones(["LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"], _leg_bones, _leg_rest)
+	var source: Node3D = AuctionActorRig.MOTION_SOURCE.instantiate() as Node3D
+	_actor.setup(AUCTIONEER, source)
+	source.free()
+	_skeleton = _actor.skeleton
 	_cache_bones(["LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand"], _arm_bones, _arm_rest)
 	_make_clipboard()
 	_cutters = CUTTERS.instantiate() as Node3D
@@ -39,25 +42,43 @@ func _ready() -> void:
 	_actor.hide()
 
 
-func stage(bay: GravelHillBay, player: StoragePlayer) -> void:
+func stage(bay: GravelHillBay, player: StoragePlayer, speed: float) -> void:
 	cancel()
 	_bay = bay
 	_player = player
-	_actor.global_position = _cut_position() + Vector3(0.92, 0.0, 1.16)
+	var spot: Vector3 = _cut_position() + Vector3(0.92, 0.0, 1.16)
+	var offset: Vector3 = spot - _actor.global_position
 	_actor.show()
 	_clipboard.show()
-	_facing_player = true
-	_face_player(1.0)
+	if _staged and offset.length() > 0.16 and offset.length() < 5.0:
+		_actor.face_direction(offset)
+		_actor.walk(speed)
+		_arrival = create_tween()
+		_arrival.tween_property(_actor, "global_position", spot, offset.length() / speed)
+		_arrival.tween_callback(_finish_arrival)
+	else:
+		_actor.global_position = spot
+		_actor.reset_physics_interpolation()
+		_finish_arrival()
+	_staged = true
+
+
+func _finish_arrival() -> void:
+	_actor.stand()
+	_face_auction_ring()
 
 
 func begin(timing: Dictionary) -> void:
 	_timing = timing
-	_facing_player = false
+	if _arrival != null:
+		_arrival.kill()
+		_arrival = null
 	_clipboard.hide()
 	var lock_point: Vector3 = _bay.lock_position()
 	var stop: Vector3 = _cut_position()
 	var start: Vector3 = _actor.global_position
-	_face_direction(stop - start)
+	_actor.face_direction(stop - start)
+	_actor.walk(maxf(0.1, start.distance_to(stop) / float(_timing["walk_seconds"])))
 	_cutters.global_position = lock_point + Vector3(0.0, 0.015, 0.44)
 
 	_tween = create_tween()
@@ -70,12 +91,16 @@ func begin(timing: Dictionary) -> void:
 	_tween.parallel().tween_property(_bay.lock, "rotation_degrees:z", -67.0, float(_timing["drop_seconds"]))
 	_tween.tween_callback(_begin_roll)
 	_bay.roll_up(_tween, float(_timing["open_seconds"]))
-	_tween.parallel().tween_method(_walk.bind(stop, stop + Vector3(1.33, 0.0, 0.29)), 0.0, 1.0, float(_timing["open_seconds"]))
+	_tween.parallel().tween_method(_walk.bind(stop, stop + CLEAR_CURTAIN_STEP), 0.0, 1.0, float(_timing["open_seconds"]))
 	_tween.tween_callback(_complete_roll)
 
 
 func cancel() -> void:
-	_facing_player = false
+	if _arrival != null:
+		_arrival.kill()
+		_arrival = null
+	_actor.hands_overridden = false
+	_actor.stand()
 	if _tween != null:
 		_tween.kill()
 		_tween = null
@@ -88,19 +113,23 @@ func cancel() -> void:
 	_cutters.hide()
 
 
-func _process(delta: float) -> void:
-	if _facing_player:
-		_face_player(1.0 - exp(-8.0 * delta))
-
-
 func actor() -> Node3D:
 	return _actor
 
 
+func face_auction() -> void:
+	_face_auction_ring()
+
+
 func _complete_roll() -> void:
 	_clipboard.show()
-	_facing_player = true
+	_actor.stand()
+	_actor.face_direction(_bay.to_global(Vector3(0.95, 0.0, -1.25)) - _actor.global_position)
 	opened.emit()
+
+
+func _face_auction_ring() -> void:
+	_actor.face_direction(_bay.to_global(Vector3(1.5, 0.0, 4.0)) - _actor.global_position)
 
 
 func _make_clipboard() -> void:
@@ -135,16 +164,6 @@ func _cut_position() -> Vector3:
 	return Vector3(point.x + 0.21, 0.04, point.z + 0.94)
 
 
-func _face_direction(direction: Vector3) -> void:
-	_actor.rotation.y = atan2(-direction.z, direction.x)
-
-
-func _face_player(weight: float) -> void:
-	var direction: Vector3 = _player.global_position - _actor.global_position
-	if Vector2(direction.x, direction.z).length_squared() > 0.01:
-		_actor.rotation.y = lerp_angle(_actor.rotation.y, atan2(-direction.z, direction.x), weight)
-
-
 func _cache_bones(suffixes: Array[String], bones: Array[int], rests: Array[Quaternion]) -> void:
 	for suffix: String in suffixes:
 		for index: int in _skeleton.get_bone_count():
@@ -155,19 +174,13 @@ func _cache_bones(suffixes: Array[String], bones: Array[int], rests: Array[Quate
 
 
 func _walk(weight: float, start: Vector3, stop: Vector3) -> void:
-	var stride: float = sin(weight * TAU * 2.0)
-	_actor.global_position = start.lerp(stop, weight) + Vector3.UP * absf(stride) * 0.034
-	for index: int in _leg_bones.size():
-		var angle: float = stride * (0.33 if index % 2 == 0 else -0.33)
-		if index >= 2:
-			angle = maxf(angle, 0.0)
-		var bone: int = _leg_bones[index]
-		var axis: Vector3 = (_skeleton.get_bone_global_rest(bone).basis.inverse() * Vector3.BACK).normalized()
-		_skeleton.set_bone_pose_rotation(bone, _leg_rest[index] * Quaternion(axis, angle))
+	_actor.global_position = start.lerp(stop, weight)
 
 
 func _raise_cutters() -> void:
+	_actor.stand()
 	_actor.rotation.y = deg_to_rad(102.0)
+	_actor.hands_overridden = true
 	_cutters.show()
 
 
@@ -210,6 +223,7 @@ func _aim_bone(bone: int, child: int, target: Vector3) -> void:
 func _release_lock() -> void:
 	Audio.play_cued(&"sfx/facility/bolt_cutters_cut", &"SUBTITLE_BOLT_CUT", _bay.lock)
 	_cutters.hide()
+	_actor.hands_overridden = false
 	for index: int in _arm_bones.size():
 		_skeleton.set_bone_pose_rotation(_arm_bones[index], _arm_rest[index])
 
@@ -217,5 +231,6 @@ func _release_lock() -> void:
 func _begin_roll() -> void:
 	Audio.play_cued(&"sfx/facility/padlock_drop", &"SUBTITLE_PADLOCK_DROP", _bay.lock)
 	Audio.play_cued(OPEN_SOUND if Audio.has_sound(OPEN_SOUND) else SLAM_SOUND, &"SUBTITLE_ROLLUP", _bay.threshold, float(_timing["open_seconds"]))
-	_face_direction(Vector3(1.33, 0.0, 0.29))
+	_actor.face_direction(CLEAR_CURTAIN_STEP)
+	_actor.walk(CLEAR_CURTAIN_STEP.length() / float(_timing["open_seconds"]))
 	_player.shake(0.016, float(_timing["open_seconds"]))

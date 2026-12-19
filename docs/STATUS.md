@@ -11,12 +11,17 @@ Last updated December 18, 2026 (local)
 - Approach the auctioneer and move up to the door. The 15 s peek leads directly into
   bidding. Press Space or A to bid. Hold P or D-pad Up for 0.5 s to pass.
 - The HUD shows the current price, high bidder, next bid, your cash and the auctioneer's call.
-  Rival bids raise a paddle and show a bark subtitle. The door closes with a tagged lock.
+  The player holds a paddle while bidding and raises it on an accepted bid. Rival bids raise
+  their paddles and show a bark subtitle. The door closes with a tagged lock.
   The next lot is walkable, with a fade for distances over 15 m. The final sale fades to Evening.
+- During the peek the rivals walk to the bay edges and behind the player strip. They look in
+  with the auctioneer and return to their bidding spots when the timer ends.
+- Accessibility shows a live PS1 effects preview. Video → Internal resolution controls pixel
+  size. F1 displays FPS alongside the detected display refresh rate.
 - Playtest copy is in for all fifteen rival barks, six tenant names and the lot-sheet note.
 - F1 has set cash, rival valuations, force rival win and skip to sold, alongside M03's lot
   controls. F9 hides overlays and F10 captures a 1920 × 1080 frame.
-- Godot 4.8 Linux checks passed with 75 tests, including a three-lot run into Evening.
+- Godot 4.8 Linux checks passed with 77 tests, including the peek clearance and a three-lot run into Evening.
   The 1,000-seed rival suites measured Duke's fold point at 62.59% of valuation and showed
   his advance tell in 903 of 1,000 folds. HUD review is at 1280 × 800 and 720p. The
   1280 × 800 auction sample used 152 world draw calls. Five clean Milestone 1 views are
@@ -54,11 +59,13 @@ Last updated December 18, 2026 (local)
 - Godot AI's editor test command discovers no custom suites. The project checker runs them.
 - F1's collision overlay draws the player capsule around the camera during noclip.
 - Physical controller bidding, Steam Deck, Windows and standalone exports need playtesting.
+- On the X11 setup with 144 Hz and 60 Hz displays, the game measured 60 FPS with VSync and
+  126 FPS with VSync off. The game frame cap was unlimited.
 - The three M02 editor scene saves are backed up on `fix/m02-scene-saves`.
 
 ## Differences from the specs
-- The supplied Quaternius library provides the torso idle. The approved LookAround, Point and
-  Sit gestures are posed on the NPC rigs. The step-back tell is a short movement tween.
+- The cast uses the supplied Quaternius torso idle and retargeted walk with relaxed arms.
+  LookAround, Point, and Sit are posed on the rigs. Duke's step-back uses the walk cycle in reverse.
 - The flashlight equips and switches on when the cut starts. Tool changes remain available.
 - F9 exposes the future Night clock pause state.
 - The 35% cursed rate is measured across one-week runs. The ten-item stub pool can run out

@@ -2,9 +2,8 @@ class_name FacilityGravelHill
 extends GamePresentation
 ## Stages each Gravel Hill lot from the door peek through its auction result.
 
-const RIVAL_MOTION: PackedScene = preload("res://assets/animations/quaternius_ual2/UAL2_Standard.glb")
 const RIVAL_SPOTS: Array[Vector3] = [
-	Vector3(-1.20, 0.03, 1.30), Vector3(0.03, 0.03, 1.10), Vector3(4.55, 0.03, 1.38),
+	Vector3(-1.46, 0.03, 1.35), Vector3(-0.13, 0.03, 1.78), Vector3(4.55, 0.03, 1.38),
 ]
 
 signal peek_finished(unit: UnitData)
@@ -198,7 +197,7 @@ func _open_current() -> void:
 	_update_details()
 	_player.set_noclip(false)
 	_awaiting_approach = true
-	_door.stage(bay, _player)
+	_door.stage(bay, _player, _auction_timing["cast_walk_speed"])
 	_auction.stage(unit, StringName("%d-%d-gravel_hill-%02d" % [_week, _day, bay.get_index() + 1]))
 	_stage_cast(bay)
 	_auction_hud.travel_to(bay.get_index() + 1)
@@ -216,8 +215,7 @@ func _start_peek() -> void:
 	_clock.start(float(_timing["peek_seconds"]))
 	_update_timer()
 	_timer_label.show()
-	for brain: RivalBrain in _auction.brains:
-		_rivals[brain.id].tell(brain.take_peek_tell())
+	_move_cast_to_peek(auction_bays[_index])
 
 
 func _finish_peek() -> void:
@@ -225,6 +223,8 @@ func _finish_peek() -> void:
 	_timer_label.hide()
 	_release_strip()
 	_lot_sheet.hide()
+	_stage_cast(auction_bays[_index])
+	_door.face_auction()
 	peek_finished.emit(units[_index])
 
 
@@ -259,6 +259,7 @@ func _strip_wall(center: Vector3, extent: Vector3) -> void:
 
 
 func _clear_peek() -> void:
+	_player.set_auction_paddle(false)
 	_auction.cancel()
 	_reset_pass()
 	_clock.stop()
@@ -392,6 +393,7 @@ func _can_change_unit() -> bool:
 
 
 func _on_peek_finished(_unit: UnitData) -> void:
+	_player.set_auction_paddle(true)
 	_auction.open_bidding()
 	_refresh_auction_hud()
 
@@ -418,13 +420,15 @@ func _reset_pass() -> void:
 
 
 func _build_cast() -> void:
-	var source: Node3D = RIVAL_MOTION.instantiate() as Node3D
+	var source: Node3D = AuctionActorRig.MOTION_SOURCE.instantiate() as Node3D
 	for id: StringName in _auction.profiles:
 		var actor: AuctionRival = AuctionRival.new()
 		actor.name = String(id).capitalize()
 		_world_art.add_child(actor)
 		var scene: PackedScene = load(_auction.profiles[id]["model_path"]) as PackedScene
-		actor.setup(scene, source, id == &"hollis")
+		actor.setup(scene, source)
+		actor.stride_phase = float(_rivals.size()) * 0.27
+		actor.equip_paddle(id == &"hollis")
 		actor.hide()
 		_materializer.apply_to(actor)
 		_rivals[id] = actor
@@ -434,15 +438,36 @@ func _build_cast() -> void:
 func _stage_cast(bay: GravelHillBay) -> void:
 	var index: int = 0
 	for id: StringName in _rivals:
-		_rivals[id].stage(bay.to_global(RIVAL_SPOTS[index]), bay.threshold.global_position, id in _seated_rivals)
+		_rivals[id].stage(bay.to_global(RIVAL_SPOTS[index]), bay.threshold.global_position, _auction_timing["cast_walk_speed"], id in _seated_rivals)
 		index += 1
+
+
+func _move_cast_to_peek(bay: GravelHillBay) -> void:
+	var front: float = bay.door_front()
+	var back: float = front + float(_timing["door_sequence"]["peek_strip_depth"])
+	# Both flank routes stay outside the player-only strip. The middle bidder
+	# stops behind its rear barrier, leaving room for shoulders and paddles.
+	var spots: Array[Vector3] = [
+		Vector3(-0.52, 0.03, front + 0.68),
+		Vector3(0.76, 0.03, back + 0.58),
+		Vector3(3.54, 0.03, maxf(front + 0.96, 1.37)),
+	]
+	var sightlines: Array[Vector3] = [
+		Vector3(2.10, 0.03, -1.22), Vector3(1.63, 0.03, -1.22), Vector3(0.84, 0.03, -1.22),
+	]
+	for index: int in _auction.brains.size():
+		var brain: RivalBrain = _auction.brains[index]
+		_rivals[brain.id].move_to(bay.to_global(spots[index]), bay.to_global(sightlines[index]),
+			_auction_timing["cast_walk_speed"], brain.take_peek_tell())
 
 
 func _play_auction_event(event: Dictionary) -> void:
 	var bidder: StringName = event.get("bidder_id", &"")
 	match int(event["type"]):
 		AuctionModel.Event.BID_PLACED:
-			if _rivals.has(bidder):
+			if bidder == AuctionModel.PLAYER_ID:
+				_player.raise_bid_paddle(_auction_timing["paddle_bid_seconds"])
+			elif _rivals.has(bidder):
 				_play_bark(bidder, false)
 		AuctionModel.Event.TELL:
 			var tell: StringName = event["tell"]
@@ -476,6 +501,7 @@ func _play_bark(id: StringName, won: bool) -> void:
 
 
 func _on_lot_settled(winner: StringName, price: int) -> void:
+	_player.set_auction_paddle(false)
 	_reset_pass()
 	var tag: String = ""
 	if winner != &"":

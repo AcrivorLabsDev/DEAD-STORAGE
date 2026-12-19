@@ -192,3 +192,10 @@
 ## December 18, 2026 — M04 playtest copy
 
 - Wrote four bid lines and a win line per rival, six tenant names and the lot-sheet note.
+
+## December 18, 2026 — M04 paddle, peek choreography and display playtest fixes
+
+- Added the first-person paddle and a raise animation on accepted bids.
+- Relaxed the cast's shoulders and retargeted the Quaternius walk. Rivals approach the open
+  bay outside the player strip, then walk back to bid. The auctioneer looks into the bay.
+- Added a live PS1 preview in Accessibility and the display's reported refresh rate to F1.

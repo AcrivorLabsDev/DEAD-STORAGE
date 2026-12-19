@@ -29,13 +29,18 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 	var first_unit: UnitData = facility.units[0]
 
 	_start_bidding(facility)
+	var arms: FirstPersonArms = facility._player._view_model
+	assert_true(arms.paddle_equipped)
 	var bid: InputEventAction = _action(&"bid")
 	facility._input(bid)
 	var model: AuctionModel = facility._auction.model
 	assert_eq(model.high_bidder, AuctionModel.PLAYER_ID)
 	var first_offer: int = model.price
+	var first_raise: Tween = arms._raise
+	assert_true(first_raise != null)
 	facility._input(bid)
 	assert_eq(model.price, first_offer)
+	assert_eq(arms._raise, first_raise)
 	while not model.is_finished():
 		facility._auction.advance(0.1)
 		if not model.is_finished() and model.high_bidder != AuctionModel.PLAYER_ID:
@@ -46,6 +51,7 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 		assert_eq(wins[0]["price"], model.price)
 		assert_true(String(wins[0]["id"]).ends_with("01"))
 	assert_eq(RunState.won_units, [first_unit])
+	assert_false(arms.paddle_equipped)
 	var after_win: int = RunState.cash
 	assert_eq(after_win, 2000 - model.price)
 	facility._process(3.0)

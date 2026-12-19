@@ -321,6 +321,14 @@ func equip_lit_flashlight() -> void:
 	_select_tool(0)
 
 
+func set_auction_paddle(equipped: bool) -> void:
+	_view_model.set_auction_paddle(equipped)
+
+
+func raise_bid_paddle(seconds: float) -> void:
+	_view_model.raise_bid_paddle(seconds)
+
+
 func _select_tool(slot: int) -> void:
 	_tool_slot = slot
 	_update_equipment()
