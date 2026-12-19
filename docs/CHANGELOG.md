@@ -208,3 +208,9 @@
   and beam state return after settlement.
 - Planted the cast's supporting feet through each step and moved the rivals behind the player
   strip with sightlines through the doorway.
+
+## December 18, 2026 — M04 stride and clipboard follow-up
+
+- Increased the cast's step length and adjusted hip height to keep the longer steps planted.
+- Corrected the direction of the finger curl on all three paddles and aligned the handles
+  with the palms. Posed the auctioneer's clipboard in his left hand at waist height.

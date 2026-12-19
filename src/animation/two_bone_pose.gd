@@ -23,6 +23,10 @@ func _init(rig: Skeleton3D, first: int, second: int, end: int) -> void:
 	_second_length = rig.get_bone_rest(end).origin.length()
 
 
+func reach_length() -> float:
+	return _first_length + _second_length
+
+
 func reach(target: Vector3, bend_toward: Vector3) -> void:
 	_rig.set_bone_pose_rotation(_first, _first_rest)
 	_rig.set_bone_pose_rotation(_second, _second_rest)

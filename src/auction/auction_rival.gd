@@ -24,14 +24,13 @@ func equip_paddle(cooler: bool) -> void:
 	skeleton.add_child(hand)
 	var paddle: Node3D = PADDLE.instantiate() as Node3D
 	paddle.name = "Paddle"
-	var knuckle: Vector3 = skeleton.get_bone_rest(bone("RightHandIndex1")).origin
+	var grip: AuctionHandGrip = AuctionHandGrip.new(skeleton, wrist, 1.0)
 	var shaft: Vector3 = Vector3(1.0, 0.26, 0.0).normalized()
-	var palm: Vector3 = Vector3(0.0, knuckle.y + 0.012, -0.022)
 	paddle.scale = Vector3.ONE * 0.72
 	paddle.rotation.z = -atan2(shaft.x, shaft.y)
-	paddle.position = palm - shaft * 0.053
+	paddle.position = grip.palm - shaft * 0.053
 	hand.add_child(paddle)
-	_curl_grip(wrist)
+	grip.curl(1.0)
 	if cooler:
 		_cooler = MeshInstance3D.new()
 		_cooler.name = "PLACEHOLDER_Cooler"
@@ -43,20 +42,6 @@ func equip_paddle(cooler: bool) -> void:
 		material.albedo_color = Color(0.37, 0.40, 0.41)
 		_cooler.material_override = material
 		add_child(_cooler)
-
-
-func _curl_grip(wrist: int) -> void:
-	var width_axis: Vector3 = skeleton.get_bone_global_rest(wrist).basis.x.normalized()
-	var fingers: Array[String] = ["Index", "Middle", "Ring", "Pinky"]
-	var bends: Array[float] = [-0.78, -1.02, -0.38]
-	for finger: String in fingers:
-		for joint: int in bends.size():
-			var index: int = bone("RightHand%s%d" % [finger, joint + 1])
-			if index < 0:
-				continue
-			var parent: Basis = skeleton.get_bone_global_rest(skeleton.get_bone_parent(index)).basis.orthonormalized()
-			var curl: Quaternion = Quaternion((parent.inverse() * width_axis).normalized(), bends[joint])
-			skeleton.set_bone_pose_rotation(index, curl * _rest(index))
 
 
 func stage(spot: Vector3, attention: Vector3, speed: float, spent: bool) -> void:

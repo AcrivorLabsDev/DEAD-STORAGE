@@ -14,13 +14,13 @@ const THIGHS: Array[String] = ["LeftUpLeg", "RightUpLeg"]
 const KNEES: Array[String] = ["LeftLeg", "RightLeg"]
 const FEET: Array[String] = ["LeftFoot", "RightFoot"]
 
-const STEP_LENGTH: float = 0.42
 const STEP_HEIGHT: float = 0.065
 
 var skeleton: Skeleton3D
 var paddle_raise: float
 var head_turn: float
 var hands_overridden: bool
+var left_arm_overridden: bool
 var first_step: int
 
 var _bones: Dictionary[String, int] = {}
@@ -28,6 +28,8 @@ var _relaxed_arms: Array[Quaternion] = []
 var _legs: Array[TwoBonePose] = []
 var _ankles: Array[Transform3D] = []
 var _foot_marks: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _foot_targets: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _step_length: float
 var _hip: int
 var _hip_rest: Vector3
 var _walking: bool
@@ -44,6 +46,7 @@ func setup(model: PackedScene, source: Node3D) -> void:
 	var character: Node3D = model.instantiate() as Node3D
 	add_child(character)
 	skeleton = character.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	_step_length = Data.table("auction")["presentation"]["cast_step_length"]
 	_hip = bone("Hips")
 	_hip_rest = skeleton.get_bone_rest(_hip).origin
 	for side: int in 2:
@@ -77,7 +80,7 @@ func begin_walk(destination: Vector3) -> void:
 	var path: Vector3 = (destination - _walk_start).slide(Vector3.UP)
 	_distance = path.length()
 	_path_axis = path.normalized()
-	_steps = maxi(2, roundi(_distance / STEP_LENGTH) + 1)
+	_steps = maxi(2, roundi(_distance / _step_length) + 1)
 	for side: int in 2:
 		_foot_marks[side] = skeleton.to_global(_ankles[side].origin)
 	_walking = true
@@ -93,7 +96,8 @@ func advance_walk(weight: float) -> void:
 	var spacing: float = _distance / (_steps - 1)
 	var edge: float = smoothstep(0.0, 0.65, minf(phase, _steps - phase))
 	_swing = sin(phase * PI) * (-1.0 if first_step == 0 else 1.0) * edge
-	skeleton.set_bone_pose_position(_hip, _hip_rest + Vector3.DOWN * edge * (0.031 + 0.014 * sin(step_time * PI)))
+	skeleton.set_bone_pose_position(_hip, _hip_rest)
+	var hip_drop: float = edge * (0.031 + 0.014 * sin(step_time * PI))
 	for side: int in 2:
 		var progress: float = minf(step * spacing, _distance)
 		var lift: float = 0.0
@@ -104,7 +108,16 @@ func advance_walk(weight: float) -> void:
 		# During stance this mark is constant in world space, even as the actor travels.
 		var ankle_y: float = global_position.y - _walk_start.y + lift
 		var target: Vector3 = _foot_marks[side] + _path_axis * progress + Vector3.UP * ankle_y
-		_legs[side].reach(skeleton.to_local(target), Vector3.RIGHT)
+		_foot_targets[side] = skeleton.to_local(target)
+		var thigh: Vector3 = skeleton.get_bone_global_pose(bone(THIGHS[side])).origin
+		var offset: Vector3 = thigh - _foot_targets[side]
+		var reach: float = _legs[side].reach_length() - 0.001
+		var vertical_reach: float = sqrt(maxf(0.0, reach * reach - offset.slide(Vector3.UP).length_squared()))
+		# Lower the pelvis only as far as the longer stride needs to reach.
+		hip_drop = maxf(hip_drop, offset.y - vertical_reach)
+	skeleton.set_bone_pose_position(_hip, _hip_rest + Vector3.DOWN * hip_drop)
+	for side: int in 2:
+		_legs[side].reach(_foot_targets[side], Vector3.RIGHT)
 		_legs[side].orient_end(_ankles[side].basis)
 
 
@@ -144,6 +157,8 @@ func _process(delta: float) -> void:
 
 func _update_arms() -> void:
 	for side: int in 2:
+		if side == 0 and left_arm_overridden:
+			continue
 		var upper: int = bone(ARMS[side])
 		var elbow: int = bone(ELBOWS[side])
 		var swing_angle: float = _swing * (0.23 if side == 0 else -0.13)

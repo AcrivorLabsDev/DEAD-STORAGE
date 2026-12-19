@@ -9,6 +9,8 @@ const CUTTERS: PackedScene = preload("res://assets/props/tools/low_poly_psx_bolt
 const OPEN_SOUND: StringName = &"sfx/facility/door_rollup_open"
 const SLAM_SOUND: StringName = &"sfx/facility/door_rollup_slam"
 const CLEAR_CURTAIN_STEP: Vector3 = Vector3(1.33, 0.0, 0.90)
+const CLIPBOARD_CONTACT: Vector3 = Vector3(-0.108, -0.067, -0.007)
+const CLIPBOARD_HOLD: Vector3 = Vector3(0.33, -0.29, -0.012)
 
 var _tween: Tween
 var _bay: GravelHillBay
@@ -16,6 +18,9 @@ var _player: StoragePlayer
 var _actor: AuctionActorRig
 var _cutters: Node3D
 var _clipboard: Node3D
+var _clipboard_arm: TwoBonePose
+var _clipboard_hand: AuctionHandGrip
+var _clipboard_wrist_basis: Basis
 var _skeleton: Skeleton3D
 var _arm_bones: Array[int] = []
 var _arm_rest: Array[Quaternion] = []
@@ -49,7 +54,7 @@ func stage(bay: GravelHillBay, player: StoragePlayer, speed: float) -> void:
 	var spot: Vector3 = _cut_position() + Vector3(0.92, 0.0, 1.16)
 	var offset: Vector3 = spot - _actor.global_position
 	_actor.show()
-	_clipboard.show()
+	_set_clipboard(true)
 	if _staged and offset.length() > 0.16 and offset.length() < 5.0:
 		_actor.face_direction(offset)
 		_actor.begin_walk(spot)
@@ -73,7 +78,7 @@ func begin(timing: Dictionary) -> void:
 	if _arrival != null:
 		_arrival.kill()
 		_arrival = null
-	_clipboard.hide()
+	_set_clipboard(false)
 	var lock_point: Vector3 = _bay.lock_position()
 	var stop: Vector3 = _cut_position()
 	var start: Vector3 = _actor.global_position
@@ -96,6 +101,7 @@ func begin(timing: Dictionary) -> void:
 
 
 func cancel() -> void:
+	_set_clipboard(false)
 	if _arrival != null:
 		_arrival.kill()
 		_arrival = null
@@ -122,7 +128,7 @@ func face_auction() -> void:
 
 
 func _complete_roll() -> void:
-	_clipboard.show()
+	_set_clipboard(true)
 	_actor.stand()
 	_actor.face_direction(_bay.to_global(Vector3(0.95, 0.0, -1.25)) - _actor.global_position)
 	opened.emit()
@@ -139,11 +145,40 @@ func _make_clipboard() -> void:
 	_clipboard = Node3D.new()
 	_clipboard.name = "Clipboard"
 	mount.add_child(_clipboard)
-	_clipboard.position = Vector3(0.0, 0.06, 0.095)
-	_clipboard.rotation_degrees.x = -12.0
+	_clipboard_arm = TwoBonePose.new(_skeleton, _arm_bones[0], _arm_bones[1], _arm_bones[2])
+	_clipboard_hand = AuctionHandGrip.new(_skeleton, _arm_bones[2], -1.0)
+	var span: Vector3 = Vector3.BACK
+	var length: Vector3 = Vector3(1.0, 0.12, 0.0).normalized()
+	var paper_normal: Vector3 = span.cross(length)
+	var board_basis: Basis = Basis(span, length, paper_normal)
+	_clipboard_wrist_basis = Basis(-length, span, paper_normal)
+	_clipboard.basis = _clipboard_wrist_basis.inverse() * board_basis
+	_clipboard.position = _clipboard_hand.palm - _clipboard.basis * CLIPBOARD_CONTACT
 	_board_layer("Board", Vector3(0.22, 0.30, 0.014), Vector3.ZERO, Color("#60472d"))
 	_board_layer("Paper", Vector3(0.187, 0.263, 0.003), Vector3(0.0, 0.0, 0.01), Color("#c7b994"))
 	_board_layer("Clip", Vector3(0.086, 0.031, 0.018), Vector3(0.0, 0.132, 0.012), Color("#464849"))
+
+
+func _set_clipboard(shown: bool) -> void:
+	_clipboard.visible = shown
+	_actor.left_arm_overridden = shown
+	if shown:
+		_clipboard_hand.curl(0.57)
+		_pose_clipboard()
+	else:
+		_clipboard_hand.reset()
+		_skeleton.set_bone_pose_rotation(_arm_bones[2], _arm_rest[2])
+
+
+func _process(_delta: float) -> void:
+	if _clipboard.visible:
+		_pose_clipboard()
+
+
+func _pose_clipboard() -> void:
+	var shoulder: Vector3 = _skeleton.get_bone_global_pose(_arm_bones[0]).origin
+	_clipboard_arm.reach(shoulder + CLIPBOARD_HOLD, Vector3(0.0, -1.0, -0.30))
+	_clipboard_arm.orient_end(_clipboard_wrist_basis)
 
 
 func _board_layer(layer_name: String, size: Vector3, offset: Vector3, color: Color) -> void:

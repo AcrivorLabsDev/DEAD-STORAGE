@@ -153,6 +153,7 @@
         "travel_fade_seconds",
         "caption_seconds",
         "cast_walk_speed",
+        "cast_step_length",
         "paddle_bid_seconds"
       ],
       "additionalProperties": false,
@@ -180,6 +181,11 @@
         "cast_walk_speed": {
           "type": "number",
           "minimum": 0.1
+        },
+        "cast_step_length": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.75
         },
         "paddle_bid_seconds": {
           "type": "number",

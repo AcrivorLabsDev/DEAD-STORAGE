@@ -17,13 +17,15 @@ Last updated December 18, 2026 (local)
   The next lot is walkable, with a fade for distances over 15 m. The final sale fades to Evening.
 - During the peek the rivals walk to staggered marks behind the player strip, with sightlines
   through the open door. They look in with the auctioneer and return when the timer ends.
+- The cast takes longer planted steps. The auctioneer carries the clipboard at waist height
+  and sets it aside for the lock cut.
 - Accessibility shows a live PS1 effects preview. Video → Internal resolution controls pixel
   size. F1 displays FPS alongside the detected display refresh rate.
 - Playtest copy is in for all fifteen rival barks, six tenant names and the lot-sheet note.
 - F1 has set cash, rival valuations, force rival win and skip to sold, alongside M03's lot
   controls. F9 hides overlays and F10 captures a 1920 × 1080 frame.
-- Godot 4.8 Linux checks passed with 77 tests, including peek clearance, planted steps,
-  the bidding equipment lock and a three-lot run into Evening.
+- Godot 4.8 Linux checks passed with 78 tests, including peek clearance, planted steps,
+  prop grips, the bidding equipment lock and a three-lot run into Evening.
   The 1,000-seed rival suites measured Duke's fold point at 62.59% of valuation and showed
   his advance tell in 903 of 1,000 folds. HUD review is at 1280 × 800 and 720p. The
   1280 × 800 auction sample used 152 world draw calls. Five clean Milestone 1 views are
