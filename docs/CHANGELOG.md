@@ -221,3 +221,8 @@
   the first scheduled bay, facing its entrance.
 - Set the auctioneer's clipboard on his open palm so the fingers rest under the board.
 - Used a shared blank, off-white paddle for the player and all rivals.
+
+## December 18, 2026 — M04 paddle material follow-up
+
+- Brought back the stock wood handle and purple rim on the player and rival paddles. Covered
+  the printed number with the atlas's blank face color and softened the finish.

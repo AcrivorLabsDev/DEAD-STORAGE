@@ -1,16 +1,9 @@
 [gd_scene format=3 uid="uid://crjllvlp11mbo"]
 
 [ext_resource type="PackedScene" uid="uid://5yfjm6inqyje" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Paddle_A.glb" id="1_paddle"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0p871"]
-albedo_color = Color(0.94, 0.93, 0.9, 1)
-roughness = 0.9
+[ext_resource type="Script" uid="uid://cewy3c2mosf4" path="res://src/auction/bid_paddle.gd" id="2_finish"]
 
 [node name="BidPaddle" type="Node3D" unique_id=1567003978]
+script = ExtResource("2_finish")
 
 [node name="Model" parent="." unique_id=478418251 instance=ExtResource("1_paddle")]
-
-[node name="SM_SSF_Paddle_A" parent="Model" index="0" unique_id=39168764]
-material_override = SubResource("StandardMaterial3D_0p871")
-
-[editable path="Model"]

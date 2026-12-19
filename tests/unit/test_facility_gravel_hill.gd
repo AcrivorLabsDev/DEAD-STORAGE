@@ -301,11 +301,24 @@ func test_cast_holds_props_against_the_palms() -> void:
 	Rng.start_run(previous_seed)
 
 
-func test_player_and_rivals_share_a_blank_paddle() -> void:
+func test_player_and_rivals_share_a_paddle_with_the_number_covered() -> void:
 	assert_eq(FirstPersonArms.BID_PADDLE, AuctionRival.PADDLE)
 	var paddle: Node3D = AuctionRival.PADDLE.instantiate() as Node3D
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	tree.root.add_child(paddle)
 	var mesh: MeshInstance3D = paddle.find_child("SM_SSF_Paddle_A") as MeshInstance3D
 	var material: StandardMaterial3D = mesh.material_override as StandardMaterial3D
-	assert_true(material.albedo_color.r > 0.9)
-	assert_true(material.albedo_texture == null)
+	var original: StandardMaterial3D = mesh.mesh.surface_get_material(0) as StandardMaterial3D
+	var atlas: Image = original.albedo_texture.get_image()
+	if atlas.is_compressed():
+		assert_eq(atlas.decompress(), OK)
+	var recolored: Image = material.albedo_texture.get_image()
+	var face: Color = atlas.get_pixelv(BidPaddle.CLEAN_FACE)
+	var ink: Vector2i = Vector2i(216, 400)
+	var rim: Vector2i = Vector2i(223, 391)
+	var handle: Vector2i = Vector2i(437, 217)
+	assert_ne(atlas.get_pixelv(ink), face)
+	assert_eq(recolored.get_pixelv(ink), face)
+	assert_eq(recolored.get_pixelv(rim), atlas.get_pixelv(rim))
+	assert_eq(recolored.get_pixelv(handle), atlas.get_pixelv(handle))
 	paddle.free()

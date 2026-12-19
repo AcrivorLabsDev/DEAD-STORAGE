@@ -20,7 +20,7 @@ Last updated December 18, 2026 (local)
 - The player starts 4.3 m from the first scheduled door, facing the bay outside the approach
   trigger. The cast uses the original short steps on the walk to and from the peek.
 - The auctioneer supports the clipboard from underneath and sets it aside for the lock cut.
-  The player and rivals share the blank off-white paddle.
+  The player and rivals share a blank paddle with the original wooden handle and purple trim.
 - Accessibility shows a live PS1 effects preview. Video → Internal resolution controls pixel
   size. F1 displays FPS alongside the detected display refresh rate.
 - Playtest copy is in for all fifteen rival barks, six tenant names and the lot-sheet note.
