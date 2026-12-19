@@ -242,3 +242,8 @@
   archetypes, cash and zone contents. Cash changes from purchases and the cash shortcut are logged.
 - Added tests for the auction handoff, the workbench loop, zone state, item and box snapshots,
   overflow, and debug cash. Included the two saved M04 scenes in a separate commit.
+
+## December 19, 2026 — M05 part a merged
+
+- Merged the approved backroom and workbench implementation into main, including the two
+  omitted M04 scene saves. Part b continues on `m05-backroom`.

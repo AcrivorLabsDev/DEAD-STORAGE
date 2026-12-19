@@ -3,10 +3,10 @@
 Where the build stands right now. Codex rewrites this file at the end of every task (AGENTS.md
 section 10) and keeps it under 100 lines. History goes in `docs/CHANGELOG.md`.
 
-Last updated December 18, 2026 (local)
+Last updated December 19, 2026 (local)
 
 ## Now
-- M05 part a is on `m05-backroom`, ready for playtest before part b.
+- M05 part a is merged on `main`. Continue part b on `m05-backroom`.
 - The last Gravel Hill lot fades into Evening. Won boxes carry their original bay numbers on the
   pallet. There are 12 pallet slots and three overflow stacks.
 - Carry one box to the workbench and hold Interact to cut it open. Inspect each item to turn and
@@ -17,13 +17,12 @@ Last updated December 18, 2026 (local)
   zone contents to the Godot Output panel.
 - `ZoneMap` tracks occupied slots and derives lighting from per-source coverage and mains power.
   The workbench, pallet, carried objects and floor drops feed the map in part a.
-- The two M04 editor scene saves are included in their own commit on the M05 branch.
+- The two omitted M04 editor scene saves are on `main` via commit `f50eb8f`.
 - Godot 4.8 Linux checks passed 86 tests. The highest world draw-call count was 117 across
   24 views with 12 pallet boxes and six overflow boxes. The delivery, workbench prompt and
   inspect review frames are under the local `docs/screens/` folder at 1280 × 800.
 
 ## Next
-- Playtest M05 part a. Check hauling distance, the cut hold, inspect controls and audio.
 - M05 b connects the chute, incinerator, storage, lights and breaker, and punch clock. It adds
   processing and carry-over into the next auction.
 - M06 adds scanning. Continue unlocks with run saving in M09 b for v0.2.
@@ -40,7 +39,7 @@ Last updated December 18, 2026 (local)
 | M02 | All v0.1 scope | `m02-done` | Player, tool poses, device-aware prompts, carrying, and subtitles |
 | M03 | Parts a and b merged | `m03-done` | Gravel Hill, seeded lots, peek, lot sheet, screenshot mode |
 | M04 | Parts a and b merged | `m04-done` | Seeded rivals, live bids, day flow, Evening handoff |
-| M05 | Part a implemented | | Backroom, delivery, workbench, inspect, HUD, ZoneMap, and debug |
+| M05 | Part a merged | | Backroom, delivery, workbench, inspect, HUD, ZoneMap, and debug |
 
 ## Stand-ins and placeholders in the game
 - Backroom grey boxes: `PLACEHOLDER_LiquidatorChute`, `PLACEHOLDER_Incinerator`,
