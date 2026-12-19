@@ -17,14 +17,21 @@ var _tell_on_arrival: StringName
 
 
 func equip_paddle(cooler: bool) -> void:
+	var wrist: int = bone("RightHand")
 	var hand: BoneAttachment3D = BoneAttachment3D.new()
-	hand.bone_idx = bone("RightHand")
+	hand.name = "PaddleGrip"
+	hand.bone_idx = wrist
 	skeleton.add_child(hand)
 	var paddle: Node3D = PADDLE.instantiate() as Node3D
+	paddle.name = "Paddle"
+	var knuckle: Vector3 = skeleton.get_bone_rest(bone("RightHandIndex1")).origin
+	var shaft: Vector3 = Vector3(1.0, 0.26, 0.0).normalized()
+	var palm: Vector3 = Vector3(0.0, knuckle.y + 0.012, -0.022)
 	paddle.scale = Vector3.ONE * 0.72
-	paddle.rotation_degrees.z = -68.0
-	paddle.position = Vector3(0.0, 0.045, -0.028)
+	paddle.rotation.z = -atan2(shaft.x, shaft.y)
+	paddle.position = palm - shaft * 0.053
 	hand.add_child(paddle)
+	_curl_grip(wrist)
 	if cooler:
 		_cooler = MeshInstance3D.new()
 		_cooler.name = "PLACEHOLDER_Cooler"
@@ -36,6 +43,20 @@ func equip_paddle(cooler: bool) -> void:
 		material.albedo_color = Color(0.37, 0.40, 0.41)
 		_cooler.material_override = material
 		add_child(_cooler)
+
+
+func _curl_grip(wrist: int) -> void:
+	var width_axis: Vector3 = skeleton.get_bone_global_rest(wrist).basis.x.normalized()
+	var fingers: Array[String] = ["Index", "Middle", "Ring", "Pinky"]
+	var bends: Array[float] = [-0.78, -1.02, -0.38]
+	for finger: String in fingers:
+		for joint: int in bends.size():
+			var index: int = bone("RightHand%s%d" % [finger, joint + 1])
+			if index < 0:
+				continue
+			var parent: Basis = skeleton.get_bone_global_rest(skeleton.get_bone_parent(index)).basis.orthonormalized()
+			var curl: Quaternion = Quaternion((parent.inverse() * width_axis).normalized(), bends[joint])
+			skeleton.set_bone_pose_rotation(index, curl * _rest(index))
 
 
 func stage(spot: Vector3, attention: Vector3, speed: float, spent: bool) -> void:
@@ -65,14 +86,12 @@ func move_to(spot: Vector3, attention: Vector3, speed: float, arrival_tell: Stri
 	var look: Vector3 = attention - spot
 	var facing: float = atan2(-look.z, look.x)
 	_walking_to_mark = true
-	walk(speed)
-	var turn: float = minf(seconds * 0.38, 0.28)
-	_motion = create_tween().set_parallel()
-	_motion.tween_property(self, "global_position", spot, seconds)
-	_motion.tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, heading), turn)
-	# Turn toward the lot during the last step.
-	_motion.tween_property(self, "rotation:y", heading + angle_difference(heading, facing), turn).from(heading).set_delay(seconds - turn)
-	_motion.chain().tween_callback(_arrived.bind(attention))
+	_motion = create_tween()
+	_motion.tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, heading), 0.14)
+	_motion.tween_callback(begin_walk.bind(spot))
+	_motion.tween_method(advance_walk, 0.0, 1.0, seconds)
+	_motion.tween_property(self, "rotation:y", heading + angle_difference(heading, facing), 0.16).from(heading)
+	_motion.tween_callback(_arrived.bind(attention))
 
 
 func tell(gesture: StringName) -> void:
@@ -95,9 +114,9 @@ func tell(gesture: StringName) -> void:
 				return
 			if _motion != null:
 				_motion.kill()
-			walk(step_distance / step_seconds, true)
+			begin_walk(global_position - global_basis.x * step_distance)
 			_motion = create_tween()
-			_motion.tween_property(self, "global_position", global_position - global_basis.x * step_distance, step_seconds)
+			_motion.tween_method(advance_walk, 0.0, 1.0, step_seconds)
 			_motion.tween_callback(stand)
 		&"sit":
 			if _walking_to_mark:

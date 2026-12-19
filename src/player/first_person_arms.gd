@@ -55,8 +55,8 @@ var paddle_equipped: bool
 var _paddle: Node3D
 var _raise: Tween
 var _paddle_height: float
-var _paddle_elbow: int
-var _paddle_elbow_rest: Quaternion
+var _paddle_arm: TwoBonePose
+var _paddle_hand_basis: Basis
 var _pose_slot: int
 var _pose_tool: StringName
 var _pose_item: Carryable
@@ -73,7 +73,7 @@ func _ready() -> void:
 	_animation = root.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	_skeleton = root.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_right_hand = _skeleton.find_bone("hand.R")
-	_paddle_elbow = _skeleton.find_bone("forearm.R")
+	_paddle_arm = TwoBonePose.new(_skeleton, _skeleton.find_bone("upper_arm.R"), _skeleton.find_bone("forearm.R"), _right_hand)
 	_left_shoulder = _skeleton.find_bone("shoulder.L")
 	for bone_name: StringName in SCANNER_FINGER_ROTATIONS:
 		_scanner_finger_rotations[_skeleton.find_bone(bone_name)] = SCANNER_FINGER_ROTATIONS[bone_name].normalized()
@@ -133,7 +133,7 @@ func _refresh_pose() -> void:
 		return
 	if holding_paddle:
 		_apply_arm_pose(1, false)
-		_camera.near = 0.55
+		_camera.near = 0.38
 		if _tool_mount != null:
 			_show_paddle()
 		return
@@ -153,13 +153,13 @@ func _refresh_pose() -> void:
 
 
 func _show_paddle() -> void:
-	_paddle_elbow_rest = _skeleton.get_bone_pose_rotation(_paddle_elbow)
 	if _paddle == null:
 		_paddle = BID_PADDLE.instantiate() as Node3D
 		_paddle.name = "BidPaddle"
 		_tool_mount.add_child(_paddle)
 		var hand: Basis = _skeleton.global_basis * _skeleton.get_bone_global_pose(_right_hand).basis
-		var upright: Basis = hand.inverse() * _camera.global_basis * Basis(Vector3.FORWARD, -0.15)
+		_paddle_hand_basis = (_camera.global_basis.inverse() * hand).orthonormalized()
+		var upright: Basis = _paddle_hand_basis.inverse() * Basis(Vector3.FORWARD, -0.15)
 		_paddle.basis = upright.orthonormalized().scaled(Vector3.ONE * 0.74)
 		_paddle.position = Vector3(-0.008, 0.071, -0.025) - upright.y * 0.05
 		PsxMaterializer.new().apply_to(_paddle)
@@ -205,11 +205,22 @@ func sway(delta: float, turn: Vector2, bob: float) -> void:
 		return
 	_idle_time += delta
 	if _shown_tool == _paddle and _paddle != null:
-		var bend: Quaternion = Quaternion(Vector3.RIGHT, -0.12 * _paddle_height)
-		_skeleton.set_bone_pose_rotation(_paddle_elbow, _paddle_elbow_rest * bend)
-	var lift: Vector3 = Vector3(-0.02, 0.22, -0.05) * _paddle_height
-	var rest: Vector3 = Vector3(0.11, -0.07, -0.10) if paddle_equipped else Vector3.ZERO
-	_rig.position = _rig_origin + rest + lift + Vector3(turn.x * 0.09, bob - turn.y * 0.09 + sin(_idle_time * 2.0) * 0.007, 0.0)
+		_pose_bid_arm(turn, bob)
+		return
+	_rig.position = _rig_origin + Vector3(turn.x * 0.09, bob - turn.y * 0.09 + sin(_idle_time * 2.0) * 0.007, 0.0)
+
+
+func _pose_bid_arm(turn: Vector2, bob: float) -> void:
+	# Keep the upper arm down and outside the image while the hand follows the
+	# paddle. Moving the whole model up exposes the cut end of the viewmodel.
+	_rig.position = _rig_origin + Vector3(0.105, -0.13, 0.074)
+	var wrist: Vector3 = Vector3(0.43, -0.40, -0.58).lerp(Vector3(0.31, -0.14, -0.61), _paddle_height)
+	wrist += Vector3(turn.x * 0.055, bob * 0.42 - turn.y * 0.055, 0.0)
+	var camera_to_rig: Basis = _skeleton.global_basis.inverse() * _camera.global_basis
+	var bend: Vector3 = camera_to_rig * Vector3(0.58, -1.0, 0.38)
+	_paddle_arm.reach(_skeleton.to_local(_camera.to_global(wrist)), bend)
+	var roll: Basis = Basis(Vector3.BACK, _paddle_height * 0.11)
+	_paddle_arm.orient_end(camera_to_rig * roll * _paddle_hand_basis)
 
 
 func _resize() -> void:

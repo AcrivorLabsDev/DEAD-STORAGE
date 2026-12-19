@@ -427,7 +427,7 @@ func _build_cast() -> void:
 		_world_art.add_child(actor)
 		var scene: PackedScene = load(_auction.profiles[id]["model_path"]) as PackedScene
 		actor.setup(scene, source)
-		actor.stride_phase = float(_rivals.size()) * 0.27
+		actor.first_step = _rivals.size() % 2
 		actor.equip_paddle(id == &"hollis")
 		actor.hide()
 		_materializer.apply_to(actor)
@@ -445,15 +445,15 @@ func _stage_cast(bay: GravelHillBay) -> void:
 func _move_cast_to_peek(bay: GravelHillBay) -> void:
 	var front: float = bay.door_front()
 	var back: float = front + float(_timing["door_sequence"]["peek_strip_depth"])
-	# Both flank routes stay outside the player-only strip. The middle bidder
-	# stops behind its rear barrier, leaving room for shoulders and paddles.
+	# Everyone looks through the actual doorway from behind the player lane.
+	# The middle bidder stands farther back to leave room for the front two.
 	var spots: Array[Vector3] = [
-		Vector3(-0.52, 0.03, front + 0.68),
-		Vector3(0.76, 0.03, back + 0.58),
-		Vector3(3.54, 0.03, maxf(front + 0.96, 1.37)),
+		Vector3(0.57, 0.03, back + 0.69),
+		Vector3(1.48, 0.03, back + 0.98),
+		Vector3(2.40, 0.03, back + 0.69),
 	]
 	var sightlines: Array[Vector3] = [
-		Vector3(2.10, 0.03, -1.22), Vector3(1.63, 0.03, -1.22), Vector3(0.84, 0.03, -1.22),
+		Vector3(0.82, 0.03, -1.78), Vector3(1.77, 0.03, -1.78), Vector3(2.08, 0.03, -1.78),
 	]
 	for index: int in _auction.brains.size():
 		var brain: RivalBrain = _auction.brains[index]

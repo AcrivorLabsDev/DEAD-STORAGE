@@ -212,22 +212,37 @@ func test_cast_walks_to_inspect_outside_the_player_strip_then_returns() -> void:
 	assert_true(absf((elbow - upper).normalized().z) < 0.30)
 
 	preview._start_peek()
-	await tree.create_timer(0.18).timeout
-	assert_eq(duke._animation.current_animation, &"walk")
+	await tree.create_timer(0.29).timeout
+	assert_true(duke._walking)
 	assert_true(duke.global_position.distance_to(start) > 0.12)
-	for sample: int in 10:
+	for sample: int in 15:
 		for actor: AuctionRival in preview._rivals.values():
 			var local: Vector3 = bay.to_local(actor.global_position)
 			var back: float = bay.door_front() + float(preview._timing["door_sequence"]["peek_strip_depth"])
 			assert_true(local.x < -0.07 or local.x > 3.07 or local.z > back + 0.30)
 		await tree.create_timer(0.1).timeout
-	assert_eq(duke._animation.current_animation, &"idle")
+	assert_false(duke._walking)
 	assert_true(duke.global_position.distance_to(start) > 0.8)
+	for actor: AuctionRival in preview._rivals.values():
+		var mark: Vector3 = bay.to_local(actor.global_position)
+		assert_true(mark.x > 0.24 and mark.x < 2.76)
+		var look: Vector3 = bay.global_basis.inverse() * actor.global_basis.x
+		var opening_x: float = mark.x + look.x * (bay.door_front() - mark.z) / look.z
+		assert_true(opening_x > 0.30 and opening_x < 2.70)
 
 	preview._finish_peek()
-	await tree.create_timer(1.23).timeout
+	await tree.create_timer(1.72).timeout
 	assert_true(duke.global_position.is_equal_approx(start))
 	assert_true(preview._auction.active)
+
+	duke.face_direction(Vector3.RIGHT)
+	var support: int = duke.bone("LeftFoot")
+	duke.first_step = 1
+	duke.begin_walk(duke.global_position + Vector3.RIGHT * 1.5)
+	duke.advance_walk(0.04)
+	var planted: Vector3 = rig.to_global(rig.get_bone_global_pose(support).origin)
+	duke.advance_walk(0.13)
+	assert_true(planted.distance_to(rig.to_global(rig.get_bone_global_pose(support).origin)) < 0.02)
 	preview.free()
 	RunState.phase = previous_phase
 	RunState.cash = previous_cash

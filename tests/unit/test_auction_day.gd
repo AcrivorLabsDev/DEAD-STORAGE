@@ -28,9 +28,17 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 	assert_eq(facility.units.size(), 3)
 	var first_unit: UnitData = facility.units[0]
 
+	var player: StoragePlayer = facility._player
+	player.equip_lit_flashlight()
+	assert_true(player._lamp.visible)
 	_start_bidding(facility)
-	var arms: FirstPersonArms = facility._player._view_model
+	var arms: FirstPersonArms = player._view_model
 	assert_true(arms.paddle_equipped)
+	assert_false(player._lamp.visible)
+	assert_false(player._toggle_flashlight())
+	player._select_tool(2)
+	assert_eq(player._tool_slot, 0)
+	assert_false(player._lamp.visible)
 	var bid: InputEventAction = _action(&"bid")
 	facility._input(bid)
 	var model: AuctionModel = facility._auction.model
@@ -52,6 +60,9 @@ func test_three_lots_carry_cash_and_budgets_into_evening() -> void:
 		assert_true(String(wins[0]["id"]).ends_with("01"))
 	assert_eq(RunState.won_units, [first_unit])
 	assert_false(arms.paddle_equipped)
+	assert_true(player._lamp.visible)
+	player._select_tool(1)
+	assert_eq(player._tool_slot, 1)
 	var after_win: int = RunState.cash
 	assert_eq(after_win, 2000 - model.price)
 	facility._process(3.0)

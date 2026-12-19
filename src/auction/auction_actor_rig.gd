@@ -1,39 +1,42 @@
 class_name AuctionActorRig
 extends Node3D
-## Retargets the cast's body motion while keeping each actor's arms free for props and gestures.
+## Gives the cast a relaxed idle, planted steps, and pose controls for handled props.
 
 const MOTION_SOURCE: PackedScene = preload("res://assets/animations/quaternius_ual2/UAL2_Standard.glb")
-const BODY_BONES: Dictionary[StringName, Array] = {
-	&"Hips": ["pelvis", "Hips"],
+const TORSO_BONES: Dictionary[StringName, Array] = {
 	&"Spine": ["spine_01", "Spine"],
 	&"Chest": ["spine_02", "Spine1"],
 	&"UpperChest": ["spine_03", "Spine2"],
-	&"LeftUpperLeg": ["thigh_l", "LeftUpLeg"],
-	&"RightUpperLeg": ["thigh_r", "RightUpLeg"],
-	&"LeftLowerLeg": ["calf_l", "LeftLeg"],
-	&"RightLowerLeg": ["calf_r", "RightLeg"],
-	&"LeftFoot": ["foot_l", "LeftFoot"],
-	&"RightFoot": ["foot_r", "RightFoot"],
-	&"LeftToes": ["ball_l", "LeftToeBase"],
-	&"RightToes": ["ball_r", "RightToeBase"],
 }
-const UPPER_ARMS: Array[String] = ["LeftArm", "RightArm"]
-const FOREARMS: Array[String] = ["LeftForeArm", "RightForeArm"]
-const LEGS: Array[String] = ["LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"]
-const FADE_SECONDS: float = 0.16
-const METRES_PER_CYCLE: float = 1.08
+const ARMS: Array[String] = ["LeftArm", "RightArm"]
+const ELBOWS: Array[String] = ["LeftForeArm", "RightForeArm"]
+const THIGHS: Array[String] = ["LeftUpLeg", "RightUpLeg"]
+const KNEES: Array[String] = ["LeftLeg", "RightLeg"]
+const FEET: Array[String] = ["LeftFoot", "RightFoot"]
+
+const STEP_LENGTH: float = 0.42
+const STEP_HEIGHT: float = 0.065
 
 var skeleton: Skeleton3D
 var paddle_raise: float
 var head_turn: float
 var hands_overridden: bool
-var stride_phase: float
+var first_step: int
 
-var _animation: AnimationPlayer
 var _bones: Dictionary[String, int] = {}
 var _relaxed_arms: Array[Quaternion] = []
+var _legs: Array[TwoBonePose] = []
+var _ankles: Array[Transform3D] = []
+var _foot_marks: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _hip: int
+var _hip_rest: Vector3
 var _walking: bool
-var _walk_amount: float
+var _walk_start: Vector3
+var _walk_end: Vector3
+var _path_axis: Vector3
+var _distance: float
+var _steps: int
+var _swing: float
 var _idle_time: float
 
 
@@ -41,53 +44,89 @@ func setup(model: PackedScene, source: Node3D) -> void:
 	var character: Node3D = model.instantiate() as Node3D
 	add_child(character)
 	skeleton = character.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	for side: int in UPPER_ARMS.size():
-		var upper: int = bone(UPPER_ARMS[side])
-		var elbow: int = bone(FOREARMS[side])
+	_hip = bone("Hips")
+	_hip_rest = skeleton.get_bone_rest(_hip).origin
+	for side: int in 2:
+		var upper: int = bone(ARMS[side])
+		var elbow: int = bone(ELBOWS[side])
 		var rest_arm: Vector3 = skeleton.get_bone_global_rest(elbow).origin - skeleton.get_bone_global_rest(upper).origin
-		# The source characters are in a wide A-pose. Set the upper arm to hang
-		# alongside the coat or shirt, leaving enough space for the hand and prop.
 		var outward: float = 1.0 if side == 1 else -1.0
 		var lower: float = atan2(rest_arm.z, -rest_arm.y) - outward * 0.14
 		_relaxed_arms.append(_delta(upper, Vector3.RIGHT, lower) * _rest(upper))
-	_make_library(source)
-	stand()
-	_update_arms(0.0)
+		var foot: int = bone(FEET[side])
+		_legs.append(TwoBonePose.new(skeleton, bone(THIGHS[side]), bone(KNEES[side]), foot))
+		_ankles.append(skeleton.get_bone_global_rest(foot))
+	_play_idle(source)
+	_update_arms()
 
 
 func bone(suffix: String) -> int:
 	if not _bones.has(suffix):
+		var name_suffix: String = "_" + suffix
+		_bones[suffix] = -1
 		for index: int in skeleton.get_bone_count():
-			if skeleton.get_bone_name(index).ends_with("_" + suffix):
+			if skeleton.get_bone_name(index).ends_with(name_suffix):
 				_bones[suffix] = index
 				break
-	return _bones.get(suffix, -1)
+	return _bones[suffix]
 
 
-func walk(speed: float, backwards: bool = false) -> void:
-	var starting: bool = not _walking
+func begin_walk(destination: Vector3) -> void:
+	_walk_start = global_position
+	_walk_end = destination
+	var path: Vector3 = (destination - _walk_start).slide(Vector3.UP)
+	_distance = path.length()
+	_path_axis = path.normalized()
+	_steps = maxi(2, roundi(_distance / STEP_LENGTH) + 1)
+	for side: int in 2:
+		_foot_marks[side] = skeleton.to_global(_ankles[side].origin)
 	_walking = true
-	var length: float = _animation.get_animation(&"walk").length
-	var rate: float = length * speed / METRES_PER_CYCLE
-	_animation.play(&"walk", FADE_SECONDS, -rate if backwards else rate, backwards)
-	if starting and not backwards and stride_phase > 0.0:
-		_animation.seek(stride_phase * length)
+
+
+func advance_walk(weight: float) -> void:
+	global_position = _walk_start.lerp(_walk_end, weight)
+	var phase: float = weight * _steps
+	var step: int = mini(floori(phase), _steps - 1)
+	var step_time: float = phase - step
+	var active: int = (step + first_step) % 2
+	var swing: float = smoothstep(0.05, 0.96, step_time)
+	var spacing: float = _distance / (_steps - 1)
+	var edge: float = smoothstep(0.0, 0.65, minf(phase, _steps - phase))
+	_swing = sin(phase * PI) * (-1.0 if first_step == 0 else 1.0) * edge
+	skeleton.set_bone_pose_position(_hip, _hip_rest + Vector3.DOWN * edge * (0.031 + 0.014 * sin(step_time * PI)))
+	for side: int in 2:
+		var progress: float = minf(step * spacing, _distance)
+		var lift: float = 0.0
+		if side == active:
+			var start: float = maxf(0.0, (step - 1) * spacing)
+			progress = lerpf(start, minf(_distance, (step + 1) * spacing), swing)
+			lift = sin(swing * PI) * minf(STEP_HEIGHT, spacing * 0.20)
+		# During stance this mark is constant in world space, even as the actor travels.
+		var ankle_y: float = global_position.y - _walk_start.y + lift
+		var target: Vector3 = _foot_marks[side] + _path_axis * progress + Vector3.UP * ankle_y
+		_legs[side].reach(skeleton.to_local(target), Vector3.RIGHT)
+		_legs[side].orient_end(_ankles[side].basis)
 
 
 func stand() -> void:
 	_walking = false
-	_animation.play(&"idle", FADE_SECONDS)
+	_swing = 0.0
+	skeleton.set_bone_pose_position(_hip, _hip_rest)
+	for side: int in 2:
+		skeleton.reset_bone_pose(bone(THIGHS[side]))
+		skeleton.reset_bone_pose(bone(KNEES[side]))
+		skeleton.reset_bone_pose(bone(FEET[side]))
 
 
 func sit(weight: float) -> void:
 	_walking = false
-	_animation.pause()
-	for index: int in LEGS.size():
-		var joint: int = bone(LEGS[index])
-		var angle: float = (1.34 if index < 2 else -1.26) * weight
-		skeleton.set_bone_pose_rotation(joint, _delta(joint, Vector3.BACK, angle) * _rest(joint))
-	var hips: int = bone("Hips")
-	skeleton.set_bone_pose_position(hips, skeleton.get_bone_rest(hips).origin + Vector3(-0.23, -0.39, 0.0) * weight)
+	_swing = 0.0
+	for side: int in 2:
+		var thigh: int = bone(THIGHS[side])
+		var knee: int = bone(KNEES[side])
+		skeleton.set_bone_pose_rotation(thigh, _delta(thigh, Vector3.BACK, 1.34 * weight) * _rest(thigh))
+		skeleton.set_bone_pose_rotation(knee, _delta(knee, Vector3.BACK, -1.26 * weight) * _rest(knee))
+	skeleton.set_bone_pose_position(_hip, _hip_rest + Vector3(-0.23, -0.39, 0.0) * weight)
 
 
 func face_direction(direction: Vector3) -> void:
@@ -98,18 +137,16 @@ func face_direction(direction: Vector3) -> void:
 func _process(delta: float) -> void:
 	_idle_time += delta
 	if not hands_overridden:
-		_update_arms(delta)
+		_update_arms()
 	var head: int = bone("Head")
 	skeleton.set_bone_pose_rotation(head, _delta(head, Vector3.UP, head_turn) * _rest(head))
 
 
-func _update_arms(delta: float) -> void:
-	_walk_amount = move_toward(_walk_amount, float(_walking), delta / FADE_SECONDS)
-	var swing: float = sin(_animation.current_animation_position * TAU / _animation.get_animation(&"walk").length) if _walking else 0.0
-	for side: int in UPPER_ARMS.size():
-		var upper: int = bone(UPPER_ARMS[side])
-		var elbow: int = bone(FOREARMS[side])
-		var swing_angle: float = swing * _walk_amount * (0.25 if side == 0 else -0.16)
+func _update_arms() -> void:
+	for side: int in 2:
+		var upper: int = bone(ARMS[side])
+		var elbow: int = bone(ELBOWS[side])
+		var swing_angle: float = _swing * (0.23 if side == 0 else -0.13)
 		var lift: float = paddle_raise if side == 1 else 0.0
 		swing_angle = lerpf(swing_angle, 1.48, lift) + sin(_idle_time * 2.3) * 0.025
 		skeleton.set_bone_pose_rotation(upper, _delta(upper, Vector3.BACK, swing_angle) * _relaxed_arms[side])
@@ -126,15 +163,15 @@ func _delta(index: int, actor_axis: Vector3, angle: float) -> Quaternion:
 	return Quaternion((axes.inverse() * actor_axis).normalized(), angle)
 
 
-func _make_library(source: Node3D) -> void:
+func _play_idle(source: Node3D) -> void:
 	var source_rig: Skeleton3D = source.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var source_player: AnimationPlayer = source.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	var source_map: BoneMap = BoneMap.new()
 	source_map.profile = SkeletonProfileHumanoid.new()
 	var target_map: BoneMap = BoneMap.new()
 	target_map.profile = source_map.profile
-	for profile_bone: StringName in BODY_BONES:
-		var names: Array = BODY_BONES[profile_bone]
+	for profile_bone: StringName in TORSO_BONES:
+		var names: Array = TORSO_BONES[profile_bone]
 		source_map.set_skeleton_bone_name(profile_bone, names[0])
 		target_map.set_skeleton_bone_name(profile_bone, skeleton.get_bone_name(bone(names[1])))
 
@@ -142,74 +179,34 @@ func _make_library(source: Node3D) -> void:
 	var foot: Vector3 = source_rig.get_bone_global_rest(source_rig.find_bone("foot_l")).origin
 	var forward: Vector3 = ball - foot
 	var facing: Basis = Basis(Vector3.UP, atan2(forward.z, forward.x))
-	var library: AnimationLibrary = AnimationLibrary.new()
-	library.add_animation(&"idle", _retarget(source_rig, source_player.get_animation(&"Idle_FoldArms"), source_map, target_map, facing, false))
-	library.add_animation(&"walk", _retarget(source_rig, source_player.get_animation(&"Walk_Carry"), source_map, target_map, facing, true))
-	_animation = AnimationPlayer.new()
-	_animation.root_node = NodePath("..")
-	add_child(_animation)
-	_animation.add_animation_library(&"", library)
-
-
-func _retarget(source: Skeleton3D, clip: Animation, source_map: BoneMap, target_map: BoneMap, facing: Basis, walking: bool) -> Animation:
-	var motion: Animation = Animation.new()
-	motion.length = clip.length
-	motion.loop_mode = Animation.LOOP_LINEAR
-	var upper_body: Array[StringName] = [&"Spine", &"Chest", &"UpperChest"]
-	for profile: StringName in BODY_BONES:
-		var from: int = source.find_bone(source_map.get_skeleton_bone_name(profile))
-		var to: int = skeleton.find_bone(target_map.get_skeleton_bone_name(profile))
-		var destination: NodePath = NodePath("%s:%s" % [get_path_to(skeleton), skeleton.get_bone_name(to)])
-		var target_track: int = motion.add_track(Animation.TYPE_ROTATION_3D)
-		motion.track_set_path(target_track, destination)
-		var source_parent: Basis = source.get_bone_global_rest(source.get_bone_parent(from)).basis.orthonormalized()
-		if profile == &"Hips":
-			_add_hips_track(motion, clip, source.get_bone_name(from), destination, skeleton.get_bone_rest(to).origin, source_parent, walking)
-		var track: int = _rotation_track(clip, source.get_bone_name(from))
-		if track < 0 or (not walking and profile not in upper_body):
-			motion.rotation_track_insert_key(target_track, 0.0, _rest(to))
+	var clip: Animation = source_player.get_animation(&"Idle_FoldArms")
+	var idle: Animation = Animation.new()
+	idle.length = clip.length
+	idle.loop_mode = Animation.LOOP_LINEAR
+	for track: int in clip.get_track_count():
+		if clip.track_get_type(track) != Animation.TYPE_ROTATION_3D:
 			continue
-		var target_parent: Basis = Basis.IDENTITY
-		if skeleton.get_bone_parent(to) >= 0:
-			target_parent = skeleton.get_bone_global_rest(skeleton.get_bone_parent(to)).basis.orthonormalized()
+		var source_name: StringName = clip.track_get_path(track).get_subname(0)
+		var profile: StringName = source_map.find_profile_bone_name(source_name)
+		if profile == &"":
+			continue
+		var from: int = source_rig.find_bone(source_name)
+		var target_name: StringName = target_map.get_skeleton_bone_name(profile)
+		var to: int = skeleton.find_bone(target_name)
+		var source_parent: Basis = source_rig.get_bone_global_rest(source_rig.get_bone_parent(from)).basis.orthonormalized()
+		var target_parent: Basis = skeleton.get_bone_global_rest(skeleton.get_bone_parent(to)).basis.orthonormalized()
 		var align: Quaternion = (target_parent.inverse() * facing * source_parent).get_rotation_quaternion()
-		# Keep the torso movement of the carry clip and discard its carrying
-		# posture. Shorter steps match the speed of the cast in the aisle.
-		var torso: bool = profile == &"Hips" or profile in upper_body
-		var base: Quaternion = source.get_bone_rest(from).basis.orthonormalized().get_rotation_quaternion()
-		if torso:
-			base = clip.track_get_key_value(track, 0)
-		var gain: float = (0.42 if torso else 0.79) if walking else 1.0
-		var inverse: Quaternion = base.inverse()
-		var rest: Quaternion = _rest(to)
-		if walking and profile == &"Hips":
-			rest = Quaternion(Vector3.BACK, -0.045) * rest
+		var base: Quaternion = clip.track_get_key_value(track, 0)
+		var output: int = idle.add_track(Animation.TYPE_ROTATION_3D)
+		idle.track_set_path(output, NodePath("%s:%s" % [get_path_to(skeleton), target_name]))
 		for key: int in clip.track_get_key_count(track):
 			var pose: Quaternion = clip.track_get_key_value(track, key)
-			var delta: Quaternion = (align * pose * inverse * align.inverse()).normalized()
-			var target_pose: Quaternion = Quaternion.IDENTITY.slerp(delta, gain) * rest
-			motion.rotation_track_insert_key(target_track, clip.track_get_key_time(track, key), target_pose.normalized())
-	return motion
-
-
-func _add_hips_track(motion: Animation, clip: Animation, source_name: StringName, destination: NodePath, rest: Vector3, source_parent: Basis, walking: bool) -> void:
-	var target_track: int = motion.add_track(Animation.TYPE_POSITION_3D)
-	motion.track_set_path(target_track, destination)
-	if walking:
-		for track: int in clip.get_track_count():
-			if clip.track_get_type(track) != Animation.TYPE_POSITION_3D or clip.track_get_path(track).get_subname(0) != source_name:
-				continue
-			var first: Vector3 = clip.track_get_key_value(track, 0)
-			for key: int in clip.track_get_key_count(track):
-				var position: Vector3 = clip.track_get_key_value(track, key)
-				var bob: float = clampf((source_parent * (position - first)).y, -0.022, 0.022)
-				motion.position_track_insert_key(target_track, clip.track_get_key_time(track, key), rest + Vector3.UP * bob)
-			return
-	motion.position_track_insert_key(target_track, 0.0, rest)
-
-
-func _rotation_track(clip: Animation, source_name: StringName) -> int:
-	for track: int in clip.get_track_count():
-		if clip.track_get_type(track) == Animation.TYPE_ROTATION_3D and clip.track_get_path(track).get_subname(0) == source_name:
-			return track
-	return -1
+			var rotation_delta: Quaternion = align * pose * base.inverse() * align.inverse() * _rest(to)
+			idle.rotation_track_insert_key(output, clip.track_get_key_time(track, key), rotation_delta.normalized())
+	var library: AnimationLibrary = AnimationLibrary.new()
+	library.add_animation(&"idle", idle)
+	var player: AnimationPlayer = AnimationPlayer.new()
+	player.root_node = NodePath("..")
+	add_child(player)
+	player.add_animation_library(&"", library)
+	player.play(&"idle")

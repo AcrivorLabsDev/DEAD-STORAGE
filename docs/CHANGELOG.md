@@ -199,3 +199,12 @@
 - Relaxed the cast's shoulders and retargeted the Quaternius walk. Rivals approach the open
   bay outside the player strip, then walk back to bid. The auctioneer looks into the bay.
 - Added a live PS1 preview in Accessibility and the display's reported refresh rate to F1.
+
+## December 18, 2026 — M04 grip and movement playtest fixes
+
+- Reposed the first-person bid around the forearm, moved rival paddle handles into their palms,
+  and curled their fingers around the grips.
+- Switched off the beam and locked equipment while the player holds a paddle. The prior tool
+  and beam state return after settlement.
+- Planted the cast's supporting feet through each step and moved the rivals behind the player
+  strip with sightlines through the doorway.

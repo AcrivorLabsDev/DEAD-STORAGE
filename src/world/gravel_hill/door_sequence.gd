@@ -52,9 +52,9 @@ func stage(bay: GravelHillBay, player: StoragePlayer, speed: float) -> void:
 	_clipboard.show()
 	if _staged and offset.length() > 0.16 and offset.length() < 5.0:
 		_actor.face_direction(offset)
-		_actor.walk(speed)
+		_actor.begin_walk(spot)
 		_arrival = create_tween()
-		_arrival.tween_property(_actor, "global_position", spot, offset.length() / speed)
+		_arrival.tween_method(_actor.advance_walk, 0.0, 1.0, offset.length() / speed)
 		_arrival.tween_callback(_finish_arrival)
 	else:
 		_actor.global_position = spot
@@ -78,11 +78,11 @@ func begin(timing: Dictionary) -> void:
 	var stop: Vector3 = _cut_position()
 	var start: Vector3 = _actor.global_position
 	_actor.face_direction(stop - start)
-	_actor.walk(maxf(0.1, start.distance_to(stop) / float(_timing["walk_seconds"])))
+	_actor.begin_walk(stop)
 	_cutters.global_position = lock_point + Vector3(0.0, 0.015, 0.44)
 
 	_tween = create_tween()
-	_tween.tween_method(_walk.bind(start, stop), 0.0, 1.0, float(_timing["walk_seconds"]))
+	_tween.tween_method(_actor.advance_walk, 0.0, 1.0, float(_timing["walk_seconds"]))
 	_tween.tween_callback(_raise_cutters)
 	_tween.tween_method(_squeeze.bind(lock_point), 0.0, 1.0, float(_timing["cut_seconds"]))
 	_tween.tween_callback(_release_lock)
@@ -91,7 +91,7 @@ func begin(timing: Dictionary) -> void:
 	_tween.parallel().tween_property(_bay.lock, "rotation_degrees:z", -67.0, float(_timing["drop_seconds"]))
 	_tween.tween_callback(_begin_roll)
 	_bay.roll_up(_tween, float(_timing["open_seconds"]))
-	_tween.parallel().tween_method(_walk.bind(stop, stop + CLEAR_CURTAIN_STEP), 0.0, 1.0, float(_timing["open_seconds"]))
+	_tween.parallel().tween_method(_actor.advance_walk, 0.0, 1.0, float(_timing["open_seconds"]))
 	_tween.tween_callback(_complete_roll)
 
 
@@ -173,10 +173,6 @@ func _cache_bones(suffixes: Array[String], bones: Array[int], rests: Array[Quate
 				break
 
 
-func _walk(weight: float, start: Vector3, stop: Vector3) -> void:
-	_actor.global_position = start.lerp(stop, weight)
-
-
 func _raise_cutters() -> void:
 	_actor.stand()
 	_actor.rotation.y = deg_to_rad(102.0)
@@ -232,5 +228,5 @@ func _begin_roll() -> void:
 	Audio.play_cued(&"sfx/facility/padlock_drop", &"SUBTITLE_PADLOCK_DROP", _bay.lock)
 	Audio.play_cued(OPEN_SOUND if Audio.has_sound(OPEN_SOUND) else SLAM_SOUND, &"SUBTITLE_ROLLUP", _bay.threshold, float(_timing["open_seconds"]))
 	_actor.face_direction(CLEAR_CURTAIN_STEP)
-	_actor.walk(CLEAR_CURTAIN_STEP.length() / float(_timing["open_seconds"]))
+	_actor.begin_walk(_actor.global_position + CLEAR_CURTAIN_STEP)
 	_player.shake(0.016, float(_timing["open_seconds"]))
