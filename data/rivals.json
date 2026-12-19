@@ -1,0 +1,63 @@
+{
+  "valuation_noise": [0.85, 1.15],
+  "item_categories": {
+    "stilllife_023": "antiques",
+    "abstracts_024": "antiques",
+    "mythology_020": "antiques",
+    "landscapes_015": "antiques",
+    "religious_015": "antiques",
+    "little_dancer": "antiques",
+    "party_line": "antiques",
+    "mr_ashby": "antiques",
+    "margaret": "dolls"
+  },
+  "rivals": {
+    "marlene": {
+      "name_key": "RIVAL_MARLENE",
+      "bark_keys": ["RIVAL_MARLENE_BID_1", "RIVAL_MARLENE_BID_2", "RIVAL_MARLENE_BID_3", "RIVAL_MARLENE_BID_4", "RIVAL_MARLENE_WON"],
+      "model_path": "res://assets/characters/rivals/elbolilloduro/marlene.glb",
+      "category_biases": {"antiques": 1.6, "dolls": 1.6},
+      "cursed_multiplier": 1.0,
+      "aggression": 0.70,
+      "daily_budget": 650,
+      "reaction_seconds": [1.1, 2.1],
+      "habits": {
+        "wait_for_going_twice": false,
+        "skipped_sizes": [],
+        "quick_bid_count": 2,
+        "quick_reaction_seconds": [0.6, 0.8]
+      },
+      "tell_probabilities": {"look_around": 0.9, "point": 1.0}
+    },
+    "duke": {
+      "name_key": "RIVAL_DUKE",
+      "bark_keys": ["RIVAL_DUKE_BID_1", "RIVAL_DUKE_BID_2", "RIVAL_DUKE_BID_3", "RIVAL_DUKE_BID_4", "RIVAL_DUKE_WON"],
+      "model_path": "res://assets/characters/rivals/elbolilloduro/duke.glb",
+      "category_biases": {},
+      "cursed_multiplier": 1.0,
+      "aggression": 0.60,
+      "daily_budget": 500,
+      "reaction_seconds": [0.6, 1.0],
+      "habits": {
+        "wait_for_going_twice": false,
+        "skipped_sizes": []
+      },
+      "tell_probabilities": {"step_back": 0.9, "point": 1.0}
+    },
+    "hollis": {
+      "name_key": "RIVAL_HOLLIS",
+      "bark_keys": ["RIVAL_HOLLIS_BID_1", "RIVAL_HOLLIS_BID_2", "RIVAL_HOLLIS_BID_3", "RIVAL_HOLLIS_BID_4", "RIVAL_HOLLIS_WON"],
+      "model_path": "res://assets/characters/rivals/elbolilloduro/hollis.glb",
+      "category_biases": {},
+      "cursed_multiplier": 1.0,
+      "aggression": 0.75,
+      "daily_budget": 900,
+      "reaction_seconds": [1.2, 2.4],
+      "habits": {
+        "wait_for_going_twice": true,
+        "skipped_sizes": ["S"]
+      },
+      "tell_probabilities": {"sit": 0.9, "point": 1.0}
+    }
+  }
+}

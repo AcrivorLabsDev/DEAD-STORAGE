@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://crjllvlp11mbo"]
+
+[ext_resource type="PackedScene" uid="uid://5yfjm6inqyje" path="res://assets/environment/storage_facility/simpleones/SM_SSF_Paddle_A.glb" id="1_paddle"]
+[ext_resource type="Script" uid="uid://cewy3c2mosf4" path="res://src/auction/bid_paddle.gd" id="2_finish"]
+
+[node name="BidPaddle" type="Node3D" unique_id=1567003978]
+script = ExtResource("2_finish")
+
+[node name="Model" parent="." unique_id=478418251 instance=ExtResource("1_paddle")]

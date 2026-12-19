@@ -69,6 +69,10 @@ func _apply_presentation_setting(section: String, key: String) -> void:
 
 
 
+func world_preview_texture() -> Texture2D:
+	return _world_viewport.get_texture()
+
+
 func set_clean_view(enabled: bool) -> void:
 	_ui_layer.visible = not enabled
 	for node: Node in get_tree().get_nodes_in_group(&"screenshot_arms"):

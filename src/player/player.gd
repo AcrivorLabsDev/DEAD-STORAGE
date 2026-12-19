@@ -45,6 +45,7 @@ var _shake_strength: float
 var _turn_sway: Vector2
 var _tool_slot: int = 0
 var _flashlight_on: bool
+var _auction_paddle: bool
 var _carry_query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 var _stand_query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 var _world_mask: int
@@ -231,7 +232,7 @@ func _can_sprint() -> bool:
 
 
 func take(item: Carryable) -> bool:
-	if carried != null or not item.pick_up(self):
+	if _auction_paddle or carried != null or not item.pick_up(self):
 		return false
 	carried = item
 	_carry_query.shape = item.shape.shape
@@ -317,17 +318,33 @@ func _update_footsteps(delta: float) -> void:
 
 
 func equip_lit_flashlight() -> void:
+	if _auction_paddle:
+		return
 	_flashlight_on = true
 	_select_tool(0)
 
 
+func set_auction_paddle(equipped: bool) -> void:
+	if _auction_paddle == equipped:
+		return
+	_auction_paddle = equipped
+	_view_model.set_auction_paddle(equipped)
+	_update_equipment()
+
+
+func raise_bid_paddle(seconds: float) -> void:
+	_view_model.raise_bid_paddle(seconds)
+
+
 func _select_tool(slot: int) -> void:
+	if _auction_paddle:
+		return
 	_tool_slot = slot
 	_update_equipment()
 
 
 func _toggle_flashlight() -> bool:
-	if carried != null or _tool_slot != 0:
+	if _auction_paddle or carried != null or _tool_slot != 0:
 		return false
 	_flashlight_on = not _flashlight_on
 	_update_flashlight()
@@ -340,11 +357,11 @@ func _update_equipment() -> void:
 		tool = &""
 	_view_model.set_pose(_tool_slot, tool, carried)
 	_update_flashlight()
-	equipped_tool_changed.emit(tool)
+	equipped_tool_changed.emit(&"" if _auction_paddle else tool)
 
 
 func _update_flashlight() -> void:
-	_lamp.visible = _flashlight_on and _tool_slot == 0 and carried == null
+	_lamp.visible = not _auction_paddle and _flashlight_on and _tool_slot == 0 and carried == null
 
 
 func _cancel_input() -> void:

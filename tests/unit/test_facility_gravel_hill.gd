@@ -92,7 +92,11 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	var preview: FacilityGravelHill = _add_preview(tree)
 	var player: StoragePlayer = preview.get_node("%WorldArt").get_node("%Player") as StoragePlayer
 	var bay: GravelHillBay = preview.auction_bays[0]
-	assert_eq(player.global_transform, preview._arrival.global_transform)
+	var spawn: Vector3 = bay.to_local(player.global_position)
+	assert_almost_eq(spawn.x, bay.threshold.position.x)
+	assert_almost_eq(spawn.z - bay.door_front(), 4.3)
+	assert_true(player.global_basis.z.is_equal_approx(bay.global_basis.z))
+	assert_false(bay.in_approach_zone(player.global_position, preview._timing["door_sequence"]["approach_depth"]))
 	await tree.create_timer(0.1).timeout
 	assert_true(preview._clock.is_stopped())
 	assert_almost_eq(bay._curtain.scale.y, 1.0)
@@ -163,17 +167,18 @@ func test_peek_keeps_clock_running_with_clipboard_and_blocks_the_threshold() -> 
 	Input.action_press(&"move_forward")
 	await tree.create_timer(0.85).timeout
 	Input.action_release(&"move_forward")
-	assert_true(bay.to_local(player.global_position).z < -0.6)
+	# The door stays impassable through bidding, but the strip releases the player.
+	assert_true(bay.to_local(player.global_position).z >= 0.46)
+	assert_true(preview._auction.active)
 	preview._next_unit()
 	assert_eq(preview._index, 0)
-
 	Input.action_press(&"move_back")
-	await tree.create_timer(1.05).timeout
+	await tree.create_timer(0.65).timeout
 	Input.action_release(&"move_back")
-	assert_true(bay.to_local(player.global_position).z > 0.48)
-	var before_next: Vector3 = player.global_position
-	preview._next_unit()
-	assert_eq(player.global_position, before_next)
+	assert_true(bay.to_local(player.global_position).z > 0.93)
+	preview._auction.advance(180.0)
+	assert_true(preview._auction.model.is_finished())
+	await tree.create_timer(preview._auction_timing["result_seconds"] + 0.1).timeout
 	assert_eq(preview._index, 1)
 	assert_almost_eq(bay._curtain.scale.y, 1.0)
 	assert_true(bay._latch.visible)
@@ -192,3 +197,128 @@ func _add_preview(tree: SceneTree) -> FacilityGravelHill:
 	var preview: FacilityGravelHill = scene.instantiate() as FacilityGravelHill
 	tree.root.add_child(preview)
 	return preview
+
+
+func test_cast_walks_to_inspect_outside_the_player_strip_then_returns() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var previous_phase: RunState.Phase = RunState.phase
+	var previous_seed: String = RunState.seed_code
+	var previous_cash: int = RunState.cash
+	Rng.start_run("GRAVEL-7Q4M")
+	var preview: FacilityGravelHill = _add_preview(tree)
+	preview.set_physics_process(false)
+	preview.set_process(false)
+	var bay: GravelHillBay = preview.auction_bays[0]
+	var duke: AuctionRival = preview._rivals[&"duke"]
+	var start: Vector3 = duke.global_position
+	await tree.create_timer(0.24).timeout
+	var rig: Skeleton3D = duke.skeleton
+	var upper: Vector3 = rig.get_bone_global_pose(duke.bone("RightArm")).origin
+	var elbow: Vector3 = rig.get_bone_global_pose(duke.bone("RightForeArm")).origin
+	assert_true(absf((elbow - upper).normalized().z) < 0.30)
+
+	preview._start_peek()
+	await tree.create_timer(0.29).timeout
+	assert_true(duke._walking)
+	assert_true(duke.global_position.distance_to(start) > 0.12)
+	for sample: int in 15:
+		for actor: AuctionRival in preview._rivals.values():
+			var local: Vector3 = bay.to_local(actor.global_position)
+			var back: float = bay.door_front() + float(preview._timing["door_sequence"]["peek_strip_depth"])
+			assert_true(local.x < -0.07 or local.x > 3.07 or local.z > back + 0.30)
+		await tree.create_timer(0.1).timeout
+	assert_false(duke._walking)
+	assert_true(duke.global_position.distance_to(start) > 0.8)
+	for actor: AuctionRival in preview._rivals.values():
+		var mark: Vector3 = bay.to_local(actor.global_position)
+		assert_true(mark.x > 0.24 and mark.x < 2.76)
+		var look: Vector3 = bay.global_basis.inverse() * actor.global_basis.x
+		var opening_x: float = mark.x + look.x * (bay.door_front() - mark.z) / look.z
+		assert_true(opening_x > 0.30 and opening_x < 2.70)
+
+	preview._finish_peek()
+	await tree.create_timer(1.72).timeout
+	assert_true(duke.global_position.is_equal_approx(start))
+	assert_true(preview._auction.active)
+
+	duke.face_direction(Vector3.RIGHT)
+	duke.first_step = 1
+	duke.begin_walk(duke.global_position + Vector3.RIGHT * 3.0)
+	assert_eq(duke._steps, 8)
+	duke.begin_walk(duke.global_position + Vector3.RIGHT * 1.5)
+	var support: int = duke.bone("LeftFoot")
+	duke.advance_walk(0.04)
+	var planted: Vector3 = rig.to_global(rig.get_bone_global_pose(support).origin)
+	duke.advance_walk(0.13)
+	assert_true(planted.distance_to(rig.to_global(rig.get_bone_global_pose(support).origin)) < 0.02)
+	preview.free()
+	RunState.phase = previous_phase
+	RunState.cash = previous_cash
+	Rng.start_run(previous_seed)
+
+
+func test_cast_holds_props_against_the_palms() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var previous_phase: RunState.Phase = RunState.phase
+	var previous_seed: String = RunState.seed_code
+	var previous_cash: int = RunState.cash
+	var preview: FacilityGravelHill = _add_preview(tree)
+	preview.set_physics_process(false)
+	await tree.process_frame
+	for actor: AuctionRival in preview._rivals.values():
+		var rig: Skeleton3D = actor.skeleton
+		var wrist: int = actor.bone("RightHand")
+		var fingertip: int = actor.bone("RightHandIndex4")
+		var open: Vector3 = rig.get_bone_global_rest(wrist).affine_inverse() * rig.get_bone_global_rest(fingertip).origin
+		var closed: Vector3 = rig.get_bone_global_pose(wrist).affine_inverse() * rig.get_bone_global_pose(fingertip).origin
+		assert_true(closed.z > open.z)
+		var paddle: Node3D = actor.find_child("Paddle", true, false) as Node3D
+		assert_true((paddle.transform * Vector3(0, 0.053 / 0.72, 0)).z > 0.0)
+		assert_eq(paddle.scene_file_path, "res://src/auction/bid_paddle.tscn")
+
+	var door: DoorSequence = preview._door
+	var board: Node3D = door._clipboard
+	assert_true(board.visible)
+	assert_true(board.global_basis.z.dot(Vector3.UP) > 0.8)
+	assert_true(door.actor().to_local(board.global_position).x > 0.24)
+	var skeleton: Skeleton3D = door._actor.skeleton
+	var wrist: int = door._actor.bone("LeftHand")
+	var board_from_wrist: Transform3D = board.transform.affine_inverse()
+	var wrist_from_rig: Transform3D = skeleton.get_bone_global_pose(wrist).affine_inverse()
+	var board_mesh: MeshInstance3D = board.get_node("Board") as MeshInstance3D
+	var underside: float = -(board_mesh.mesh as BoxMesh).size.z * 0.5
+	for finger: String in AuctionHandGrip.FINGERS:
+		for joint: int in range(2, 5):
+			var index: int = door._actor.bone("LeftHand" + finger + str(joint))
+			var center: Vector3 = wrist_from_rig * skeleton.get_bone_global_pose(index).origin
+			assert_true((board_from_wrist * center).z < underside - 0.004)
+	door.begin(preview._timing["door_sequence"])
+	assert_false(board.visible)
+	assert_false(door._actor.left_arm_overridden)
+	preview.free()
+	RunState.phase = previous_phase
+	RunState.cash = previous_cash
+	Rng.start_run(previous_seed)
+
+
+func test_player_and_rivals_share_a_paddle_with_the_number_covered() -> void:
+	assert_eq(FirstPersonArms.BID_PADDLE, AuctionRival.PADDLE)
+	var paddle: Node3D = AuctionRival.PADDLE.instantiate() as Node3D
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	tree.root.add_child(paddle)
+	var mesh: MeshInstance3D = paddle.find_child("SM_SSF_Paddle_A") as MeshInstance3D
+	var material: StandardMaterial3D = mesh.material_override as StandardMaterial3D
+	var original: StandardMaterial3D = mesh.mesh.surface_get_material(0) as StandardMaterial3D
+	var atlas: Image = original.albedo_texture.get_image()
+	if atlas.is_compressed():
+		assert_eq(atlas.decompress(), OK)
+	var recolored: Image = material.albedo_texture.get_image()
+	var face: Color = atlas.get_pixelv(BidPaddle.CLEAN_FACE)
+	var ink: Vector2i = Vector2i(216, 400)
+	var rim: Vector2i = Vector2i(223, 391)
+	var handle: Vector2i = Vector2i(437, 217)
+	assert_ne(atlas.get_pixelv(ink), face)
+	assert_eq(recolored.get_pixelv(ink), face)
+	assert_eq(recolored.get_pixelv(rim), atlas.get_pixelv(rim))
+	assert_eq(recolored.get_pixelv(handle), atlas.get_pixelv(handle))
+	paddle.free()

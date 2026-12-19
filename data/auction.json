@@ -23,6 +23,7 @@
     "going_twice": 5.5,
     "sold": 8.0
   },
+  "rival_bid_spacing_seconds": 0.5,
   "peek_seconds": 15,
   "units_per_day": {
     "monday_to_thursday": 3,
@@ -35,5 +36,16 @@
     "open_seconds": 1.8,
     "peek_strip_depth": 1.0,
     "approach_depth": 2.6
+  },
+  "presentation": {
+    "pass_hold_seconds": 0.5,
+    "result_seconds": 2.5,
+    "travel_fade_distance": 15,
+    "travel_fade_seconds": 1.0,
+    "caption_seconds": 1.75,
+    "cast_walk_speed": 1.55,
+    "cast_step_length": 0.42,
+    "spawn_distance": 4.3,
+    "paddle_bid_seconds": 0.68
   }
 }

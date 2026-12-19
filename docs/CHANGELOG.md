@@ -173,3 +173,61 @@
 
 - Recorded the human's final audio edits for M03. Added the dedicated roll-up opening WAV and
   removed the long newspaper variant. The lot sheet still uses the short page turn.
+
+## December 18, 2026 — M04 part a auction logic
+
+- Added the ascending auction model with size-based openings, price bands, countdowns, passing,
+  and winner-only settlement. Remaining balances carry into the following lot.
+- Added validated profiles for Marlene, Duke, and Hollis, with seeded valuations, reaction delays,
+  bid limits, and tell events. Added unit tests and 1,000 replayed simulations per rival profile.
+
+## December 18, 2026 — M04 part b live auction day
+
+- Connected the Gravel Hill peek, bid and pass input, countdown HUD, tagged padlocks and
+  automatic lot progression. The final lot fades to the Evening stub with wins and cash intact.
+- Staged the auctioneer and three rivals, reused the Quaternius idle on the Mixamo rigs,
+  and added paddle gestures, tells, chant subtitles and placeholder barks.
+- Added F1 cash, appraisal and settlement controls and a three-lot regression test.
+
+## December 18, 2026 — M04 playtest copy
+
+- Wrote four bid lines and a win line per rival, six tenant names and the lot-sheet note.
+
+## December 18, 2026 — M04 paddle, peek choreography and display playtest fixes
+
+- Added the first-person paddle and a raise animation on accepted bids.
+- Relaxed the cast's shoulders and retargeted the Quaternius walk. Rivals approach the open
+  bay outside the player strip, then walk back to bid. The auctioneer looks into the bay.
+- Added a live PS1 preview in Accessibility and the display's reported refresh rate to F1.
+
+## December 18, 2026 — M04 grip and movement playtest fixes
+
+- Reposed the first-person bid around the forearm, moved rival paddle handles into their palms,
+  and curled their fingers around the grips.
+- Switched off the beam and locked equipment while the player holds a paddle. The prior tool
+  and beam state return after settlement.
+- Planted the cast's supporting feet through each step and moved the rivals behind the player
+  strip with sightlines through the doorway.
+
+## December 18, 2026 — M04 stride and clipboard follow-up
+
+- Increased the cast's step length and adjusted hip height to keep the longer steps planted.
+- Corrected the direction of the finger curl on all three paddles and aligned the handles
+  with the palms. Posed the auctioneer's clipboard in his left hand at waist height.
+
+## December 18, 2026 — M04 final playtest polish
+
+- Restored the cast's original short steps and moved the starting position to 4.3 m from
+  the first scheduled bay, facing its entrance.
+- Set the auctioneer's clipboard on his open palm so the fingers rest under the board.
+- Used a shared blank, off-white paddle for the player and all rivals.
+
+## December 18, 2026 — M04 paddle material follow-up
+
+- Brought back the stock wood handle and purple rim on the player and rival paddles. Covered
+  the printed number with the atlas's blank face color and softened the finish.
+
+## December 18, 2026 — M04 merged for demo v0.1
+
+- Merged the approved live auction and rival playtest changes into main. The `m04-done` tag
+  marks Milestone 1 with a full Gravel Hill auction day through the Evening handoff.

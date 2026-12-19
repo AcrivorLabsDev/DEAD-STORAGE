@@ -41,7 +41,9 @@ func _process(delta: float) -> void:
 	) + world_viewport.get_render_info(
 		Viewport.RENDER_INFO_TYPE_SHADOW, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME
 	)
-	_frames.text = tr("DEBUG_FPS") % Engine.get_frames_per_second()
+	var fps: int = Engine.get_frames_per_second()
+	var refresh: float = DisplayServer.screen_get_refresh_rate(get_window().current_screen)
+	_frames.text = tr("DEBUG_FPS_DISPLAY") % [fps, refresh] if refresh > 0.0 else tr("DEBUG_FPS") % fps
 	_draw_calls.text = tr("DEBUG_DRAWS") % draws
 	var seed_label: String = RunState.seed_code if not RunState.seed_code.is_empty() and not bool(Settings.preference("gameplay", "streamer_mode")) else tr("DEBUG_NO_SEED")
 	_seed.text = tr("DEBUG_SEED") % seed_label
@@ -77,6 +79,23 @@ func add_actions(actions: Dictionary) -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.pressed.connect(actions[key])
 		rows.add_child(button)
+
+
+func add_number_action(key: String, read_value: Callable, apply_value: Callable) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	%Rows.add_child(row)
+	var amount: SpinBox = SpinBox.new()
+	amount.allow_greater = true
+	amount.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(amount)
+	var apply: Button = Button.new()
+	apply.text = key
+	row.add_child(apply)
+	visibility_changed.connect(func() -> void:
+		if visible:
+			amount.set_value_no_signal(read_value.call())
+	)
+	apply.pressed.connect(func() -> void: apply_value.call(roundi(amount.value)))
 
 
 func _on_player_test_pressed() -> void:

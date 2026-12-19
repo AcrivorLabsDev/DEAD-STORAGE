@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "required": ["valuation_noise", "item_categories", "rivals"],
+  "additionalProperties": false,
+  "properties": {
+    "valuation_noise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number", "minimum": 0.85, "maximum": 1.15}
+    },
+    "item_categories": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^[a-z][a-z_]*$"}
+    },
+    "rivals": {
+      "type": "object",
+      "required": ["marlene", "duke", "hollis"],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name_key", "model_path", "bark_keys", "category_biases", "cursed_multiplier", "aggression",
+          "daily_budget", "reaction_seconds", "habits", "tell_probabilities"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name_key": {"type": "string", "pattern": "^RIVAL_[A-Z_]+$"},
+          "model_path": {"type": "string", "format": "resource_path"},
+          "bark_keys": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 6,
+            "items": {"type": "string", "pattern": "^RIVAL_[A-Z0-9_]+$"}
+          },
+          "category_biases": {
+            "type": "object",
+            "additionalProperties": {"type": "number", "minimum": 0.0}
+          },
+          "cursed_multiplier": {"type": "number", "minimum": 0.0},
+          "aggression": {"type": "number", "minimum": 0.0},
+          "daily_budget": {"type": "integer", "minimum": 0},
+          "reaction_seconds": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"type": "number", "minimum": 0.6, "maximum": 2.5}
+          },
+          "habits": {
+            "type": "object",
+            "required": ["wait_for_going_twice", "skipped_sizes"],
+            "additionalProperties": false,
+            "properties": {
+              "wait_for_going_twice": {"type": "boolean"},
+              "skipped_sizes": {
+                "type": "array",
+                "items": {"type": "string", "enum": ["S", "M", "L"]}
+              },
+              "quick_bid_count": {"type": "integer", "minimum": 1},
+              "quick_reaction_seconds": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {"type": "number", "minimum": 0.6, "maximum": 2.5}
+              }
+            }
+          },
+          "tell_probabilities": {
+            "type": "object",
+            "required": ["point"],
+            "additionalProperties": false,
+            "properties": {
+              "look_around": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+              "step_back": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+              "sit": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+              "point": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+            }
+          }
+        }
+      }
+    }
+  }
+}

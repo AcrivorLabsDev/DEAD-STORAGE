@@ -33,14 +33,19 @@ func _ready() -> void:
 
 
 func _show_line(text_key: StringName, speaker: StringName, seconds: float, source: Node3D) -> void:
-	if not _enabled or text_key.is_empty():
+	if not text_key.is_empty():
+		show_caption(tr(text_key), speaker, seconds, source)
+
+
+func show_caption(text: String, speaker: StringName, seconds: float, source: Node3D) -> void:
+	if not _enabled:
 		return
 	var row: Line = _rows.pop_front()
 	_rows.append(row)
 	move_child(row.panel, get_child_count() - 1)
 	row.speaker.text = tr(speaker) if not speaker.is_empty() else ""
 	row.speaker.visible = not speaker.is_empty()
-	row.text.text = tr(text_key)
+	row.text.text = text
 	row.source = source
 	row.remaining = seconds + FADE_SECONDS
 	row.panel.modulate.a = 1.0

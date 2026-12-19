@@ -2,6 +2,7 @@ keys,en
 TITLE_NAME,DEAD STORAGE
 DEBUG_TITLE,Debug
 DEBUG_FPS,FPS · %d
+DEBUG_FPS_DISPLAY,FPS · %d   Display · %.0f Hz
 DEBUG_DRAWS,Draw calls · %d
 DEBUG_SEED,Seed · %s
 DEBUG_NO_SEED,None
@@ -107,6 +108,8 @@ SETTING_SUBTITLES,Subtitles
 SETTING_SUBTITLE_SIZE,Subtitle size
 SETTING_SUBTITLE_OPACITY,Subtitle background opacity
 SETTING_PSX_INTENSITY,PS1 effects intensity
+UI_PSX_PREVIEW,Live PS1 effects preview
+UI_PSX_RESOLUTION_HELP,Change pixel size under Video → Internal resolution.
 SETTING_REDUCE_FLASHING,Reduce flashing lights
 SETTING_HIGH_CONTRAST_PROMPTS,High-contrast prompts
 SETTING_INTERACTION_MODE,Interact
@@ -200,12 +203,12 @@ DEBUG_PLAYER_SUBTITLES,Play subtitle test
 DEBUG_PLAYER_SHAKE,Test camera shake
 DEBUG_SUBTITLE_METAL,[Knocking on metal]
 DEBUG_SUBTITLE_WOOD,[Wood creaking]
-LOT_TENANT_1,[[WRITE: previous tenant name 1]]
-LOT_TENANT_2,[[WRITE: previous tenant name 2]]
-LOT_TENANT_3,[[WRITE: previous tenant name 3]]
-LOT_TENANT_4,[[WRITE: previous tenant name 4]]
-LOT_TENANT_5,[[WRITE: previous tenant name 5]]
-LOT_TENANT_6,[[WRITE: previous tenant name 6]]
+LOT_TENANT_1,Evelyn Mercer
+LOT_TENANT_2,Calvin Rusk
+LOT_TENANT_3,Ruth Bell
+LOT_TENANT_4,Martin Ellis
+LOT_TENANT_5,Nora Webb
+LOT_TENANT_6,Leonard Pike
 DEBUG_FACILITY_OPEN,Open Gravel Hill Test
 DEBUG_FACILITY_ARRIVAL,Go to lot entrance
 DEBUG_FACILITY_GATE,View gate and sodium lamp
@@ -215,7 +218,7 @@ LOT_SHEET_UNIT,Unit %02d
 LOT_SHEET_SIZE,Size  %s
 LOT_SHEET_DELINQUENT,Days delinquent  %d
 LOT_SHEET_TENANT,Previous tenant  %s
-LOT_SHEET_FLAVOUR,[[WRITE: lot sheet flavour line]]
+LOT_SHEET_FLAVOUR,Tenant listed as deceased.
 SUBTITLE_BOLT_CUT,[Bolt cutters snap]
 SUBTITLE_PADLOCK_DROP,[Padlock hits concrete]
 SUBTITLE_ROLLUP,[Roll-up door rattles]
@@ -229,3 +232,50 @@ DEBUG_UNIT_APPRAISAL,True value $%.2f   /   Cursed %s   /   %s
 DEBUG_CURSE_YES,Yes
 DEBUG_CURSE_NO,No
 DEBUG_STEP_OUTSIDE_UNIT,Step outside the bay before resetting it.
+RIVAL_MARLENE,Marlene Voss
+RIVAL_DUKE,Duke Pruitt
+RIVAL_HOLLIS,Hollis
+AUCTION_AUCTIONEER,Auctioneer
+AUCTION_YOU,You
+AUCTION_NO_BIDDER,—
+AUCTION_NO_PRICE,—
+AUCTION_OPEN,Open for bids
+AUCTION_ONCE,Going once
+AUCTION_TWICE,Going twice
+AUCTION_SOLD,Sold
+AUCTION_SOLD_TO,Sold to %s for $%d.
+AUCTION_UNSOLD,Passed in
+AUCTION_WON,You won
+AUCTION_MONEY,$%d
+AUCTION_HIGH_BIDDER,High bidder  %s
+AUCTION_CASH,Your cash  $%d
+AUCTION_NEXT_BID,Next bid  $%d
+AUCTION_BID,Bid
+AUCTION_HOLD_PASS,Hold to pass
+AUCTION_PLAYER_PASSED,You passed
+AUCTION_YOU_LEAD,You lead
+AUCTION_INSUFFICIENT_CASH,Insufficient cash
+AUCTION_WALK,Walk to Unit %02d
+AUCTION_EVENING,Evening
+AUCTION_EVENING_SUMMARY,Units won  %d   ·   Cash  $%d
+AUCTION_WINNER_TAG,YOURS
+DEBUG_AUCTION_CASH,Set cash
+DEBUG_AUCTION_VALUES,Show rival valuations
+DEBUG_AUCTION_FORCE_WIN,Force a rival win
+DEBUG_AUCTION_SKIP_SOLD,Skip to sold
+DEBUG_AUCTION_VALUE_LINE,%s  value $%d  ·  cap $%d  ·  cash $%d
+RIVAL_MARLENE_BID_1,I'll take it as found.
+RIVAL_MARLENE_BID_2,There's something worth saving.
+RIVAL_MARLENE_BID_3,I see enough.
+RIVAL_MARLENE_BID_4,Mark me down.
+RIVAL_MARLENE_WON,Leave the dust where it is.
+RIVAL_DUKE_BID_1,Yeah. Bump it.
+RIVAL_DUKE_BID_2,I've turned over worse.
+RIVAL_DUKE_BID_3,I'll make it back.
+RIVAL_DUKE_BID_4,Money's right here.
+RIVAL_DUKE_WON,That'll be gone by Saturday.
+RIVAL_HOLLIS_BID_1,Here.
+RIVAL_HOLLIS_BID_2,My bid.
+RIVAL_HOLLIS_BID_3,I'm in.
+RIVAL_HOLLIS_BID_4,I'll pay.
+RIVAL_HOLLIS_WON,Leave the door shut.

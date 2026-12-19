@@ -2,6 +2,8 @@ class_name InteractionHud
 extends Control
 ## Draws a small crosshair and binding-aware interact and drop prompts over the world.
 
+signal input_device_changed(device: int)
+
 const DOT: Texture2D = preload("res://assets/ui/kenney_crosshair/crosshair-000.png")
 const FONT: Font = preload("res://assets/fonts/special_elite/SpecialElite-Regular.ttf")
 const STICK_INTENT: float = 0.3
@@ -107,6 +109,7 @@ func _set_device(device: int) -> void:
 		return
 	_controller = device
 	_refresh()
+	input_device_changed.emit(device)
 
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:

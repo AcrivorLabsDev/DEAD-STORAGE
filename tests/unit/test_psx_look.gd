@@ -35,3 +35,13 @@ func test_fog_end_stays_beyond_start_and_snap_grid_stays_positive() -> void:
 	assert_true(PsxLook.fog_end > PsxLook.fog_start)
 	PsxLook.reset_tuning()
 	PsxLook.snap_resolution = original_grid
+
+
+func test_accessibility_setting_updates_live_shader_strengths() -> void:
+	var original: int = Settings.preference("accessibility", "psx_intensity")
+	Settings.set_preference("accessibility", "psx_intensity", 0)
+	assert_eq(PsxLook.intensity, 0)
+	assert_eq(PsxLook.get_strength(&"color_strength"), 0.0)
+	Settings.set_preference("accessibility", "psx_intensity", 50)
+	assert_almost_eq(PsxLook.get_strength(&"dither_strength"), float(Data.table("psx_look")["dither_strength"]) * 0.5)
+	Settings.set_preference("accessibility", "psx_intensity", original)

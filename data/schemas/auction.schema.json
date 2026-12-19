@@ -4,9 +4,11 @@
     "opening_bid",
     "bid_increments",
     "countdown_seconds",
+    "rival_bid_spacing_seconds",
     "peek_seconds",
     "units_per_day",
-    "door_sequence"
+    "door_sequence",
+    "presentation"
   ],
   "additionalProperties": false,
   "properties": {
@@ -78,6 +80,10 @@
         }
       }
     },
+    "rival_bid_spacing_seconds": {
+      "type": "number",
+      "minimum": 0.5
+    },
     "peek_seconds": {
       "type": "number",
       "minimum": 0.1
@@ -133,6 +139,60 @@
           "minimum": 0.1
         },
         "peek_strip_depth": {
+          "type": "number",
+          "minimum": 0.1
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "required": [
+        "pass_hold_seconds",
+        "result_seconds",
+        "travel_fade_distance",
+        "travel_fade_seconds",
+        "caption_seconds",
+        "cast_walk_speed",
+        "cast_step_length",
+        "spawn_distance",
+        "paddle_bid_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pass_hold_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "result_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "travel_fade_distance": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "travel_fade_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "caption_seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "cast_walk_speed": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "cast_step_length": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.75
+        },
+        "spawn_distance": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "paddle_bid_seconds": {
           "type": "number",
           "minimum": 0.1
         }

@@ -14,10 +14,10 @@ var _clean_scene: Node
 const MENU_PATH: String = "res://src/debug/debug_menu.tscn"
 
 
-func add_menu(layer: CanvasLayer, world_viewport: SubViewport, actions: Dictionary = {}, on_visibility: Callable = Callable()) -> void:
+func add_menu(layer: CanvasLayer, world_viewport: SubViewport, actions: Dictionary = {}, on_visibility: Callable = Callable()) -> Control:
 	## Load by path so shipping presets can omit the entire debug scene.
 	if not _is_dev_build():
-		return
+		return null
 	var menu_scene: PackedScene = load(MENU_PATH) as PackedScene
 	var menu: Control = menu_scene.instantiate() as Control
 	menu.set("world_viewport", world_viewport)
@@ -26,6 +26,7 @@ func add_menu(layer: CanvasLayer, world_viewport: SubViewport, actions: Dictiona
 	menu.call(&"add_actions", actions)
 	if on_visibility.is_valid():
 		menu.visibility_changed.connect(func() -> void: on_visibility.call(menu.visible))
+	return menu
 
 
 func presentation_exited(scene: Node) -> void:
