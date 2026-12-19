@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://hpv36o2dt8vc"]
 
-[ext_resource type="Script" path="res://src/backroom/backroom.gd" id="1"]
-[ext_resource type="PackedScene" path="res://src/backroom/workshop.tscn" id="2"]
-[ext_resource type="Script" path="res://src/ui/interaction_hud.gd" id="3"]
-[ext_resource type="FontFile" path="res://assets/fonts/special_elite/SpecialElite-Regular.ttf" id="4"]
+[ext_resource type="Script" uid="uid://cs6qt4w5h2468" path="res://src/backroom/backroom.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dui1mcig2jkai" path="res://src/backroom/workshop.tscn" id="2"]
+[ext_resource type="Script" uid="uid://c1k1iqdrxca7u" path="res://src/ui/interaction_hud.gd" id="3"]
+[ext_resource type="FontFile" uid="uid://b38r3qmrarain" path="res://assets/fonts/special_elite/SpecialElite-Regular.ttf" id="4"]
 [ext_resource type="PackedScene" path="res://src/backroom/inspect_view.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://src/ui/subtitles.tscn" id="6"]
 
@@ -14,10 +14,10 @@ Label/colors/font_color = Color(0.98, 0.94, 0.86, 1)
 Label/colors/font_outline_color = Color(0.055, 0.042, 0.033, 1)
 Label/constants/outline_size = 7
 
-[node name="Backroom" type="Node"]
+[node name="Backroom" type="Node" unique_id=436554145]
 script = ExtResource("1")
 
-[node name="GameViewport" type="SubViewportContainer" parent="."]
+[node name="GameViewport" type="SubViewportContainer" parent="." unique_id=1334650687]
 unique_name_in_owner = true
 texture_filter = 1
 offset_right = 640.0
@@ -25,7 +25,7 @@ offset_bottom = 360.0
 mouse_filter = 2
 stretch = true
 
-[node name="WorldViewport" type="SubViewport" parent="GameViewport"]
+[node name="WorldViewport" type="SubViewport" parent="GameViewport" unique_id=1470737959]
 unique_name_in_owner = true
 own_world_3d = true
 handle_input_locally = false
@@ -33,36 +33,36 @@ audio_listener_enable_3d = true
 size = Vector2i(640, 360)
 render_target_update_mode = 4
 
-[node name="WorldArt" parent="GameViewport/WorldViewport" instance=ExtResource("2")]
+[node name="WorldArt" parent="GameViewport/WorldViewport" unique_id=1777361233 instance=ExtResource("2")]
 unique_name_in_owner = true
 
-[node name="UILayer" type="CanvasLayer" parent="."]
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1693757403]
 unique_name_in_owner = true
 layer = 4
 
-[node name="Session" type="VBoxContainer" parent="UILayer"]
+[node name="Session" type="VBoxContainer" parent="UILayer" unique_id=1237021344]
 offset_left = 27.0
 offset_top = 29.0
 mouse_filter = 2
 theme = SubResource("HudType")
 theme_override_constants/separation = 2
 
-[node name="Phase" type="Label" parent="UILayer/Session"]
+[node name="Phase" type="Label" parent="UILayer/Session" unique_id=1499513352]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.76, 0.51, 1)
 theme_override_font_sizes/font_size = 32
 text = "BACKROOM_PHASE"
 
-[node name="Evening" type="Label" parent="UILayer/Session"]
+[node name="Evening" type="Label" parent="UILayer/Session" unique_id=71950623]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Cash" type="Label" parent="UILayer/Session"]
+[node name="Cash" type="Label" parent="UILayer/Session" unique_id=13595741]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 
-[node name="InteractionHud" type="Control" parent="UILayer"]
+[node name="InteractionHud" type="Control" parent="UILayer" unique_id=219933589]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -73,8 +73,11 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3")
 
-[node name="Subtitles" parent="UILayer" instance=ExtResource("6")]
+[node name="Subtitles" parent="UILayer" unique_id=891404101 instance=ExtResource("6")]
 unique_name_in_owner = true
+anchors_preset = 7
 
-[node name="Inspect" parent="UILayer" instance=ExtResource("5")]
+[node name="Inspect" parent="UILayer" unique_id=293801688 instance=ExtResource("5")]
 unique_name_in_owner = true
+grow_horizontal = 2
+grow_vertical = 2
