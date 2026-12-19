@@ -479,8 +479,8 @@ shape = SubResource("ShelfTarget")
 script = ExtResource("Station")
 zone_id = &"shelf_a_top"
 slot_paths = Array[NodePath]([NodePath("../../TopRow/Slot1"), NodePath("../../TopRow/Slot2"), NodePath("../../TopRow/Slot3")])
-prompt_key = &"BACKROOM_SHELF_A_TOP"
 full_key = &"BACKROOM_SHELF_FULL"
+prompt_key = &"BACKROOM_SHELF_A_TOP"
 
 [node name="BottomTarget" type="Area3D" parent="ShelfA" unique_id=410948838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.44)
@@ -496,8 +496,8 @@ shape = SubResource("ShelfTarget")
 script = ExtResource("Station")
 zone_id = &"shelf_a_bottom"
 slot_paths = Array[NodePath]([NodePath("../../BottomRow/Slot1"), NodePath("../../BottomRow/Slot2"), NodePath("../../BottomRow/Slot3")])
-prompt_key = &"BACKROOM_SHELF_A_BOTTOM"
 full_key = &"BACKROOM_SHELF_FULL"
+prompt_key = &"BACKROOM_SHELF_A_BOTTOM"
 
 [node name="ShelfB" type="Node3D" parent="." unique_id=1110670580]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.52, 0, 1.8)
@@ -565,8 +565,8 @@ shape = SubResource("ShelfTarget")
 script = ExtResource("Station")
 zone_id = &"shelf_b_top"
 slot_paths = Array[NodePath]([NodePath("../../TopRow/Slot1"), NodePath("../../TopRow/Slot2"), NodePath("../../TopRow/Slot3")])
-prompt_key = &"BACKROOM_SHELF_B_TOP"
 full_key = &"BACKROOM_SHELF_FULL"
+prompt_key = &"BACKROOM_SHELF_B_TOP"
 
 [node name="BottomTarget" type="Area3D" parent="ShelfB" unique_id=154105784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.44)
@@ -582,8 +582,8 @@ shape = SubResource("ShelfTarget")
 script = ExtResource("Station")
 zone_id = &"shelf_b_bottom"
 slot_paths = Array[NodePath]([NodePath("../../BottomRow/Slot1"), NodePath("../../BottomRow/Slot2"), NodePath("../../BottomRow/Slot3")])
-prompt_key = &"BACKROOM_SHELF_B_BOTTOM"
 full_key = &"BACKROOM_SHELF_FULL"
+prompt_key = &"BACKROOM_SHELF_B_BOTTOM"
 
 [node name="DeskLamp" type="Node3D" parent="." unique_id=260049486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, 1.303, -3.15)
@@ -645,10 +645,10 @@ shape = SubResource("LockerTarget")
 script = ExtResource("Station")
 zone_id = &"locker"
 slot_paths = Array[NodePath]([NodePath("../../LowerSlot"), NodePath("../../UpperSlot")])
-prompt_key = &"BACKROOM_LOCKER"
 full_key = &"BACKROOM_LOCKER_FULL"
 retrieve_key = &"BACKROOM_LOCKER_OPEN"
 enclosed = true
+prompt_key = &"BACKROOM_LOCKER"
 
 [node name="BreakerPanel" type="Node3D" parent="." unique_id=1575084608]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.79, 1.48, 3.87)
@@ -733,10 +733,10 @@ shape = SubResource("FreezerTarget")
 script = ExtResource("Station")
 zone_id = &"freezer"
 slot_paths = Array[NodePath]([NodePath("../../FreezerSlot")])
-prompt_key = &"BACKROOM_FREEZER"
 full_key = &"BACKROOM_FREEZER_FULL"
 retrieve_key = &"BACKROOM_FREEZER_OPEN"
 enclosed = true
+prompt_key = &"BACKROOM_FREEZER"
 
 [node name="PLACEHOLDER_LiquidatorChute" type="Node3D" parent="." unique_id=272769121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0, -3.38)
@@ -772,8 +772,8 @@ shape = SubResource("ChuteTarget")
 script = ExtResource("Station")
 zone_id = &"chute"
 slot_paths = Array[NodePath]([NodePath("../../Intake")])
-prompt_key = &"BACKROOM_CHUTE"
 use_drop_action = true
+prompt_key = &"BACKROOM_CHUTE"
 
 [node name="ChutePayout" type="Label3D" parent="PLACEHOLDER_LiquidatorChute" unique_id=1629387360]
 unique_name_in_owner = true
@@ -818,12 +818,12 @@ shape = SubResource("IncineratorTarget")
 
 [node name="Action" type="Node" parent="PLACEHOLDER_Incinerator/IntakeTarget" unique_id=1139369877]
 script = ExtResource("Station")
-enclosed = true
 zone_id = &"incinerator"
 slot_paths = Array[NodePath]([NodePath("../../Intake")])
-prompt_key = &"BACKROOM_INCINERATOR"
 full_key = &"BACKROOM_INCINERATOR_FULL"
+enclosed = true
 accepts_boxes = true
+prompt_key = &"BACKROOM_INCINERATOR"
 
 [node name="RetrieveTarget" type="Area3D" parent="PLACEHOLDER_Incinerator" unique_id=238793825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0.05)
@@ -914,8 +914,8 @@ shape = SubResource("DrainTarget")
 script = ExtResource("Station")
 zone_id = &"drain"
 slot_paths = Array[NodePath]([NodePath("../../DrainSlot")])
-prompt_key = &"BACKROOM_DRAIN"
 full_key = &"BACKROOM_DRAIN_FULL"
+prompt_key = &"BACKROOM_DRAIN"
 
 [node name="SwitchTarget" type="Area3D" parent="." unique_id=2034844431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 1.26, 3.72)

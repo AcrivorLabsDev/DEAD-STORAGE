@@ -258,3 +258,7 @@
   boxes and remaining items carried over.
 - Preserved the saved backroom scene. Added coverage for payouts, rejection, burn
   confirmation, storage and lighting, inventory round trips, and station reach from the aisle.
+
+## December 19, 2026 — M05 workshop editor save
+
+- Reloaded and saved the workshop in Godot with the tested station positions.

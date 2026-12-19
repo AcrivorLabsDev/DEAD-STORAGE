@@ -16,7 +16,8 @@ Last updated December 19, 2026 (local)
   the breaker. Hold Interact at the panel by the alley door to restore mains power.
 - Punching out opens Day Summary and the next auction. Unprocessed boxes return to the
   pallet or overflow with their unit labels. Stored items and unfinished workbench contents
-  also carry over within the run. The previously omitted `backroom.tscn` save is in `87e8479`.
+  also carry over within the run. The `backroom.tscn` editor save is in `87e8479`.
+- The workshop was reloaded and saved in Godot with the tested aisle-facing station targets.
 - Godot 4.8 Linux checks passed 90 tests. The live review measured 74 world draw calls at
   peak across 32 views with 18 boxes and 12 shelved items. Review frames are in `docs/screens/`.
 
